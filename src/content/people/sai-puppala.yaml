@@ -1,0 +1,27 @@
+# Person record. Field reference: templates/person.yaml
+name: Sai Mani Teja Puppala
+aliases:
+- Sai Puppala
+role: phd
+status: alumni
+photo: sai.png
+department: School of Computing
+institution: Southern Illinois University Carbondale
+graduated: 2026-05
+education:
+- Ph.D., Southern Illinois University Carbondale (2026)
+- M.S., University of Illinois
+previous_position: Data Scientist, Google
+current_position: Assistant Professor, New Mexico Tech
+interests:
+- Federated learning
+- Agentic AI and multi-agent systems
+- Applied AI for safety-critical systems
+themes:
+  - agentic-ai
+  - security-privacy
+  - federated-learning
+  - critical-infrastructure
+links:
+  website: https://psmteja.github.io/saip/
+order: 1

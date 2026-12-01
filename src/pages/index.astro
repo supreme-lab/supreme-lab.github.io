@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PrivacyFigure from '../components/PrivacyFigure.astro';
+import PubEntry from '../components/PubEntry.astro';
+import CopyScript from '../components/CopyScript.astro';
+import Portrait from '../components/Portrait.astro';
+import DomainIcon from '../components/DomainIcon.astro';
+import { getCollection } from 'astro:content';
+import { getThemes, getPublications, pubsForTheme, membersOf, getNews, getPeople, getProjects, formatDate, NEWS_LABEL, grantPeriod, money, figurePath } from '../lib/data';
+import { site } from '../lib/site';
+import { u } from '../lib/url';
+
+const themes = await getThemes();
+const themeById = new Map(themes.map((t) => [t.id, t]));
+const allPubs = await getPublications();
+const domainStats = await Promise.all(themes.map(async (t) => {
+  const pubs = await pubsForTheme(t.id);
+  return { theme: t, count: pubs.length, people: (await membersOf(pubs)).length };
+}));
+const latestYear = Math.max(...allPubs.map((p) => p.data.year));
+const withFigures = allPubs.filter((p) => p.data.year === latestYear && figurePath(p));
+const latest = (withFigures.length ? withFigures : allPubs.filter((p) => p.data.featured)).slice(0, 6);
+const news = (await getNews()).slice(0, 5);
+const people = await getPeople();
+const pi = people.find((p) => p.data.role === 'pi')!;
+const current = people.filter((p) => p.data.status === 'current' && p.data.role !== 'pi');
+const alumni = people.filter((p) => p.data.status === 'alumni');
+const grants = (await getCollection('grants')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const activeGrants = grants.filter((g) => !g.data.end || g.data.end >= new Date().toISOString().slice(0, 10));
+const openings = await getCollection('openings');
+const confirmed = openings.find((o) => o.data.status === 'confirmed');
+const featuredProjects = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
+const firstYear = Math.min(...allPubs.map((p) => p.data.year));
+
+const stats = [
+  { value: `${allPubs.length}+`, label: 'publications' },
+  { value: String(themes.length), label: 'research domains' },
+  { value: String(current.length + 1), label: 'researchers today' },
+  { value: String(alumni.length), label: 'alumni' },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: `${site.full_name} (${site.name})`,
+  alternateName: site.name,
+  url: new URL(u('/'), Astro.site).toString(),
+  logo: new URL(u('/images/brand/supreme-lab-logo-web.png'), Astro.site).toString(),
+  description: site.description,
+  email: site.email,
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: site.university, department: site.department },
+  address: { '@type': 'PostalAddress', streetAddress: '1801 Hawthorne St', addressLocality: 'El Paso', addressRegion: 'TX', postalCode: '79902', addressCountry: 'US' },
+  founder: { '@type': 'Person', name: pi.data.name },
+  knowsAbout: themes.map((t) => t.data.title),
+};
+---
+<Base jsonld={jsonld}>
+  <Hero
+    domains={themes}
+    stats={stats}
+    openingText={confirmed ? `${confirmed.data.title} for students interested in security, privacy and machine learning.` : undefined}
+  />
+
+  <!-- Research domains -->
+  <section class="band domains-band" aria-labelledby="domains-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">What we do</p>
+          <h2 id="domains-h">Six research domains, one question: can AI be <span class="gradient-text">trusted under attack?</span></h2>
+        </div>
+        <a class="more" href={u('/research/')}>Research overview →</a>
+      </div>
+      <ul class="domain-grid" role="list">
+        {domainStats.map(({ theme: t, count, people }) => (
+          <li class={`domain reveal d-${t.data.color}`}>
+            <div class="domain-top">
+              <span class="domain-icon"><DomainIcon icon={t.data.icon} size={30} /></span>
+              <span class="domain-count"><strong>{count}</strong> papers · <strong>{people}</strong> lab authors</span>
+            </div>
+            <h3><a href={u(`/research/${t.id}/`)}>{t.data.title}</a></h3>
+            <p class="domain-q">{t.data.question}</p>
+            <h4 class="visually-hidden">Research interests</h4>
+            <ul class="interests" role="list">
+              {t.data.interests.slice(0, 6).map((i) => <li>{i}</li>)}
+            </ul>
+            <a class="domain-link" href={u(`/research/${t.id}/`)} aria-hidden="true" tabindex="-1">Explore the domain →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Latest papers with figures -->
+  <section class="band" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">New in {latestYear}</p>
+          <h2 id="work-h">Recent papers</h2>
+          <p>{allPubs.length} publications since {firstYear}, from ICLR and NeurIPS workshops to PoPETs and npj Artificial Intelligence.</p>
+        </div>
+        <a class="more" href={u('/publications/')}>All publications →</a>
+      </div>
+      <ul class="featured" role="list">
+        {latest.map((p, i) => <PubEntry pub={p} summary showFigure side={i % 2 ? 'left' : 'right'} />)}
+      </ul>
+    </div>
+  </section>
+
+  <PrivacyFigure />
+
+  <!-- Projects -->
+  <section class="band" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Funded work</p>
+          <h2 id="projects-h">Projects</h2>
+          <p>What we are building now, and who funds it.</p>
+        </div>
+        <a class="more" href={u('/projects/')}>All projects →</a>
+      </div>
+      <ul class="projects" role="list">
+        {featuredProjects.map((p) => {
+          const ds = (p.data.themes as string[]).map((id) => themeById.get(id)).filter(Boolean) as typeof themes;
+          return (
+            <li class={`project card reveal d-${ds[0]?.data.color ?? 'blue'}`}>
+              <ul class="chips" aria-label="Domains">{ds.map((t) => <li class={`chip d-${t.data.color}`}>{t.data.short}</li>)}</ul>
+              <h3><a href={u(`/projects/${p.id}/`)}>{p.data.title}</a></h3>
+              <p>{p.data.summary}</p>
+              {p.data.status === 'active' && <p class="small active"><span class="status status--open">Active</span>{p.data.end ? ` through ${formatDate(p.data.end, true)}` : ''}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- People -->
+  <section class="band people-band" aria-labelledby="people-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The team</p>
+          <h2 id="people-h">People</h2>
+          <p>{current.length} current students and {alumni.length} alumni, in El Paso and before that at Southern Illinois University and PennWest.</p>
+        </div>
+        <a class="more" href={u('/people/')}>Everyone in the lab →</a>
+      </div>
+      <div class="pi card reveal">
+        <Portrait person={pi} />
+        <div>
+          <p class="eyebrow">Director</p>
+          <h3><a href={u(`/people/${pi.id}/`)}>Dr. {pi.data.name}</a></h3>
+          <p class="muted">{pi.data.title}, {site.department}</p>
+          <p>{pi.data.bio?.split('\n\n')[1]}</p>
+        </div>
+      </div>
+      <ul class="faces" role="list">
+        {current.map((p, i) => (
+          <li class="reveal" style={`transition-delay:${(i % 6) * 60}ms`}>
+            <a href={u(`/people/${p.id}/`)}>
+              <span class="ring"><Portrait person={p} /></span>
+              <span class="face-name">{p.data.name}</span>
+            </a>
+            <span class="face-role">{p.data.role === 'phd' ? 'Ph.D. student' : p.data.role === 'ms' ? 'M.S. student' : 'Undergraduate researcher'}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="alumni-strip reveal">
+        <p class="al-title"><strong>Alumni</strong> from SIU Carbondale, UTEP and PennWest</p>
+        <ul class="al-faces" role="list">
+          {alumni.map((p) => (
+            <li><a href={u(`/people/${p.id}/`)} title={p.data.name}><Portrait person={p} /><span class="visually-hidden">{p.data.name}</span></a></li>
+          ))}
+        </ul>
+        <a class="more small" href={u('/people/#alumni-h')}>Where our alumni are now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News + funding -->
+  <section class="band band--mist" aria-labelledby="news-h">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="section-head small-head">
+          <h2 id="news-h">News</h2>
+          <a class="more" href={u('/news/')}>Archive →</a>
+        </div>
+        <ul class="news" role="list">
+          {news.map((n) => (
+            <li>
+              <p class="news-meta"><time datetime={n.data.date}>{formatDate(n.data.date)}</time><span class={`tag tag-${n.data.category}`}>{NEWS_LABEL[n.data.category]}</span></p>
+              <p class="news-title">{n.data.link ? <a href={n.data.link}>{n.data.title}</a> : n.data.title}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="section-head small-head"><h2 id="funding-h">Funding</h2></div>
+        <ul class="grants" role="list" aria-labelledby="funding-h">
+          {activeGrants.map((g) => (
+            <li class="card">
+              <p class="g-sponsor">{g.data.sponsor}</p>
+              <p class="g-title">{g.data.title}</p>
+              <p class="small muted">{g.data.role}, {grantPeriod(g.data.start, g.data.end)}{g.data.amount ? `, ${money(g.data.amount)}` : ''}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted sponsors">Supported over the years by {site.sponsors.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="band join" aria-labelledby="join-h">
+    <div class="wrap">
+      <div class="join-inner on-ink reveal">
+        <div class="join-text">
+          <p class="eyebrow join-eyebrow">Join us</p>
+          <h2 id="join-h">Work with us on AI that people can trust.</h2>
+          <p class="lead">
+            {confirmed ? confirmed.data.description : 'We welcome enquiries from prospective students and collaborators.'}
+            {' '}Undergraduates, master's students and collaborators are welcome too.
+          </p>
+          <div class="button-row">
+            <a class="button button--solid" href={u('/join/')}>How to join</a>
+            <a class="button" href={`mailto:${site.email}`}>Email Dr. Talukder</a>
+          </div>
+        </div>
+        <img class="join-photo" src={u('/video/lab-tour-poster.jpg')} alt="Lab members gathered around a large screen as Dr. Talukder explains a system diagram in the SUPREME Lab." width="848" height="480" loading="lazy" />
+      </div>
+    </div>
+  </section>
+  <CopyScript />
+</Base>
+
+<style>
+  /* Domains */
+  .domain-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 52rem) { .domain-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 80rem) { .domain-grid { grid-template-columns: repeat(3, 1fr); } .interests { grid-template-columns: 1fr !important; } }
+  .domain {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--surface); border-radius: calc(var(--radius) + 6px); padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid color-mix(in srgb, var(--d) 18%, transparent); box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .domain::before {
+    content: ''; position: absolute; z-index: -1; width: 22rem; height: 22rem; right: -8rem; top: -10rem; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--d-glow) 45%, transparent), transparent 70%);
+  }
+  .domain::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--d), var(--d-glow)); }
+  .domain:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .domain-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  .domain-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 16px; color: #fff;
+    background: linear-gradient(135deg, var(--d), var(--d-glow)); box-shadow: 0 10px 24px -10px var(--d); }
+  .domain-count { font-size: var(--step--1); color: var(--slate); text-align: right; }
+  .domain-count strong { color: var(--d-text); }
+  .domain h3 { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .domain h3 a { text-decoration: none; }
+  .domain h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .domain h3 a:hover { color: var(--d-text); }
+  .domain:focus-within { outline: 3px solid var(--d); outline-offset: 3px; }
+  .domain h3 a:focus-visible { outline: none; }
+  .domain-q { color: var(--slate); margin-bottom: 1rem; }
+  .interests { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.45rem; font-size: var(--step--1); }
+  @media (min-width: 72rem) { .interests { grid-template-columns: 1fr 1fr; gap: 0.45rem 1.25rem; } }
+  .interests li { position: relative; padding-left: 1.4rem; line-height: 1.4; }
+  .interests li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.7rem; height: 0.7rem; border-radius: 4px; background: var(--d-soft); box-shadow: inset 0 0 0 2px var(--d); }
+  .domain-link { font-weight: 700; color: var(--d-text); text-decoration: none; font-size: var(--step--1); }
+
+  .featured { list-style: none; margin: 0; padding: 0; }
+
+  /* Projects */
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 48rem) { .projects { grid-template-columns: 1fr 1fr; } }
+  .project { padding: 1.5rem; border-top: 4px solid var(--d); }
+  .project .chips { margin-bottom: 0.75rem; }
+  .project h3 { font-size: var(--step-1); }
+  .project h3 a { text-decoration: none; }
+  .project h3 a:hover { color: var(--d-text); text-decoration: underline; text-decoration-color: var(--d); }
+  .project p { margin-bottom: 0.4rem; color: var(--slate); }
+  .active { display: flex; gap: 0.4rem; align-items: center; }
+
+  /* People */
+  .pi { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr; gap: 1.75rem; align-items: center; margin-bottom: 2.5rem; padding: clamp(1rem, 3vw, 1.75rem); }
+  .pi h3 { font-size: var(--step-3); margin-bottom: 0.2rem; }
+  .pi h3 a { text-decoration: none; }
+  .pi .eyebrow { margin-bottom: 0.4rem; }
+  .pi p:last-child { max-width: 62ch; margin: 0; }
+  @media (max-width: 36rem) { .pi { grid-template-columns: 6.5rem 1fr; } .pi p:last-child { grid-column: 1 / -1; } }
+  .faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.75rem 1.25rem; }
+  .faces li { text-align: center; }
+  .faces a { text-decoration: none; display: grid; justify-items: center; gap: 0.6rem; }
+  .ring { display: block; width: 100%; max-width: 8.5rem; aspect-ratio: 1; border-radius: 50%; padding: 4px; background: var(--aurora); transition: transform 0.25s ease; }
+  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--paper); }
+  .faces a:hover .ring { transform: scale(1.05) rotate(-2deg); }
+  .face-name { font-weight: 700; line-height: 1.25; }
+  .faces a:hover .face-name { color: var(--brand-text); }
+  .face-role { display: block; font-size: 0.85rem; line-height: 1.35; color: var(--slate); margin-top: 0.2rem; }
+
+  .alumni-strip { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .al-title { margin: 0; font-size: var(--step--1); color: var(--slate); }
+  .al-title strong { color: var(--ink); }
+  .al-faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; flex: 1; }
+  .al-faces li { margin-right: -0.6rem; }
+  .al-faces a { display: block; width: 3.1rem; height: 3.1rem; border-radius: 50%; border: 3px solid var(--surface); overflow: hidden; box-shadow: 0 2px 8px rgb(10 19 48 / 0.18); transition: transform 0.2s ease; position: relative; }
+  .al-faces a:hover, .al-faces a:focus-visible { transform: translateY(-4px) scale(1.12); z-index: 2; }
+  .al-faces :global(.portrait) { width: 100%; height: 100%; aspect-ratio: 1; border-radius: 0; font-size: 1rem; }
+  .alumni-strip .more { font-weight: 700; }
+
+  /* News + funding */
+  .split { display: grid; gap: 3rem var(--gap); }
+  @media (min-width: 60rem) { .split { grid-template-columns: 7fr 5fr; } }
+  .small-head { margin-bottom: 1rem; }
+  .small-head h2 { font-size: var(--step-3); }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { padding-block: 1rem; border-top: 1px solid var(--rule); }
+  .news-meta { display: flex; gap: 0.8rem; align-items: center; margin: 0 0 0.3rem; font-size: var(--step--1); color: var(--slate); }
+  .news-meta time { font-weight: 700; color: var(--ink); }
+  .tag { font-size: 0.75rem; font-weight: 700; padding: 0.2em 0.65em; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); }
+  .tag-publication { background: var(--violet-soft); color: var(--violet-text); }
+  .tag-award { background: #fff4d6; color: #8a5a00; }
+  .tag-grant { background: var(--green-soft); color: var(--green-text); }
+  .tag-people { background: var(--coral-soft); color: var(--coral-text); }
+  .news-title { margin: 0; font: 600 var(--step-1)/1.3 var(--serif); max-width: 60ch; }
+  .news-title a { text-decoration-thickness: 1px; }
+  .grants { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .grants li { padding: 1.1rem 1.25rem; border-left: 4px solid var(--green); }
+  .grants p { margin: 0 0 0.2rem; }
+  .g-sponsor { font-weight: 700; color: var(--green-text); font-size: var(--step--1); }
+  .g-title { font: 600 var(--step-0)/1.35 var(--serif); }
+  .sponsors { margin-top: 1rem; }
+
+  /* Join */
+  .join-inner {
+    display: grid; gap: 2rem; align-items: center; overflow: hidden; position: relative;
+    background: radial-gradient(40rem 24rem at 0% 0%, rgb(124 58 237 / 0.55), transparent 60%), radial-gradient(40rem 24rem at 100% 100%, rgb(14 165 233 / 0.5), transparent 60%), var(--ink);
+    color: #fff; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: calc(var(--radius) + 10px);
+  }
+  @media (min-width: 56rem) { .join-inner { grid-template-columns: 7fr 5fr; } }
+  .join-eyebrow { color: var(--green-glow); }
+  .join-inner h2 { font-size: var(--step-4); color: #fff; }
+  .join-inner .lead { color: #d5def5; }
+  .join-inner .button:not(.button--solid) { border-color: rgb(255 255 255 / 0.8); color: #fff; }
+  .join-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6); transform: rotate(1.5deg); border: 4px solid rgb(255 255 255 / 0.9); }
+</style>

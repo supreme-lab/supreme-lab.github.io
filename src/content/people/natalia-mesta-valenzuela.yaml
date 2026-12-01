@@ -1,0 +1,16 @@
+# Person record. Field reference: templates/person.yaml
+name: Natalia Mesta Valenzuela
+role: ms
+status: alumni
+photo: natalia.png
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education: []
+interests:
+- Security and privacy
+- Federated learning
+- Distributed systems
+themes:
+  - security-privacy
+  - federated-learning
+order: 21

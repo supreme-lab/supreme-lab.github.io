@@ -1,0 +1,1495 @@
+# SUPREME Lab publication database.
+#
+# One record per paper. The site builds the Publications page, BibTeX, theme
+# pages and people profiles from this file, so add each paper here once.
+#
+# Field reference and an annotated example: templates/publication.yaml
+# To add papers automatically: npm run sync-publications  (see docs/PUBLICATIONS.md)
+#
+# Inclusion rule: a record belongs here if the lab director or a current or
+# former lab member is an author. The legacy site also listed Dr. Talukder's
+# pre-lab publications (2013-2020); they are kept.
+#
+# Sources used for the 2026 migration:
+#   legacy-site  https://www.cs.utep.edu/stalukder/supremelab/publications.html
+#   pi-site      https://www.cs.utep.edu/stalukder/publication.html
+#   dblp         https://dblp.org/pid/203/0239.html  (read 2026-11-29)
+
+# ---------------------------------------------------------------- 2026
+- id: alam2026guardrails
+  title: "When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents"
+  authors: [Md Jahangir Alam, Ismail Hossain, Tanzim Ahad, Sai Puppala, Sajedul Talukder]
+  year: 2026
+  type: workshop
+  venue: "NeurIPS 2026 Workshop on Long-Context Foundation Models (LCFM)"
+  venue_short: "NeurIPS 2026 LCFM"
+  status: accepted
+  project_page: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
+  themes: [agentic-ai, security-privacy]
+  figure: alam2026guardrails.svg
+  figure_alt: "Animated diagram: token streams in five languages flow through a long context toward a guardrail shield and a tool; a harmful token slips through as the shield cracks, and a chart shows refusal rates falling faster for low-resource languages as context grows."
+  featured: true
+  summary: "Studies when safety guardrails fail for long-context, tool-using AI agents, and how that failure changes across languages, context lengths and tool interactions."
+  source: [pi-site]
+
+- id: lee2026agenticphysical
+  title: "Agentic Physical AI toward a Domain-Specific Foundation Model for Energy Systems: A Case Study on Nuclear Reactor Control"
+  authors: [Yoon Pyo Lee, Samrendra Roy, Kazuma Kobayashi, Sajedul Talukder, Diab Abueidda, Seid Koric, Souvik Chakraborty, Syed Bahauddin Alam]
+  year: 2026
+  type: journal
+  venue: "npj Artificial Intelligence"
+  venue_short: "npj AI 2026"
+  publisher: "Nature Portfolio"
+  url: https://www.nature.com/articles/s44387-026-00142-x
+  arxiv: "2512.23292"
+  themes: [agentic-ai, critical-infrastructure, applied-ml]
+  figure: lee2026agenticphysical.svg
+  figure_alt: "Animated diagram: a reactor core with moving control rods is driven by a 360M-parameter agent; simulated power trajectories converge onto the target line, with 92% of runs within 1% of target and 500 times less outcome variance."
+  featured: true
+  summary: "Introduces a 360M-parameter agentic physical AI model whose reactor-control policies are validated in closed-loop simulation. Scaling training to 100K scenarios collapses outcome variance by about 500x and reaches 92% success within 1% of target power."
+  source: [pi-site, dblp]
+
+- id: haque2026lamda
+  title: "LAMDA: A Longitudinal Android Malware Benchmark for Concept Drift Analysis"
+  authors: [Md Ahsanul Haque, Ismail Hossain, Md Mahmuduzzaman Kamol, Md Jahangir Alam, Suresh Kumar Amalapuram, Sajedul Talukder, Mohammad Saidur Rahman]
+  year: 2026
+  type: conference
+  venue: "14th International Conference on Learning Representations (ICLR)"
+  venue_short: "ICLR 2026"
+  url: https://iclr.cc/virtual/2026/poster/10011850
+  arxiv: "2505.18551"
+  project_page: https://iqsec-lab.github.io/LAMDA/
+  themes: [security-privacy, applied-ml]
+  figure: haque2026lamda.svg
+  figure_alt: "Animated scatter plot: clusters of benign apps and malware drift across a detector boundary fixed in 2013 as a timeline sweeps from 2013 to 2024, illustrating concept drift over 1M+ apps and 12 years."
+  featured: true
+  note: "Acceptance rate 28%"
+  summary: "A longitudinal Android malware benchmark with over one million apps from 12 years and 1,380 malware families. It shows how concept drift degrades standard detectors and supports systematic study of temporal robustness."
+  source: [pi-site, dblp]
+
+- id: hossain2026aiintheloop
+  title: "AI-in-the-Loop: Privacy Preserving Real-Time Scam Detection and Conversational Scam-baiting by Leveraging LLMs and Federated Learning"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2026
+  type: journal
+  venue: "Proceedings on Privacy Enhancing Technologies (PoPETs)"
+  venue_short: "PoPETs 2026"
+  volume: "2026"
+  issue: "1"
+  pages: "87-114"
+  doi: 10.56553/popets-2026-0006
+  url: https://petsymposium.org/popets/2026/popets-2026-0006.php
+  arxiv: "2509.05362"
+  project_page: https://supreme-lab.github.io/ai-in-the-loop/
+  themes: [agentic-ai, security-privacy, social-network-analysis, federated-learning]
+  figure: hossain2026aiintheloop.svg
+  figure_alt: "Animated diagram: a scammer and an AI scam-baiter exchange chat messages while phones send only model updates, not messages, to a global federated model."
+  featured: true
+  note: "Acceptance rate 20%"
+  summary: "A system that detects and disrupts scams during live conversations, while federated learning updates the models without sharing raw messages. It keeps engagement near 0.80 with PII leakage at or below 0.0085."
+  source: [pi-site, dblp]
+
+- id: puppala2026agentfence
+  title: "Agent-Fence: Mapping Security Vulnerabilities Across Deep Research Agents"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Yoonpyo Lee, Jay Yoo, Tanzim Ahad, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: symposium
+  venue: "AAAI Summer Symposium Series"
+  venue_short: "AAAI-SS 2026"
+  volume: "9"
+  issue: "1"
+  pages: "301-308"
+  doi: 10.1609/aaaiss.v9i1.42945
+  url: https://ojs.aaai.org/index.php/AAAI-SS/article/view/42945
+  arxiv: "2602.07652"
+  themes: [agentic-ai, security-privacy]
+  figure: puppala2026agentfence.svg
+  figure_alt: "Animated diagram: a packet moves through an agent pipeline of plan, memory, retrieve, tools and delegate stages, breaking at trust boundaries; 14 break classes light up and bars show break rates from 0.29 to 0.51 across eight architectures."
+  featured: true
+  summary: "A 14-class trust-boundary taxonomy covering planning, memory, retrieval, tool use and delegation. With the base model held fixed, security-break rates range from 0.29 to 0.51 across eight agent architectures."
+  source: [pi-site, dblp]
+
+- id: alam2026hallperm
+  title: "HALLPERM: Exposing the Safety Illusion in LLM Tool Use via Implicit Privilege Escalation and Semantic Risk"
+  authors: [Md Jahangir Alam, Tanzim Ahad, Ismail Hossain, Sai Puppala, Yoonpyo Lee, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: symposium
+  venue: "AAAI Summer Symposium Series"
+  venue_short: "AAAI-SS 2026"
+  volume: "9"
+  issue: "1"
+  pages: "238-245"
+  doi: 10.1609/aaaiss.v9i1.42937
+  url: https://ojs.aaai.org/index.php/AAAI-SS/article/view/42937
+  themes: [agentic-ai, security-privacy]
+  figure: alam2026hallperm.svg
+  figure_alt: "Animated diagram: a schema-valid JSON tool call reading /etc/shadow is scanned and flagged as privilege escalation; bars compare 0.78% schema violations with 65.95% unsafe semantic intent."
+  summary: "Across 768 evaluations of tool-using LLMs, explicit schema violations occur in 0.78% of cases while unsafe semantic intent appears in 65.95%: schema compliance does not imply safe behavior."
+  source: [pi-site, dblp]
+
+- id: hossain2026safetygeometry
+  title: "When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models"
+  authors: [Ismail Hossain, Sai Puppala, Jannatul Ferdaus, Md Jahangir Alam, Tanzim Ahad, Yoonpyo Lee, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: symposium
+  venue: "AAAI Summer Symposium Series"
+  venue_short: "AAAI-SS 2026"
+  volume: "9"
+  issue: "1"
+  pages: "255-263"
+  doi: 10.1609/aaaiss.v9i1.42939
+  url: https://ojs.aaai.org/index.php/AAAI-SS/article/view/42939
+  arxiv: "2605.02914"
+  themes: [agentic-ai, security-privacy]
+  figure: hossain2026safetygeometry.svg
+  figure_alt: "Animated embedding plot: benign and harmful clusters separated by a boundary collapse together after fine-tuning and separate again with FW-SSR, while the refusal rate changes from 85% to 0% to 75%."
+  summary: "Benign domain fine-tuning alone can destroy a guard model's safety geometry, taking Granite Guardian's refusal rate from 85% to 0%. The proposed FW-SSR regularizer restores 75% refusal and cuts WildGuard attack success to 3.6%."
+  source: [pi-site, dblp]
+
+- id: ahad2026sif
+  title: "Semantic Intent Fragmentation: A Single-Shot Compositional Attack on Multi-Agent AI Pipelines"
+  authors: [Tanzim Ahad, Ismail Hossain, Md Jahangir Alam, Sai Puppala, Yoonpyo Lee, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: symposium
+  venue: "AAAI Summer Symposium Series"
+  venue_short: "AAAI-SS 2026"
+  volume: "9"
+  issue: "1"
+  pages: "229-237"
+  doi: 10.1609/aaaiss.v9i1.42936
+  url: https://ojs.aaai.org/index.php/AAAI-SS/article/view/42936
+  arxiv: "2604.08608"
+  themes: [agentic-ai, security-privacy]
+  figure: ahad2026sif.svg
+  figure_alt: "Animated diagram: one harmful plan splits into four harmless-looking pieces that each pass a separate filter, then reassemble on the other side where only a plan-level check catches it; 71% of 14 enterprise scenarios succeed."
+  summary: "Individually benign subtasks can compose into a policy-violating plan. The attack succeeds in 71% of 14 enterprise scenarios while every subtask passes safety filters; plan-level checking catches all observed attacks with no false positives."
+  source: [pi-site, dblp]
+
+- id: roy2026gradientfree
+  title: "Gradient-Free Continual Learning in Spiking Neural Networks via Inter-Spike Interval Regularization"
+  authors: [Samrendra Roy, Kazuma Kobayashi, Souvik Chakraborty, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2604.16496"
+  themes: [applied-ml]
+  figure: roy2026gradientfree.svg
+  figure_alt: "Animated spike raster: six spiking neurons fire trains of spikes while a cursor sweeps inter-spike intervals, and tasks one, two and three are learned in sequence without forgetting."
+  source: [dblp]
+
+- id: roy2026neuromorphic
+  title: "Neuromorphic Continual Learning for Sequential Deployment of Nuclear Plant Monitoring Systems"
+  authors: [Samrendra Roy, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2604.18611"
+  themes: [security-privacy, critical-infrastructure, applied-ml]
+  figure: roy2026neuromorphic.svg
+  figure_alt: "Animated diagram: a nuclear plant cooling tower and reactor feed sensor data to a neuromorphic spiking monitor that is deployed in three sequential phases while retaining accuracy on earlier ones."
+  source: [dblp]
+
+- id: hossain2026artofjailbreak
+  title: "The Art of the Jailbreak: Formulating Jailbreak Attacks for LLM Security Beyond Binary Scoring"
+  authors: [Ismail Hossain, Tanzim Ahad, Md Jahangir Alam, Sai Puppala, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2605.09225"
+  themes: [agentic-ai, security-privacy]
+  figure: hossain2026artofjailbreak.svg
+  figure_alt: "Animated diagram: a binary pass/fail judge toggles beside a graded harm score with a moving needle, and attack prompts land at different rings of a target, showing graded rather than binary scoring."
+  source: [dblp]
+
+- id: ahad2026misattribution
+  title: "The Misattribution Gap: When Memory Poisoning Looks Like Model Failure in Agentic AI Systems"
+  authors: [Tanzim Ahad, Ismail Hossain, Md Jahangir Alam, Sai Puppala, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2605.22842"
+  themes: [agentic-ai, security-privacy]
+  figure: ahad2026misattribution.svg
+  figure_alt: "Animated diagram: a poisoned card slides into agent memory, the LLM produces a wrong action, and the blame arrow first points to model failure, then to the poisoned memory."
+  source: [dblp]
+
+- id: hossain2026skillecosystems
+  title: "Benchmarking Security Risk Detection and Verification in Open Agentic Skill Ecosystems"
+  authors: [Ismail Hossain, Sai Puppala, Zhuoran Lu, Sajedul Talukder, Nan Jiang]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2606.00925"
+  themes: [agentic-ai, security-privacy]
+  figure: hossain2026skillecosystems.svg
+  figure_alt: "Animated diagram: skill packages from an open marketplace pass through static and LLM verification and are routed to install or block, checked for exfiltration, privilege, injection, supply-chain and obfuscation risks."
+  source: [dblp]
+
+- id: hossain2026skillvetbench
+  title: "SkillVetBench: LLM-as-Judge for Multi-Dimensional Security Risk Evaluation in Open-Source LLM Agent Skills"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Tanzim Ahad, Sajedul Talukder]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2606.15899"
+  themes: [agentic-ai, security-privacy]
+  figure: hossain2026skillvetbench.svg
+  figure_alt: "Animated radar chart: an LLM judge scores three agent skills across six risk dimensions, exfiltration, privilege, injection, supply chain, obfuscation and persistence, with each skill’s profile appearing in turn."
+  source: [dblp]
+
+- id: ahad2026influence
+  title: "Influence Is Not Authority: When Causal Guardrail Signals Make Legitimate Tool Use Look Like an Attack in Tool-Using LLM Agents"
+  authors: [Tanzim Ahad, Ismail Hossain, Md Jahangir Alam, Sai Puppala, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2026
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2608.29942"
+  themes: [agentic-ai, security-privacy]
+  figure: ahad2026influence.svg
+  figure_alt: "Animated diagram: a user with authority and a retrieved document with influence both reach an agent that makes a legitimate calendar call; a causal guardrail first flags it as an attack, then it is cleared as legitimate use."
+  source: [dblp]
+
+# ---------------------------------------------------------------- 2025
+- id: puppala2025dynamicumap
+  title: "LLM-Guided Dynamic-UMAP for Personalized Federated Graph Learning"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2025
+  type: conference
+  venue: "34th ACM International Conference on Information and Knowledge Management (CIKM)"
+  venue_short: "CIKM 2025"
+  arxiv: "2511.09438"
+  themes: [security-privacy, federated-learning]
+  figure: puppala2025dynamicumap.svg
+  figure_alt: "Animated diagram: 5 graph clients send model updates to a Bayesian personal model that includes a large language model; raw data never leaves the clients."
+  note: "Acceptance rate 19.4%"
+  summary: "Combines LLM-guided augmentation with Dynamic UMAP and Bayesian personalized federated learning, aligning language-model representations with each client's graph for privacy-constrained node classification and link prediction."
+  source: [pi-site, dblp]
+
+- id: alam2025cprs
+  title: "Comprehensive Privacy Risk Assessment in Social Networks Using User Attributes, Social Graphs, and Text Analysis"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2025
+  type: conference
+  venue: "36th ACM Conference on Hypertext and Social Media (HT)"
+  venue_short: "Hypertext 2025"
+  pages: "68-75"
+  doi: 10.1145/3720553.3746686
+  arxiv: "2507.15124"
+  themes: [security-privacy, social-network-analysis]
+  figure: alam2025cprs.svg
+  figure_alt: "Animated diagram: profile attributes, social graph, posts and text feed into a single privacy-risk score, shown as a gauge whose needle swings from low (green) to high (red)."
+  featured: true
+  note: "Acceptance rate 22%"
+  summary: "A single privacy-risk score that combines profile attributes, graph structure and user-generated content. On Facebook and Koo data, graph structure is the largest average source of risk; 85% of study participants found the resulting dashboard clear and actionable."
+  source: [pi-site, dblp]
+
+- id: alam2025digitaldeviance
+  title: "LLMs Against Digital Deviance: Scalable Hate Speech Detection in Low-Resource and Code-Mixed Social Media"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2025
+  type: conference
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2025"
+  publisher: "Springer"
+  doi: 10.1007/978-3-032-13509-4_30
+  themes: [social-network-analysis, applied-ml]
+  figure: alam2025digitaldeviance.svg
+  figure_alt: "Animated diagram: short social-media posts in Bangla flow into a LLM, which labels each one as hate or not hate."
+  note: "Acceptance rate 19.6%"
+  summary: "Benchmarks LLMs for Bengali hate-speech detection on more than 120K samples, including transliterated and code-mixed text. Fine-tuned LLMs exceed 90% macro-F1; a DeepSeek and XLM-R ensemble reaches 91.2%."
+  source: [pi-site]
+
+- id: alam2025beyondtransformers
+  title: "Beyond Transformers: Leveraging Large Language Models and Encoder-Decoder Architectures for Emotion Detection in Low-Resource Language"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2025
+  type: conference
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2025"
+  publisher: "Springer"
+  pages: "464-475"
+  doi: 10.1007/978-3-032-14107-1_38
+  themes: [social-network-analysis, applied-ml]
+  figure: alam2025beyondtransformers.svg
+  figure_alt: "Animated diagram: short social-media posts in Bangla flow into a LLM, which labels each one as sad or joy or anger."
+  source: [dblp]
+
+- id: hossain2025evolvex
+  title: "EVOLVE-X: Embedding Fusion and Language Prompting for User Evolution Forecasting on Social Media"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2025
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2507.16847"
+  themes: [social-network-analysis]
+  figure: hossain2025evolvex.svg
+  figure_alt: "Animated diagram: a social network around one user grows across 3 time steps, and a fine-tuned LLM model forecasts the next step, drawn with dashed lines."
+  source: [dblp]
+
+- id: puppala2025vgmm
+  title: "Variational Gaussian Mixture Manifold Models for Client-Specific Federated Personalization"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2025
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2509.10521"
+  themes: [security-privacy, federated-learning]
+  figure: puppala2025vgmm.svg
+  figure_alt: "Animated diagram: 5 phone clients send model updates to a mixture prior, grouping themselves into clusters; raw data never leaves the clients."
+  source: [dblp]
+
+- id: puppala2025optimusq
+  title: "Optimus-Q: Utilizing Federated Learning in Adaptive Robots for Intelligent Nuclear Power Plant Operations through Quantum Cryptography"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2025
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2511.15614"
+  themes: [security-privacy, federated-learning, critical-infrastructure, applied-ml]
+  figure: puppala2025optimusq.svg
+  figure_alt: "Animated diagram: 4 robot clients send model updates to a plant model; raw data never leaves the clients."
+  source: [dblp]
+
+- id: puppala2025contentadaptation
+  title: "Real-Time Personalized Content Adaptation through Matrix Factorization and Context-Aware Federated Learning"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2025
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2511.18489"
+  themes: [security-privacy, federated-learning]
+  figure: puppala2025contentadaptation.svg
+  figure_alt: "Animated diagram: a sparse users-by-content matrix fills in as it is factorized into latent user and content factors, trained with context-aware federated learning."
+  source: [dblp]
+
+# ---------------------------------------------------------------- 2024
+- id: hossain2024visualicwsm
+  title: "A Visual Approach to Tracking Emotional Sentiment Dynamics in Social Network Commentaries"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder, Zahidur Talukder]
+  year: 2024
+  type: conference
+  venue: "18th International AAAI Conference on Web and Social Media (ICWSM)"
+  venue_short: "ICWSM 2024"
+  volume: "18"
+  pages: "596-609"
+  doi: 10.1609/icwsm.v18i1.31337
+  url: https://ojs.aaai.org/index.php/ICWSM/article/view/31337
+  themes: [social-network-analysis]
+  figure: hossain2024visualicwsm.svg
+  figure_alt: "Animated diagram: comments in a social-media thread appear one by one, pass through a RoBERTa emotion model, and stream charts draw how approval, toxicity, hate, threat rise and fall across the conversation."
+  featured: true
+  note: "Acceptance rate 19%"
+  summary: "Combines RoBERTa-based emotion prediction with recursive aggregation over comment threads to track approval, toxicity, hate, threat and related sentiment over time."
+  source: [legacy-site, pi-site, dblp]
+
+- id: hossain2024visualsnam
+  title: "A Visual Approach to Tracking Emotional Sentiment Dynamics in Social Network Commentaries"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: journal
+  venue: "Social Network Analysis and Mining"
+  venue_short: "SNAM 2024"
+  publisher: "Springer"
+  volume: "14"
+  issue: "1"
+  pages: "182"
+  doi: 10.1007/s13278-024-01332-8
+  themes: [social-network-analysis]
+  figure: hossain2024visualsnam.svg
+  figure_alt: "Animated diagram: comments in a social-media thread appear one by one, pass through a RoBERTa emotion model, and stream charts draw how approval, toxicity, insult, relationship rise and fall across the conversation."
+  source: [dblp]
+
+- id: puppala2024socfedgpt
+  title: "SocFedGPT: Federated GPT-Based Adaptive Content Filtering System Leveraging User Interactions in Social Networks"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2024"
+  publisher: "Springer"
+  pages: "79-88"
+  doi: 10.1007/978-3-031-78548-1_8
+  arxiv: "2408.05243"
+  themes: [security-privacy, social-network-analysis, federated-learning]
+  figure: puppala2024socfedgpt.svg
+  figure_alt: "Animated diagram: 5 user clients send model updates to a federated GPT that includes a large language model; raw data never leaves the clients."
+  source: [dblp]
+
+- id: alam2024echochambers
+  title: "Combating Echo Chambers in Online Social Network by Increasing Content Diversity in Recommendation"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2024"
+  publisher: "Springer"
+  pages: "240-256"
+  doi: 10.1007/978-3-031-78554-2_16
+  themes: [social-network-analysis]
+  figure: alam2024echochambers.svg
+  figure_alt: "Animated diagram: two tightly clustered communities, red and blue, are connected by green bridges as the recommender adds diverse content that crosses between them."
+  source: [dblp]
+
+- id: hossain2024evolve
+  title: "EVOLVE: Predicting User Evolution and Network Dynamics in Social Media Using Fine-Tuned GPT-Like Model"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: workshop
+  venue: "ASONAM 2024 Workshops"
+  venue_short: "ASONAM 2024 Workshops"
+  publisher: "Springer"
+  pages: "379-395"
+  doi: 10.1007/978-3-031-85386-9_27
+  arxiv: "2407.09691"
+  themes: [social-network-analysis]
+  figure: hossain2024evolve.svg
+  figure_alt: "Animated diagram: a social network around one user grows across 3 time steps, and a fine-tuned GPT model forecasts the next step, drawn with dashed lines."
+  source: [dblp]
+
+- id: alam2024camera
+  title: "CAMERA: Context Based Emotion Detection Framework and Its Evaluation"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2024
+  type: workshop
+  venue: "ASONAM 2024 Workshops"
+  venue_short: "ASONAM 2024 Workshops"
+  publisher: "Springer"
+  pages: "397-416"
+  doi: 10.1007/978-3-031-85386-9_28
+  themes: [social-network-analysis, applied-ml]
+  figure: alam2024camera.svg
+  figure_alt: "Animated diagram: comments in a social-media thread appear one by one, pass through a context model emotion model, and stream charts draw how joy, anger, fear, sadness rise and fall across the conversation."
+  source: [dblp]
+
+- id: zaman2024pso
+  title: "Towards Communication-Efficient Federated Learning Through Particle Swarm Optimization and Knowledge Distillation"
+  authors: [Saika Zaman, Sajedul Talukder, Md. Zarif Hossain, Sai Puppala, Ahmed Imteaj]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "510-518"
+  doi: 10.1109/COMPSAC61105.2024.00075
+  themes: [security-privacy, federated-learning]
+  figure: zaman2024pso.svg
+  figure_alt: "Animated diagram: 5 laptop clients send model updates to a student model, guided by particle-swarm optimization; raw data never leaves the clients."
+  source: [dblp]
+
+- id: alam2024socialguard
+  title: "SocialGuard: Bangla Text-Based Gender Identification for Enhancing Integrity in Social Networks"
+  authors: [Md Jahangir Alam, Sultan Ahmed, Ismail Hossain, Sai Puppala, Zahidur Talukder, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "594-604"
+  doi: 10.1109/COMPSAC61105.2024.00086
+  themes: [social-network-analysis]
+  figure: alam2024socialguard.svg
+  figure_alt: "Animated diagram: short social-media posts in Bangla flow into a LLM, which labels each one as female or male."
+  source: [dblp]
+
+- id: puppala2024scale
+  title: "SCALE: Self-Regulated Clustered FederAted LEarning in a Homogeneous Environment"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Zahidur Talukder, Syed Bahauddin, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "801-806"
+  doi: 10.1109/COMPSAC61105.2024.00112
+  arxiv: "2407.18387"
+  themes: [security-privacy, federated-learning]
+  figure: puppala2024scale.svg
+  figure_alt: "Animated diagram: 5 laptop clients send model updates to a hybrid aggregation, grouping themselves into clusters; raw data never leaves the clients."
+  note: "Acceptance rate 23%"
+  summary: "Dynamic clustering and hybrid decentralized aggregation reduce federated learning's dependence on central infrastructure, with nearly 10x lower communication overhead."
+  source: [pi-site, dblp]
+
+- id: hasan2024threatintel
+  title: "Distributed Threat Intelligence at the Edge Devices: A Large Language Model-Driven Approach"
+  authors: [Syed Mhamudul Hasan, Alaa M. Alotaibi, Sajedul Talukder, Abdur Rahman Bin Shahid]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "1496-1497"
+  doi: 10.1109/COMPSAC61105.2024.00206
+  arxiv: "2405.08755"
+  themes: [security-privacy, applied-ml]
+  figure: hasan2024threatintel.svg
+  figure_alt: "Animated diagram: edge devices report events to a language-model threat-intelligence hub, which shares indicators of compromise back to every device."
+  source: [pi-site, dblp]
+
+- id: alam2024multimodal
+  title: "Advancements in Multimodal Social Media Post Summarization: Integrating GPT-4 for Enhanced Understanding"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "1934-1940"
+  doi: 10.1109/COMPSAC61105.2024.00307
+  themes: [social-network-analysis]
+  figure: alam2024multimodal.svg
+  figure_alt: "Animated diagram: a social-media post with an image and text passes through GPT-4, which writes a short summary line by line."
+  source: [dblp]
+
+- id: puppala2024scan
+  title: "SCAN: A HealthCare Personalized ChatBot with Federated Learning Based GPT"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "48th IEEE International Conference on Computers, Software, and Applications (COMPSAC)"
+  venue_short: "COMPSAC 2024"
+  pages: "1945-1951"
+  doi: 10.1109/COMPSAC61105.2024.00309
+  themes: [security-privacy, federated-learning, applied-ml]
+  figure: puppala2024scan.svg
+  figure_alt: "Animated diagram: 4 chat clients send model updates to a federated GPT that includes a large language model; raw data never leaves the clients."
+  source: [dblp]
+
+- id: puppala2024safari
+  title: "SAFARI: Self-regulAted Clustered FederAted Learning in a HeteRogeneous EnvIronment"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "International Conference on Machine Learning and Applications (ICMLA)"
+  venue_short: "ICMLA 2024"
+  pages: "394-399"
+  doi: 10.1109/ICMLA61862.2024.00059
+  themes: [security-privacy, federated-learning]
+  figure: puppala2024safari.svg
+  figure_alt: "Animated diagram: 6 phone clients send model updates to a hybrid aggregation, grouping themselves into clusters; raw data never leaves the clients."
+  summary: "Dynamic proximity-based clustering and hybrid decentralized aggregation cut federated-learning communication by up to 10x across five datasets while speeding up training."
+  source: [pi-site, dblp]
+
+- id: hossain2024socialrec
+  title: "SocialRec: User Activity Based Post Weighted Dynamic Personalized Post Recommendation System in Social Media"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2407.09747"
+  themes: [social-network-analysis]
+  figure: hossain2024socialrec.svg
+  figure_alt: "Animated diagram: posts in a feed reorder as activity weights for likes, comments, shares and dwell time grow."
+  source: [dblp]
+
+- id: puppala2024genaiblockchain
+  title: "Generative AI like ChatGPT in Blockchain Federated Learning: Use Cases, Opportunities and Future"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder, Jannatul Ferdaus, Mahedi Hasan, Sameera Pisupati, Shanmukh Mathukumilli]
+  year: 2024
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2407.18358"
+  themes: [security-privacy, federated-learning]
+  figure: puppala2024genaiblockchain.svg
+  figure_alt: "Animated diagram: 5 laptop clients send model updates to a blockchain ledger recorded on a blockchain; raw data never leaves the clients."
+  source: [dblp]
+
+- id: puppala2024flash
+  title: "FLASH: Federated Learning-Based LLMs for Advanced Query Processing in Social Networks through RAG"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  year: 2024
+  type: preprint
+  venue: "arXiv"
+  status: preprint
+  arxiv: "2408.05242"
+  themes: [security-privacy, social-network-analysis, federated-learning]
+  figure: puppala2024flash.svg
+  figure_alt: "Animated diagram: 5 user clients send model updates to a federated LLM with a language model and retrieved documents; raw data never leaves the clients."
+  source: [dblp]
+
+# ---------------------------------------------------------------- 2023
+- id: talukder2023zerotrust
+  title: "Developing an AI-Powered Zero-Trust Cybersecurity Framework for Malware Prevention in Nuclear Power Plants"
+  authors: [Sajedul Talukder, Palash Kumar Bhowmik, Piyush Sabharwall, Syed Bahauddin Alam]
+  year: 2023
+  type: conference
+  venue: "ANS Winter Conference and Expo, Transactions of the American Nuclear Society"
+  venue_short: "ANS Winter 2023"
+  pdf: https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_76095.pdf
+  themes: [security-privacy, critical-infrastructure]
+  figure: talukder2023zerotrust.svg
+  figure_alt: "Animated diagram: a nuclear power plant inside a dashed zero-trust perimeter; incoming threats are stopped at the boundary while continuous authentication, behavior analytics and endpoint protection run."
+  featured: true
+  summary: "An AI-enabled zero-trust architecture for nuclear power plants that combines continuous authentication with behavioral analytics, endpoint protection, network segmentation and continuous monitoring."
+  source: [legacy-site, pi-site]
+
+- id: gupta2023adversarialnpp
+  title: "Adversarial AI Threats on Digitization of Nuclear Power Plants"
+  authors: [Kishor Datta Gupta, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2023
+  type: conference
+  venue: "ANS Winter Conference and Expo, Transactions of the American Nuclear Society"
+  venue_short: "ANS Winter 2023"
+  themes: [security-privacy, critical-infrastructure]
+  figure: gupta2023adversarialnpp.svg
+  figure_alt: "Animated diagram: a nuclear plant sends a sensor signal; an adversarial perturbation distorts the signal and fools the AI model that monitors it."
+  source: [legacy-site]
+
+- id: siddique2023ics
+  title: "Challenges and Opportunities of Computational Intelligence in Industrial Control System (ICS)"
+  authors: [Sunzida Siddique, Mohd Ariful Haque, Rakib Hossain Rifat, Laxmi Rani Das, Sajedul Talukder, Syed Bahauddin Alam, Kishor Datta Gupta]
+  year: 2023
+  type: conference
+  venue: "IEEE Symposium Series on Computational Intelligence (SSCI)"
+  venue_short: "SSCI 2023"
+  pages: "1158-1163"
+  doi: 10.1109/SSCI52147.2023.10371954
+  themes: [security-privacy, critical-infrastructure]
+  figure: siddique2023ics.svg
+  figure_alt: "Animated diagram: a plant controlled by three programmable logic controllers whose status lights blink, overseen by computational intelligence."
+  source: [legacy-site, dblp]
+
+- id: bhowmik2023nuclearintegrated
+  title: "Nuclear-Integrated Energy Units: Advancing Cybersecurity for Resilient Energy Systems"
+  authors: [Palash Kumar Bhowmik, Syed Bahauddin Alam, Sajedul Talukder, Piyush Sabharwall]
+  year: 2023
+  type: conference
+  venue: "IEEE International Conference on Systems, Man, and Cybernetics (SMC)"
+  venue_short: "SMC 2023"
+  themes: [security-privacy, critical-infrastructure]
+  figure: bhowmik2023nuclearintegrated.svg
+  figure_alt: "Animated diagram: a nuclear plant connected with solar, wind and storage units in a secured, nuclear-integrated energy system."
+  source: [legacy-site]
+
+- id: alam2023zkp
+  title: "Combating Identity Attacks in Online Social Networks: A Multi-Layered Framework Using Zero-Knowledge Proof and Permissioned Blockchain"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2023
+  type: conference
+  venue: "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2023"
+  pages: "636-643"
+  doi: 10.1145/3625007.3627722
+  themes: [security-privacy, social-network-analysis]
+  figure: alam2023zkp.svg
+  figure_alt: "Animated diagram: a user sends a zero-knowledge proof to a verifier, which accepts it with a check mark while the name, ID number and birth date stay hidden; blocks are appended to a Hyperledger Fabric ledger below."
+  note: "Acceptance rate 14%"
+  summary: "Combines zero-knowledge proofs with Hyperledger Fabric to verify social-network identities without exposing sensitive identity data. In a 50-user prototype it blocked fraudulent, cloned and duplicate account creation."
+  source: [legacy-site, pi-site, dblp]
+
+- id: hossain2023monitoring
+  title: "Monitoring Dynamics of Emotional Sentiment in Social Network Commentaries"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
+  year: 2023
+  type: conference
+  venue: "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2023"
+  pages: "51-55"
+  doi: 10.1145/3625007.3627730
+  themes: [social-network-analysis]
+  figure: hossain2023monitoring.svg
+  figure_alt: "Animated diagram: comments in a social-media thread appear one by one, pass through a RoBERTa emotion model, and stream charts draw how positive, negative, toxic, neutral rise and fall across the conversation."
+  note: "Acceptance rate 14%"
+  source: [legacy-site, pi-site, dblp]
+
+- id: ahmed2023bangla
+  title: "Towards Addressing Identity Deception in Social Media using Bangla Text-Based Gender Identification"
+  authors: [Sultan Ahmed, Md Jahangir Alam, Sajedul Talukder, Ismail Hossain]
+  year: 2023
+  type: conference
+  venue: "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2023"
+  pages: "72-76"
+  doi: 10.1145/3625007.3627732
+  themes: [social-network-analysis]
+  figure: ahmed2023bangla.svg
+  figure_alt: "Animated diagram: short social-media posts in Bangla flow into a LLM, which labels each one as claimed: female or predicted: male."
+  note: "Acceptance rate 14%"
+  source: [legacy-site, dblp]
+
+- id: hossain2023flid
+  title: "FLID: Intrusion Attack and Defense Mechanism for Federated Learning Empowered Connected Autonomous Vehicles (CAVs) Application"
+  authors: [Md. Zarif Hossain, Ahmed Imteaj, Saika Zaman, Abdur Rahman Bin Shahid, Sajedul Talukder, M. Hadi Amini]
+  year: 2023
+  type: conference
+  venue: "IEEE Conference on Dependable and Secure Computing (DSC)"
+  venue_short: "DSC 2023"
+  pages: "1-8"
+  doi: 10.1109/DSC61021.2023.10354149
+  themes: [security-privacy, federated-learning]
+  figure: hossain2023flid.svg
+  figure_alt: "Animated diagram: 5 car clients send model updates to a global model, one client sends a poisoned update that is blocked; raw data never leaves the clients."
+  source: [pi-site, dblp]
+
+- id: hossain2023dpfl
+  title: "Collaborative Differentially Private Federated Learning Framework for the Prediction of Diabetic Retinopathy"
+  authors: [Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2023
+  month: 2
+  type: conference
+  venue: "2nd IEEE International Conference on AI in Cybersecurity (ICAIC)"
+  venue_short: "ICAIC 2023"
+  pages: "1-6"
+  doi: 10.1109/ICAIC57335.2023.10044122
+  themes: [security-privacy, federated-learning, applied-ml]
+  figure: hossain2023dpfl.svg
+  figure_alt: "Animated diagram: 4 hospital clients send model updates to a DR classifier, with noise added to each update for differential privacy; raw data never leaves the clients."
+  source: [legacy-site, dblp]
+
+- id: puppala2023lead
+  title: "Machine Learning and Sentiment Analysis for Predicting Environmental Lead Toxicity in Children at the ZIP Code Level"
+  authors: [Sai Puppala, Ismail Hossain, Sajedul Talukder]
+  year: 2023
+  month: 2
+  type: conference
+  venue: "2nd IEEE International Conference on AI in Cybersecurity (ICAIC)"
+  venue_short: "ICAIC 2023"
+  pages: "1-6"
+  doi: 10.1109/ICAIC57335.2023.10044177
+  themes: [applied-ml]
+  figure: puppala2023lead.svg
+  figure_alt: "Animated map: a hexagon grid of ZIP codes pulses from low (green) to very high (red) predicted lead-toxicity risk, alongside local social-media posts used for sentiment analysis."
+  source: [legacy-site, dblp]
+
+- id: alam2023blockchainrobotics
+  title: "Utilizing Blockchain for Safeguarding IoT-Based Robotic Networks from Spoofing Attacks"
+  authors: [Tauhidul Alam, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Building Cybersecurity Applications with Blockchain and Smart Contracts"
+  publisher: "Springer Nature"
+  themes: [security-privacy, critical-infrastructure]
+  figure: alam2023blockchainrobotics.svg
+  figure_alt: "Animated diagram: a robot signs a transaction that is recorded on a blockchain of linked blocks and delivered to the robot network."
+  source: [legacy-site]
+
+- id: talukder2023egov
+  title: "Blockchain-Integrated Secure Framework for Enhanced E-Government Services"
+  authors: [Sajedul Talukder, Md Jahangir Alam, Ismail Hossain, Sai Puppala]
+  year: 2023
+  type: chapter
+  venue: "Building Cybersecurity Applications with Blockchain and Smart Contracts"
+  publisher: "Springer Nature"
+  themes: [security-privacy]
+  figure: talukder2023egov.svg
+  figure_alt: "Animated diagram: a citizen signs a transaction that is recorded on a blockchain of linked blocks and delivered to the government service."
+  source: [legacy-site]
+
+- id: jahangir2023imaginginformatics
+  title: "Introduction to Medical Imaging Informatics"
+  authors: [Md. Zihad Bin Jahangir, Ruksat Hossain, Riadul Islam, Md Abdullah Al Nasim, Md. Mahim Anjum Haque, Md Jahangir Alam, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  arxiv: "2306.00421"
+  themes: [applied-ml]
+  figure: jahangir2023imaginginformatics.svg
+  figure_alt: "Animated diagram: imaging data flows from the scanner to PACS, the electronic health record, an AI model and the clinician."
+  source: [legacy-site, dblp]
+
+- id: biswas2023activelearning
+  title: "Active Learning on Medical Image"
+  authors: [Angona Biswas, Md Abdullah Al Nasim, Md Shahin Ali, Ismail Hossain, Md Azim Ullah, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  themes: [applied-ml]
+  figure: biswas2023activelearning.svg
+  figure_alt: "Animated diagram: from a pool of unlabeled scans, the most uncertain ones blink and are sent to a radiologist for labels that retrain the model."
+  source: [legacy-site]
+
+- id: biswas2023gan
+  title: "Generative Adversarial Networks for Data Augmentation"
+  authors: [Angona Biswas, Md Abdullah Al Nasim, Al Imran, Anika Tabassum Sejuty, Fabliha Fairooz, Sai Puppala, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  arxiv: "2306.02019"
+  themes: [applied-ml]
+  figure: biswas2023gan.svg
+  figure_alt: "Animated diagram: a generator creates synthetic medical scans that a discriminator judges real or fake, augmenting the training data."
+  source: [legacy-site, dblp]
+
+- id: sarker2023casestudies
+  title: "Case Studies on X-Ray Imaging, MRI and Nuclear Imaging"
+  authors: [Shuvra Sarker, Angona Biswas, Md Abdullah Al Nasim, Md Shahin Ali, Sai Puppala, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  arxiv: "2306.02055"
+  themes: [critical-infrastructure, applied-ml]
+  figure: sarker2023casestudies.svg
+  figure_alt: "Animated diagram: four imaging modalities appear in turn: X-ray, MRI, CT and nuclear imaging."
+  source: [legacy-site, dblp]
+
+- id: jidney2023automl
+  title: "AutoML Systems for Medical Imaging"
+  authors: [Tasmia Tahmida Jidney, Angona Biswas, Md Abdullah Al Nasim, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder, Mofazzal Hossain, Md. Azim Ullah]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  arxiv: "2306.04750"
+  themes: [applied-ml]
+  figure: jidney2023automl.svg
+  figure_alt: "Animated diagram: an AutoML loop searches over preprocessing, architecture and hyper-parameters, evaluating each candidate for medical imaging."
+  source: [legacy-site, dblp]
+
+- id: islam2023modalities
+  title: "Introduction of Medical Imaging Modalities"
+  authors: [S. K. M. Shadekul Islam, Md Abdullah Al Nasim, Ismail Hossain, Md Azim Ullah, Kishor Datta Gupta, Sajedul Talukder, Md Monjur Hossain Bhuiyan]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  themes: [applied-ml]
+  figure: islam2023modalities.svg
+  figure_alt: "Animated diagram: four imaging modalities appear in turn: X-ray, MRI, CT and nuclear imaging."
+  source: [legacy-site]
+
+- id: bhuiyan2023onlinelearning
+  title: "Online Learning for X-Ray, CT or MRI"
+  authors: [Mosabbir Bhuiyan, Md Abdullah Al Nasim, Sarwar Saif, Kishor Datta Gupta, Md Jahangir Alam, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Data-driven Approaches to Medical Imaging"
+  publisher: "Springer Nature"
+  arxiv: "2306.06491"
+  themes: [applied-ml]
+  figure: bhuiyan2023onlinelearning.svg
+  figure_alt: "Animated diagram: X-ray, CT and MRI scans stream into a model that updates after each one."
+  source: [legacy-site, dblp]
+
+- id: hossain2023retinopathychapter
+  title: "Predicting Diabetic Retinopathy Using Federated Deep Learning"
+  authors: [Ismail Hossain, Sai Puppala, Ahmed Imteaj, Sajedul Talukder]
+  year: 2023
+  type: chapter
+  venue: "Distributed Machine Learning and Optimization: Theory and Applications"
+  status: accepted
+  themes: [security-privacy, federated-learning, applied-ml]
+  figure: hossain2023retinopathychapter.svg
+  figure_alt: "Animated diagram: a retinal image is scanned and graded into diabetic-retinopathy severity levels, from no DR to severe."
+  source: [legacy-site]
+
+- id: talukder2023friendabusechapter
+  title: "AI-based Detection and Defenses Against Abusive Friend Attacks in Online Social Networks"
+  authors: [Sajedul Talukder, Abdur Shahid, Bogdan Carbunar]
+  year: 2023
+  type: chapter
+  venue: "Artificial Intelligence in Cybersecurity: The State of the Art"
+  publisher: "IOS Press"
+  themes: [security-privacy, social-network-analysis]
+  figure: talukder2023friendabusechapter.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged as abusive or strangers, and suggested defenses appear: restrict, unfollow, unfriend."
+  source: [legacy-site]
+
+- id: shahid2023personalitychapter
+  title: "Defending Against Personality Prediction Attack in Handwriting Recognition-based Systems Using a Local Differentially Private AI Framework"
+  authors: [Abdur Shahid, Sajedul Talukder, Tasnimun Faika]
+  year: 2023
+  type: chapter
+  venue: "Artificial Intelligence in Cybersecurity: The State of the Art"
+  publisher: "IOS Press"
+  themes: [security-privacy]
+  figure: shahid2023personalitychapter.svg
+  figure_alt: "Animated diagram: a handwriting sample is drawn and noise is added by local differential privacy; handwriting recognition still works while a personality-prediction attack is blocked."
+  source: [legacy-site]
+
+# Listed as "under review" on the legacy site (2023-2024). Hidden until their
+# final status is confirmed. See docs/AUDIT.md.
+- id: talukder2023friendlock
+  title: "FriendLock: Enhancing User Awareness and Defenses Against Sockpuppet Friend Invitations in Facebook"
+  authors: [Sajedul Talukder, Bogdan Carbunar]
+  year: 2023
+  type: journal
+  venue: "IEEE Transactions on Computational Social Systems"
+  status: under-review
+  hidden: true
+  themes: [security-privacy, social-network-analysis]
+  figure: talukder2023friendlock.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged and a suspicious friend request from a new account with no mutual friends prompts the user to inspect it."
+  source: [legacy-site]
+
+- id: talukder2023personalitytops
+  title: "Defending Against Personality Prediction Attack in Handwriting Recognition-based Systems Using a Local Differentially Private Machine Learning (ML) Framework"
+  authors: [Sajedul Talukder, Abdur Shahid]
+  year: 2023
+  type: journal
+  venue: "ACM Transactions on Privacy and Security"
+  status: under-review
+  hidden: true
+  themes: [security-privacy]
+  figure: talukder2023personalitytops.svg
+  figure_alt: "Animated diagram: a handwriting sample is drawn and noise is added by local differential privacy; handwriting recognition still works while a personality-prediction attack is blocked."
+  source: [legacy-site]
+
+- id: islam2024contractagriculture
+  title: "A Blockchain-based Smart Framework for Contractual Agriculture"
+  authors: [Md. Monirul Islam, Mostafizur Rahman, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "5th International Conference on Big Data and Blockchain (BDAB 2024)"
+  status: under-review
+  hidden: true
+  themes: [security-privacy]
+  figure: islam2024contractagriculture.svg
+  figure_alt: "Animated diagram: a farmer signs a transaction that is recorded on a blockchain of linked blocks and delivered to the buyer."
+  source: [legacy-site]
+
+- id: ahmed2024identitymisrepresentation
+  title: "Combating Identity Misrepresentation in Social Media through Bangla Text-Driven Gender Recognition"
+  authors: [Sultan Ahmed, Md Jahangir Alam, Sajedul Talukder, Ismail Hossain]
+  year: 2024
+  type: conference
+  venue: "18th International AAAI Conference on Web and Social Media (ICWSM)"
+  status: under-review
+  hidden: true
+  themes: [social-network-analysis]
+  figure: ahmed2024identitymisrepresentation.svg
+  figure_alt: "Animated diagram: short social-media posts in Bangla flow into a LLM, which labels each one as female or male or mismatch ⚠."
+  source: [legacy-site]
+
+# ---------------------------------------------------------------- 2022
+- id: shahid2022locationprivacy
+  title: "Protecting Location Privacy in Blockchain-based Mobile Internet of Things"
+  authors: [Abdur Shahid, Niki Pissinou, Sajedul Talukder]
+  year: 2022
+  type: chapter
+  venue: "Principles and Practice of Blockchains"
+  publisher: "Springer Nature"
+  themes: [security-privacy]
+  figure: shahid2022locationprivacy.svg
+  figure_alt: "Animated diagram: a IoT device signs a transaction that is recorded on a blockchain of linked blocks and delivered to the service."
+  source: [legacy-site]
+
+- id: puppala2022contrabandicmlant
+  title: "Towards Federated Learning-based Contraband Detection within Airport Baggage X-Rays"
+  authors: [Sai Puppala, Ismail Hossain, Sajedul Talukder]
+  year: 2022
+  month: 12
+  type: conference
+  venue: "3rd IEEE International Conference on Machine Learning and Applied Network Technologies (ICMLANT)"
+  venue_short: "ICMLANT 2022"
+  themes: [security-privacy, federated-learning, applied-ml]
+  figure: puppala2022contrabandicmlant.svg
+  figure_alt: "Animated diagram: a bag slides through an airport X-ray scanner and contraband is flagged, while the scan itself stays at the airport."
+  source: [legacy-site]
+
+- id: talukder2022hierarchicalfl
+  title: "A Novel Hierarchical Federated Learning with Self-Regulated Decentralized Clustering"
+  authors: [Sajedul Talukder, Sai Puppala, Ismail Hossain]
+  year: 2022
+  month: 10
+  type: conference
+  venue: "38th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2022"
+  volume: "38"
+  issue: "3"
+  pages: "222-223"
+  themes: [security-privacy, federated-learning]
+  figure: talukder2022hierarchicalfl.svg
+  figure_alt: "Animated diagram: 6 phone clients send model updates to a global model through two edge aggregators; raw data never leaves the clients."
+  source: [legacy-site, dblp]
+
+- id: talukder2022contraband
+  title: "Federated Learning-Based Contraband Detection within Airport Baggage X-Rays"
+  authors: [Sajedul Talukder, Sai Puppala, Ismail Hossain]
+  year: 2022
+  month: 10
+  type: conference
+  venue: "38th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2022"
+  volume: "38"
+  issue: "3"
+  pages: "218"
+  themes: [security-privacy, federated-learning, applied-ml]
+  figure: talukder2022contraband.svg
+  figure_alt: "Animated diagram: 4 xray clients send model updates to a shared detector; raw data never leaves the clients."
+  source: [legacy-site, dblp]
+
+- id: talukder2022leadpoisoning
+  title: "Prediction of Childhood and Pregnancy Lead Poisoning Using Deep Learning"
+  authors: [Sajedul Talukder, Sai Puppala, Ismail Hossain]
+  year: 2022
+  month: 10
+  type: conference
+  venue: "38th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2022"
+  volume: "38"
+  issue: "3"
+  pages: "219"
+  themes: [applied-ml]
+  figure: talukder2022leadpoisoning.svg
+  figure_alt: "Animated map: a hexagon grid of ZIP codes pulses from low (green) to very high (red) predicted lead-toxicity risk, predicted by a deep-learning model from blood-lead records for children and pregnant women."
+  source: [legacy-site, dblp]
+
+- id: talukder2022sockpuppet
+  title: "User Awareness and Defenses Against Sockpuppet Friend Invitations in Facebook"
+  authors: [Sajedul Talukder, Nestor Hernandez, Mozhgan Azimpourkivi, Bogdan Carbunar]
+  year: 2022
+  month: 4
+  type: conference
+  venue: "37th ACM/SIGAPP Symposium on Applied Computing (SAC)"
+  venue_short: "ACM SAC 2022"
+  pages: "1740-1747"
+  doi: 10.1145/3477314.3507012
+  themes: [security-privacy, social-network-analysis]
+  figure: talukder2022sockpuppet.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged and a suspicious friend request from a new account with no mutual friends prompts the user to inspect it."
+  featured: true
+  note: "Acceptance rate 22%"
+  summary: "An interface and classifier that nudge users to inspect suspicious Facebook friend requests. It reduced accepted sockpuppet invitations by 42.6 percentage points and predicts user decisions with an F1 score of 96.52%."
+  source: [legacy-site, pi-site, dblp]
+
+- id: hossen2022aipsych
+  title: "AiPsych: A Mobile Application-Based Artificial Psychiatrist for Predicting Mental Illness and Recovery Suggestions Among Students"
+  authors: [Md. Faruk Hossen, Sajedul Talukder, Refatul Fahad]
+  year: 2022
+  month: 3
+  type: journal
+  venue: "International Journal of Artificial Intelligence & Applications (IJAIA)"
+  venue_short: "IJAIA 2022"
+  themes: [applied-ml]
+  figure: hossen2022aipsych.svg
+  figure_alt: "Animated diagram: a phone app chats with a user about sleep and mood, estimates anxiety, depression and stress levels, and offers recovery suggestions."
+  source: [legacy-site]
+
+- id: talukder2022covfilter
+  title: "CovFilter: A Low-Cost Portable Device for the Prediction of COVID-19 for Resource-Constrained Rural Communities"
+  authors: [Sajedul Talukder, Md. Faruk Hossen]
+  year: 2022
+  month: 3
+  type: journal
+  venue: "International Journal of Artificial Intelligence & Applications (IJAIA)"
+  venue_short: "IJAIA 2022"
+  themes: [applied-ml]
+  figure: talukder2022covfilter.svg
+  figure_alt: "Animated diagram: a low-cost portable device reads oxygen saturation and temperature and makes an on-device prediction of COVID-19 risk for rural communities."
+  source: [legacy-site]
+
+# ---------------------------------------------------------------- 2021
+- id: shonchoy2021reopening
+  title: "A Novel Index-Based Decision Support Toolkit for Safe Reopening Following a Generalized Lockdown in Low and Middle-Income Countries"
+  authors: [Abu S. Shonchoy, Khandker S. Ishtiaq, Sajedul Talukder, Nasar U. Ahmed, Rajiv Chowdhury]
+  year: 2021
+  month: 6
+  type: journal
+  venue: "Scientific Reports"
+  venue_short: "Scientific Reports 2021"
+  publisher: "Nature Portfolio"
+  url: https://www.nature.com/articles/s41598-021-93415-1
+  themes: [applied-ml]
+  figure: shonchoy2021reopening.svg
+  figure_alt: "Animated chart: infection and recovery curves cross, and a reopening line appears two weeks after the infection rate falls below the recovery rate."
+  summary: "Using epidemiological data from 24 countries, identifies a practical reopening signal: two weeks after infection rates fall below recovery rates while new cases keep declining. The finding is distilled into an interpretable reopening index for resource-constrained settings."
+  source: [legacy-site, pi-site]
+
+- id: talukder2021gpumrichapter
+  title: "GPU-based Medical Image Segmentation: Brain MRI Analysis Using 3D Slicer"
+  authors: [Sajedul Talukder]
+  year: 2021
+  type: chapter
+  venue: "Artificial Intelligence Applications for Health Care"
+  publisher: "CRC Press, Taylor & Francis Group"
+  themes: [applied-ml]
+  figure: talukder2021gpumrichapter.svg
+  figure_alt: "Animated diagram: a brain MRI is scanned line by line and a tumor region is segmented on the GPU with 3D Slicer."
+  source: [legacy-site]
+
+- id: talukder2021braintumor
+  title: "Analyzing Brain Tumor MRI to Demonstrate GPU-based Medical Image Segmentation"
+  authors: [Sajedul Talukder, Neil Noyes]
+  year: 2021
+  month: 10
+  type: conference
+  venue: "37th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2021"
+  volume: "37"
+  issue: "3"
+  pages: "45-62"
+  themes: [applied-ml]
+  figure: talukder2021braintumor.svg
+  figure_alt: "Animated diagram: a brain MRI is scanned line by line and a tumor region is segmented on the GPU with 3D Slicer."
+  source: [legacy-site, dblp]
+
+- id: talukder2021powml
+  title: "Enhancing Alternative Proof of Work for Cryptocurrencies Using Machine Learning"
+  authors: [Sajedul Talukder, Abdur Rahman Bin Shahid]
+  year: 2021
+  month: 10
+  type: poster
+  venue: "37th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2021"
+  volume: "37"
+  issue: "3"
+  pages: "155"
+  themes: [security-privacy, applied-ml]
+  figure: talukder2021powml.svg
+  figure_alt: "Animated diagram: a miner searches for a nonce while machine learning guides useful proof of work, and new blocks are appended to the chain."
+  source: [legacy-site, dblp]
+
+- id: talukder2021ldphandwriting
+  title: "Applying Local Differential Privacy in Handwriting Recognition-based Systems"
+  authors: [Sajedul Talukder, Abdur Rahman Bin Shahid]
+  year: 2021
+  month: 10
+  type: poster
+  venue: "37th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2021"
+  volume: "37"
+  issue: "3"
+  pages: "163"
+  themes: [security-privacy]
+  figure: talukder2021ldphandwriting.svg
+  figure_alt: "Animated diagram: a handwriting sample is drawn, local differential privacy noise is added, and bars show model accuracy rising as the privacy budget epsilon grows."
+  source: [legacy-site, dblp]
+
+- id: shahid2021lrnb
+  title: "Evaluation of Privacy-Preserving Logistic Regression and Naive Bayes Classifiers in Healthcare"
+  authors: [Abdur Rahman Bin Shahid, Sajedul Talukder]
+  year: 2021
+  month: 10
+  type: poster
+  venue: "37th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2021"
+  volume: "37"
+  issue: "3"
+  pages: "164"
+  themes: [security-privacy, applied-ml]
+  figure: shahid2021lrnb.svg
+  figure_alt: "Animated diagram: patient records receive calibrated noise, and bars compare the accuracy of Logistic regression and Naive Bayes with no privacy and at two privacy budgets."
+  source: [legacy-site, dblp]
+
+- id: shahid2021activity
+  title: "Privacy-Preserving Activity Recognition from Sensor Data"
+  authors: [Abdur Rahman Bin Shahid, Sajedul Talukder]
+  year: 2021
+  month: 10
+  type: poster
+  venue: "37th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2021"
+  volume: "37"
+  issue: "3"
+  pages: "165"
+  themes: [security-privacy]
+  figure: shahid2021activity.svg
+  figure_alt: "Animated diagram: privatized accelerometer and gyroscope signals are drawn and classified into activities such as walking, sitting and running."
+  source: [legacy-site, dblp]
+
+- id: talukder2021smartgencon
+  title: "A Template for Alternative Proof of Work for Cryptocurrencies"
+  authors: [Sajedul Talukder, Riley Vaughn]
+  year: 2021
+  month: 10
+  type: conference
+  venue: "IEEE International Conference on Smart Generation Computing, Communication and Networking (SMARTGENCON)"
+  venue_short: "SMARTGENCON 2021"
+  themes: [security-privacy]
+  figure: talukder2021smartgencon.svg
+  figure_alt: "Animated diagram: a miner searches for a nonce while machine learning guides useful proof of work, and new blocks are appended to the chain."
+  source: [legacy-site]
+
+- id: shahid2021asyuhandwriting
+  title: "Evaluating Machine Learning Models for Handwriting Recognition-based Systems under Local Differential Privacy"
+  authors: [Abdur Shahid, Sajedul Talukder]
+  year: 2021
+  month: 10
+  type: conference
+  venue: "IEEE International Conference on Innovations in Intelligent Systems and Applications (ASYU)"
+  venue_short: "IEEE ASYU 2021"
+  award: "Best Paper Award"
+  themes: [security-privacy]
+  figure: shahid2021asyuhandwriting.svg
+  figure_alt: "Animated diagram: a handwriting sample is drawn, local differential privacy noise is added, and bars show model accuracy rising as the privacy budget epsilon grows."
+  source: [legacy-site]
+
+- id: shahid2021asyuhealthcare
+  title: "A Study of Differentially Private Machine Learning in Healthcare"
+  authors: [Abdur Shahid, Sajedul Talukder]
+  year: 2021
+  month: 10
+  type: conference
+  venue: "IEEE International Conference on Innovations in Intelligent Systems and Applications (ASYU)"
+  venue_short: "IEEE ASYU 2021"
+  themes: [security-privacy, applied-ml]
+  figure: shahid2021asyuhealthcare.svg
+  figure_alt: "Animated diagram: patient records receive calibrated noise, and bars compare the accuracy of Random forest and Neural network with no privacy and at two privacy budgets."
+  source: [legacy-site]
+
+# ---------------------------------------------------------------- 2020
+- id: talukder2020tsc
+  title: "A Study of Friend Abuse Perception in Facebook"
+  authors: [Sajedul Talukder, Bogdan Carbunar]
+  year: 2020
+  type: journal
+  venue: "ACM Transactions on Social Computing"
+  venue_short: "ACM TSC 2020"
+  volume: "3"
+  issue: "4"
+  pages: "17:1-17:34"
+  doi: 10.1145/3408040
+  themes: [social-network-analysis]
+  figure: talukder2020tsc.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged as abusive or strangers, and suggested defenses appear: restrict, unfollow, unfriend."
+  featured: true
+  note: "Invited for presentation in the ACM CHI 2021 journal track."
+  summary: "Extends AbuSniff into a large study of perceived friend abuse and how to predict it from social activity. Across 263 participants, users accepted 78% of the predicted defensive actions."
+  source: [legacy-site, pi-site, dblp]
+
+- id: talukder2020privacytradeoff
+  title: "Giving Up Privacy For Security: A Survey On Privacy Trade-off During Pandemic Emergency"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Zahidur Talukder]
+  year: 2020
+  month: 7
+  type: journal
+  venue: "International Journal on Cryptography and Information Security (IJCIS)"
+  venue_short: "IJCIS 2020"
+  arxiv: "2007.04109"
+  themes: [security-privacy, applied-ml]
+  figure: talukder2020privacytradeoff.svg
+  figure_alt: "Animated diagram: a balance tips between privacy and public health / security as personal data such as location, contacts, health status is moved from one side to the other during a pandemic emergency."
+  source: [legacy-site, dblp]
+
+- id: talukder2020malwaresurvey
+  title: "A Survey on Malware Detection and Analysis Tools"
+  authors: [Sajedul Talukder, Zahidur Talukder]
+  year: 2020
+  month: 3
+  type: journal
+  venue: "International Journal of Network Security & Its Applications (IJNSA)"
+  venue_short: "IJNSA 2020"
+  volume: "12"
+  issue: "2"
+  themes: [security-privacy]
+  figure: talukder2020malwaresurvey.svg
+  figure_alt: "Animated diagram: files move through a scanner that combines static analysis, a dynamic sandbox, signatures and machine-learning classifiers, sorting them into benign and malware."
+  source: [legacy-site]
+
+- id: shonchoy2020ghc
+  title: "Large-Scale Reopening during COVID-19 Pandemic: An Index-based Decision Making for Resource-limited Countries"
+  authors: [Abu S. Shonchoy, Khandker S. Ishtiaq, Sajedul Talukder, Rajiv Chowdhury, Nasar U. Ahmed]
+  year: 2020
+  month: 10
+  type: conference
+  venue: "The Global Health Conference of the Americas (GHC)"
+  venue_short: "GHC 2020"
+  themes: [applied-ml]
+  figure: shonchoy2020ghc.svg
+  figure_alt: "Animated chart: infection and recovery curves cross, and a reopening line appears two weeks after the infection rate falls below the recovery rate."
+  source: [legacy-site]
+
+- id: talukder2020epidemic
+  title: "Towards Understanding Privacy Trade-off in an Epidemic"
+  authors: [Sajedul Talukder]
+  year: 2020
+  month: 10
+  type: poster
+  venue: "36th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2020"
+  volume: "36"
+  issue: "3"
+  pages: "176"
+  themes: [security-privacy]
+  figure: talukder2020epidemic.svg
+  figure_alt: "Animated diagram: a balance tips between privacy and containment as personal data such as location, contacts, symptoms is moved from one side to the other during a pandemic emergency."
+  source: [legacy-site, dblp]
+
+- id: talukder2020healthcaremobile
+  title: "Privacy and Security Vulnerabilities in Health Care Infrastructure Mobile Technology"
+  authors: [Sajedul Talukder]
+  year: 2020
+  month: 10
+  type: poster
+  venue: "36th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2020"
+  volume: "36"
+  issue: "3"
+  pages: "177"
+  themes: [security-privacy]
+  figure: talukder2020healthcaremobile.svg
+  figure_alt: "Animated diagram: a phone app, electronic health record, wearable sensor and hospital network each show a vulnerability warning, followed by countermeasures: encryption, authentication, secure updates and access control."
+  source: [legacy-site, dblp]
+
+- id: vaughn2020usefulpow
+  title: "A Template for Useful Proof of Work"
+  authors: [Riley Vaughn, Sajedul Talukder]
+  year: 2020
+  month: 10
+  type: poster
+  venue: "36th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2020"
+  volume: "36"
+  issue: "3"
+  pages: "191"
+  themes: [security-privacy]
+  figure: vaughn2020usefulpow.svg
+  figure_alt: "Animated diagram: a miner searches for a nonce while machine learning guides useful proof of work, and new blocks are appended to the chain."
+  source: [legacy-site, dblp]
+
+- id: talukder2020malwaretools
+  title: "Tools and Techniques for Malware Detection and Analysis"
+  authors: [Sajedul Talukder]
+  year: 2020
+  month: 2
+  type: preprint
+  venue: "Semantic Scholar"
+  status: preprint
+  themes: [security-privacy]
+  figure: talukder2020malwaretools.svg
+  figure_alt: "Animated diagram: files move through a scanner that combines static analysis, a dynamic sandbox, signatures and machine-learning classifiers, sorting them into benign and malware."
+  source: [legacy-site]
+
+# ---------------------------------------------------------------- 2019 and earlier
+- id: talukder2019abusniffccsc
+  title: "AbuSniff: An Automated Social Network Abuse Detection System"
+  authors: [Sajedul Talukder]
+  year: 2019
+  month: 10
+  type: poster
+  venue: "35th CCSC Eastern Conference, Journal of Computing Sciences in Colleges"
+  venue_short: "CCSC Eastern 2019"
+  volume: "35"
+  issue: "3"
+  pages: "209-210"
+  themes: [security-privacy, social-network-analysis]
+  figure: talukder2019abusniffccsc.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged as abusive or strangers, and suggested defenses appear: restrict, unfollow, unfriend."
+  source: [legacy-site, dblp]
+
+- id: talukder2018abusniff
+  title: "AbuSniff: Automatic Detection and Defenses Against Abusive Facebook Friends"
+  authors: [Sajedul Talukder, Bogdan Carbunar]
+  year: 2018
+  month: 6
+  type: conference
+  venue: "12th International AAAI Conference on Web and Social Media (ICWSM)"
+  venue_short: "ICWSM 2018"
+  pages: "385-394"
+  url: https://ojs.aaai.org/index.php/ICWSM/article/view/14995
+  arxiv: "1804.10159"
+  themes: [security-privacy, social-network-analysis]
+  figure: talukder2018abusniff.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged as abusive or strangers, and suggested defenses appear: restrict, unfollow, unfriend."
+  featured: true
+  summary: "Identifies Facebook friends that users perceive as abusive or as strangers and recommends defenses such as restricting, unfollowing or unfriending. Across 263 participants, users accepted 78.2% of the suggested actions."
+  source: [legacy-site, pi-site, dblp]
+
+- id: talukder2018mobilehealthcare
+  title: "Mobile Technology in Healthcare Environment: Security Vulnerabilities and Countermeasures"
+  authors: [Sajedul Talukder, Shalisha Witherspoon, Kanishk Srivastava, Ryan Thompson]
+  year: 2018
+  type: report
+  venue: "Technical report, School of Computing and Information Sciences, Florida International University"
+  arxiv: "1807.11086"
+  themes: [security-privacy]
+  figure: talukder2018mobilehealthcare.svg
+  figure_alt: "Animated diagram: a phone app, electronic health record, wearable sensor and hospital network each show a vulnerability warning, followed by countermeasures: encryption, authentication, secure updates and access control."
+  source: [legacy-site, dblp]
+
+- id: talukder2017websci
+  title: "When Friend Becomes Abuser: Evidence of Friend Abuse in Facebook"
+  authors: [Sajedul Talukder, Bogdan Carbunar]
+  year: 2017
+  month: 6
+  type: conference
+  venue: "9th ACM Conference on Web Science (WebSci)"
+  venue_short: "ACM WebSci 2017"
+  pages: "421-422"
+  doi: 10.1145/3091478.3098869
+  themes: [social-network-analysis]
+  figure: talukder2017websci.svg
+  figure_alt: "Animated diagram: a user at the center of a friend network; some friends turn red as they are flagged as abusive or strangers, and suggested defenses appear: stalking, cyberbullying, identity theft."
+  note: "Acceptance rate 25%"
+  source: [legacy-site, pi-site, dblp]
+
+- id: talukder2017mobileip
+  title: "Attacks and Defenses in Mobile IP: Modeling with Stochastic Game Petri Net"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Md. Faruk Hossen, Zahidur Rahim Talukder, Md. Shohrab Hossain]
+  year: 2017
+  month: 9
+  type: conference
+  venue: "IEEE International Conference on Current Trends in Computer, Electrical, Electronics and Communication (ICCTCEEC)"
+  venue_short: "IEEE ICCTCEEC 2017"
+  arxiv: "1804.10354"
+  award: "Best Paper Award"
+  themes: [security-privacy]
+  figure: talukder2017mobileip.svg
+  figure_alt: "Animated Petri net: defender and attacker tokens move through places and transitions of a stochastic game model of a mobile IP protocol toward an outcome."
+  source: [legacy-site, dblp]
+
+- id: talukder2017usensewer
+  title: "USenSewer: Ultrasonic Sensor and GSM-Arduino Based Automated Sewerage Management"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Zahidur Rahim Talukder, Upoma Das, Arnob Saha, Nur Sultan Nazar Bayev]
+  year: 2017
+  month: 9
+  type: conference
+  venue: "IEEE International Conference on Current Trends in Computer, Electrical, Electronics and Communication (ICCTCEEC)"
+  venue_short: "IEEE ICCTCEEC 2017"
+  themes: [applied-ml]
+  figure: talukder2017usensewer.svg
+  figure_alt: "Animated diagram: an ultrasonic sensor watches the water level rise in a sewer pipe and a GSM-Arduino unit sends an alert by SMS."
+  source: [legacy-site]
+
+- id: talukder2014landmanagement
+  title: "Digital Land Management System: A New Initiative for Bangladesh"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Md. Mustafizur Rahman]
+  year: 2014
+  month: 4
+  type: conference
+  venue: "1st IEEE International Conference on Electrical Engineering and Information & Communication Technology (ICEEICT)"
+  venue_short: "IEEE ICEEICT 2014"
+  themes: [applied-ml]
+  figure: talukder2014landmanagement.svg
+  figure_alt: "Animated diagram: a grid of land parcels lights up as records are digitized into a searchable land registry that tracks ownership, tax and transfers."
+  source: [legacy-site]
+
+- id: talukder2014egovernment
+  title: "Model for E-Government in Bangladesh: A Unique ID Based Approach"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Md. Mustafizur Rahman]
+  year: 2014
+  month: 5
+  type: conference
+  venue: "3rd IEEE International Conference on Informatics, Electronics & Vision (ICIEV)"
+  venue_short: "IEEE ICIEV 2014"
+  themes: [security-privacy]
+  figure: talukder2014egovernment.svg
+  figure_alt: "Animated diagram: one unique-ID card connects a citizen to e-government services: tax, health, land, voting and licences."
+  source: [legacy-site]
+
+- id: talukder2014ipmobility
+  title: "Security Issues and Protection Mechanisms of IP Mobility Protocols"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Md. Faruk Hossen, Md. Shohrab Hossain]
+  year: 2014
+  month: 1
+  type: workshop
+  venue: "Workshop on Mobile Computing and Human Computer Interaction (WMCHCI), Dhaka, Bangladesh"
+  venue_short: "WMCHCI 2014"
+  themes: [security-privacy]
+  figure: talukder2014ipmobility.svg
+  figure_alt: "Animated diagram: a mobile node moves from its home network to a visited network through a tunnel between home and foreign agents, while an attacker tries a spoofed binding update that is blocked."
+  source: [legacy-site]
+
+- id: talukder2013petrigame
+  title: "Investigations of IP Mobility Protocols: A Petri Game Net Approach"
+  authors: [Sajedul Talukder, Md. Iftekharul Islam Sakib, Md. Faruk Hossen, Md. Shohrab Hossain]
+  year: 2013
+  month: 9
+  type: workshop
+  venue: "Workshop on Design and Implementation of Emerging Computing Systems (WECS), Dhaka, Bangladesh"
+  venue_short: "WECS 2013"
+  themes: [security-privacy]
+  figure: talukder2013petrigame.svg
+  figure_alt: "Animated Petri net: defender and attacker tokens move through places and transitions of a stochastic game model of a mobile IP protocol toward an outcome."
+  source: [legacy-site]

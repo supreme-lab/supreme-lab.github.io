@@ -1,0 +1,61 @@
+# Person record. Field reference: templates/person.yaml
+name: Sajedul Talukder
+aliases:
+- Sajedul Rahim Talukder
+- S. Talukder
+role: pi
+status: current
+photo: sajedul.png
+title: Assistant Professor and Lab Director
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education:
+- Ph.D. in Computer Science, Florida International University (2019)
+- M.S. in Computer Science, Florida International University (2018)
+- B.S. in Computer Science and Engineering, Bangladesh University of Engineering and Technology (2014)
+interests:
+- Trustworthy and adversarial AI
+- Security and privacy
+- Online abuse and deception
+- Online social networks
+- Federated and distributed learning
+- Human-centered AI security
+- Cyber-physical systems and critical infrastructure
+- AI and cybersecurity for nuclear systems
+themes:
+  - agentic-ai
+  - security-privacy
+  - social-network-analysis
+  - federated-learning
+  - critical-infrastructure
+  - applied-ml
+links:
+  website: https://www.cs.utep.edu/stalukder/
+  scholar: https://scholar.google.com/citations?user=VJl925AAAAAJ
+  orcid: https://orcid.org/0000-0001-8054-9770
+  github: https://github.com/sajedultalukder
+  dblp: https://dblp.org/pid/203/0239.html
+  linkedin: https://www.linkedin.com/in/sktalukder/
+  researchgate: https://www.researchgate.net/profile/Sajedul-Talukder
+email: stalukder@utep.edu
+order: 1
+bio: 'Sajedul Talukder is an Assistant Professor in the Department of Computer Science at The University of Texas
+  at El Paso, where he directs the SUPREME Lab. He is an affiliated faculty member of the Institute for Applied
+  AI Innovation (AAII), the NSF IUCRC Center for Intelligent, Distributed, Embedded Applications and Systems (IDEAS),
+  and the Computing Alliance of Hispanic-Serving Institutions (CAHSI).
+
+
+  His research asks how AI systems can stay secure, private and reliable when data, users, models and system components
+  keep changing and cannot be fully trusted. The work spans two connected settings: online social networks and distributed
+  digital ecosystems, where adversaries exploit identities, behavior and algorithmic weaknesses; and cyber-physical
+  and critical infrastructure, including nuclear instrumentation and control, industrial IoT and operational technology,
+  where a cyber compromise can have physical consequences.
+
+
+  His research has been supported by the National Science Foundation (NSF), the U.S. Nuclear Regulatory Commission
+  (NRC), the National Institute of Standards and Technology (NIST) through IMEC, Cyber Florida, and the IBM–Illinois
+  Discovery Accelerator Institute. He has authored over 130 peer-reviewed publications. Before UTEP he was a tenure-track
+  Assistant Professor at Southern Illinois University Carbondale and, before that, at Pennsylvania Western University.
+  He received UTEP''s 2025 Student Choice High Impact and Innovative Teaching (HIIT) Award and has mentored more
+  than 40 students, teachers and early-career researchers through programs including NSF REU, NSF RET, CAHSI LREU
+  and the Science without Borders summer research program.'

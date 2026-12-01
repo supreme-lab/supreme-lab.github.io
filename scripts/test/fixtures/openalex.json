@@ -1,0 +1,11 @@
+{"meta":{"count":2,"per_page":100,"next_cursor":null},"results":[
+{"id":"https://openalex.org/W1","doi":"https://doi.org/10.48550/arxiv.2699.00001","title":"A Brand New Benchmark for Testing Agent Skill Supply Chains","display_name":"A Brand New Benchmark for Testing Agent Skill Supply Chains","publication_year":2026,"publication_date":"2026-10-05","ids":{"openalex":"https://openalex.org/W1","doi":"https://doi.org/10.48550/arxiv.2699.00001","arxiv":"https://arxiv.org/abs/2699.00001"},"type":"preprint","is_paratext":false,"is_retracted":false,
+ "primary_location":{"source":{"display_name":"arXiv","type":"repository"},"landing_page_url":"https://arxiv.org/abs/2699.00001","pdf_url":"https://arxiv.org/pdf/2699.00001"},
+ "authorships":[{"author_position":"first","author":{"id":"https://openalex.org/A222","display_name":"Ismail Hossain","orcid":null},"raw_author_name":"Hossain, Ismail"},{"author_position":"last","author":{"id":"https://openalex.org/A203","display_name":"Sajedul Talukder","orcid":"https://orcid.org/0000-0001-8054-9770"},"raw_author_name":"Talukder, Sajedul"}],
+ "biblio":{"volume":null,"issue":null,"first_page":null,"last_page":null}},
+{"id":"https://openalex.org/W2","doi":"https://doi.org/10.1234/someone.else","title":"An Unrelated Paper by a Different Sajedul Talukder","publication_year":2026,"publication_date":"2026-03-01","ids":{},"type":"article","is_paratext":false,"is_retracted":false,
+ "primary_location":{"source":{"display_name":"Journal of Examples","type":"journal"},"landing_page_url":"https://example.org/x"},
+ "authorships":[{"author":{"id":"https://openalex.org/A999","display_name":"Sajedul Talukder","orcid":null},"raw_author_name":"Talukder, S."}],
+ "biblio":{"volume":"3","issue":"1","first_page":"10","last_page":"20"}},
+{"id":"https://openalex.org/W3","doi":null,"title":"Correction notice","publication_year":2026,"type":"erratum","authorships":[]}
+]}

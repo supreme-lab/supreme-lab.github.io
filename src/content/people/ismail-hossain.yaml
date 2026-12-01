@@ -1,0 +1,22 @@
+# Person record. Field reference: templates/person.yaml
+name: Ismail Hossain
+role: phd
+status: current
+photo: ismail.jpg
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education:
+- B.S., Chittagong University of Engineering & Technology (CUET)
+previous_position: Senior Software Engineer, Samsung R&D Institute Bangladesh
+interests:
+- Large language models
+- Multimodal learning
+- Efficient deep-learning architectures
+- Online social networks
+themes:
+  - agentic-ai
+  - security-privacy
+  - social-network-analysis
+links:
+  website: https://ismail102.github.io/
+order: 10

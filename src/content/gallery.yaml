@@ -1,0 +1,25 @@
+# Lab photos. Files live in public/images/gallery/.
+# Run `npm run fetch-legacy-images` once to copy the photos from the old site.
+# alt text describes what is in the photo for screen-reader users. Please
+# review and improve the descriptions below; they were written from thumbnails.
+
+- id: cyberforce
+  file: CyberForce.jpg
+  alt: The CyberSalukis team standing together in a computer lab in front of a large display.
+  caption: CyberSalukis, mentored by Dr. Talukder, placed 16th nationally in the 2022 DOE CyberForce Competition.
+  date: 2022-11
+- id: lab-talukder
+  file: lab-talukder.png
+  alt: Dr. Talukder standing in the lab next to a camera tripod and workstations.
+- id: lab-ismail
+  file: lab-ismail.jpg
+  alt: The lab's row of workstations and a wall-mounted display.
+- id: lab-group
+  file: lab-group.jpg
+  alt: Lab members taking a group selfie in the lab.
+- id: lab-sai
+  file: lab-sai.jpg
+  alt: Lab members working with a camera and studio lighting in the lab.
+- id: talukder-desk
+  file: Sajedul-Talukder.jpg
+  alt: Dr. Talukder seated at a desk in front of monitors showing data visualizations.

@@ -1,0 +1,17 @@
+# Person record. Field reference: templates/person.yaml
+name: Saika Zaman
+role: ms
+status: alumni
+photo: saika.png
+department: School of Computing
+institution: Southern Illinois University Carbondale
+education:
+- B.S., Chittagong University of Engineering & Technology (CUET)
+interests:
+- Security and privacy
+- Federated learning
+- Distributed systems
+themes:
+  - security-privacy
+  - federated-learning
+order: 23

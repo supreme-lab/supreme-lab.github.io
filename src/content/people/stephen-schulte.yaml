@@ -1,0 +1,15 @@
+# Person record. Field reference: templates/person.yaml
+name: Stephen Schulte
+role: undergrad
+status: current
+photo: stephen.jpeg
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+interests:
+- Security and privacy
+- Machine learning
+- Online social networks
+- Distributed systems
+- Abuse detection
+- AI for social good
+order: 40

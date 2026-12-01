@@ -1,0 +1,58 @@
+---
+import { u } from '../lib/url';
+import { site } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-ink">
+  <div class="wrap grid">
+    <div class="id">
+      <p class="name"><img src={u('/images/brand/supreme-mark.png')} alt="" width="44" height="44" /> {site.name}</p>
+      <p>{site.full_name}<br />{site.department}<br />{site.university}</p>
+    </div>
+    <div>
+      <h2 class="h">Visit and contact</h2>
+      <address>
+        {site.address.slice(2).map((l) => <>{l}<br /></>)}
+      </address>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="h">Explore</h2>
+      <ul>
+        <li><a href={u('/research/')}>Research</a></li>
+        <li><a href={u('/publications/')}>Publications</a></li>
+        <li><a href={u('/people/')}>People</a></li>
+        <li><a href={u('/resources/')}>Code and data</a></li>
+        <li><a href={u('/join/')}>Join us</a></li>
+        <li><a href={u('/accessibility/')}>Accessibility</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="h">Affiliations</h2>
+      <ul>
+        {site.affiliations.map((a) => <li><a href={a.url}>{a.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal small">
+    <p>© {year} {site.name}, {site.university}. This site sets no cookies and loads no third-party scripts.</p>
+    <p><a href={site.source_repo}>Site source</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; background: radial-gradient(50rem 20rem at 100% 0%, rgb(124 58 237 / 0.25), transparent 60%), radial-gradient(40rem 20rem at 0% 100%, rgb(14 165 233 / 0.2), transparent 60%), var(--ink);
+    color: var(--paper); margin-top: var(--space-section); padding-block: 3.5rem 2rem; }
+  .site-footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--aurora); }
+  .name img { width: 2.75rem; height: 2.75rem; background: #fff; border-radius: 12px; padding: 3px; }
+  .site-footer a { color: var(--paper); text-decoration-color: var(--blue-glow); }
+  .grid { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .name { display: flex; align-items: center; gap: 0.6rem; font: 600 1.4rem var(--serif); color: var(--paper); }
+  .id p:not(.name) { color: var(--night-text); }
+  .h { font: 700 var(--step--1) var(--sans); color: var(--night-text); margin-bottom: 0.8rem; letter-spacing: 0; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  address { font-style: normal; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3rem; padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.18); color: var(--night-text); }
+  .legal p { margin: 0; }
+</style>

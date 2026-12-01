@@ -1,0 +1,17 @@
+<script>
+  // Copy-to-clipboard for BibTeX buttons. Announces the result through the button label.
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-copy]');
+    if (!btn) return;
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      btn.textContent = 'Copied';
+    } catch {
+      const pre = btn.previousElementSibling;
+      if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+      btn.textContent = 'Press Ctrl+C to copy';
+    }
+    setTimeout(() => { btn.textContent = original; }, 2000);
+  });
+</script>

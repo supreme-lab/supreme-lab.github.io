@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubList from '../../components/PubList.astro';
+import Portrait from '../../components/Portrait.astro';
+import DomainIcon from '../../components/DomainIcon.astro';
+import { render } from 'astro:content';
+import { getThemes, pubsForTheme, membersOf, getProjects, getPeople } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getThemes()).map((t) => ({ params: { theme: t.id }, props: { theme: t } }));
+}
+const { theme } = Astro.props;
+const { Content } = await render(theme);
+const all = await getThemes();
+const i = all.findIndex((t) => t.id === theme.id);
+const next = all[(i + 1) % all.length];
+const pubs = await pubsForTheme(theme.id);
+const authors = await membersOf(pubs);
+const tagged = (await getPeople()).filter((p) => (p.data.themes as string[]).includes(theme.id));
+const people = [...authors, ...tagged.filter((p) => !authors.some((a) => a.id === p.id))].filter((p) => p.data.status === 'current' || authors.includes(p));
+const projects = (await getProjects()).filter((p) => (p.data.themes as string[]).includes(theme.id));
+---
+<Base title={theme.data.title} description={`${theme.data.title} at the ${site.name}, UTEP. ${theme.data.question}`}>
+  <div class={`dom-hero on-ink d-${theme.data.color}`}>
+    <div class="wrap">
+      <p class="crumb small"><a href={u('/research/')}>Research</a> / Domain {i + 1} of {all.length}</p>
+      <div class="dom-hero-grid">
+        <span class="dom-icon"><DomainIcon icon={theme.data.icon} size={44} /></span>
+        <div>
+          <h1>{theme.data.title}</h1>
+          <p class="lead">{theme.data.question}</p>
+          <p class="facts"><strong>{pubs.length}</strong> publications · <strong>{authors.length}</strong> lab authors · <strong>{projects.length}</strong> projects</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap margin-grid band">
+    <div class="margin-head"><h2>Overview</h2></div>
+    <div class="prose body"><Content /></div>
+  </div>
+
+  {theme.data.interests.length > 0 && (
+    <section class="band" aria-labelledby="int-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="int-h">Research interests</h2><p>What we study in this domain.</p></div>
+        <ul class={`ints d-${theme.data.color}`} role="list">{theme.data.interests.map((x) => <li class="reveal">{x}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {theme.data.applications.length > 0 && (
+    <section class="band" aria-labelledby="app-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="app-h">Where it applies</h2></div>
+        <ul class={`apps d-${theme.data.color}`} role="list">{theme.data.applications.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section class="band" aria-labelledby="proj-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="proj-h">Projects</h2></div>
+        <ul class="rows" role="list">
+          {projects.map((p) => (
+            <li><h3 class="ph"><a href={u(`/projects/${p.id}/`)}>{p.data.title}</a></h3><p class="muted">{p.data.summary}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {people.length > 0 && (
+    <section class="band" aria-labelledby="ppl-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="ppl-h">People</h2><p>Lab members who work or have published in this area.</p></div>
+        <ul class="ppl" role="list">
+          {people.map((p) => (
+            <li><a href={u(`/people/${p.id}/`)}><span class="ring"><Portrait person={p} /></span><span>{p.data.name}</span></a>{p.data.status === 'alumni' && <span class="small muted">Alumni</span>}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band" aria-labelledby="pubs-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head">
+        <h2 id="pubs-h">Publications</h2>
+        <p>{pubs.length} in this domain. <a href={u(`/publications/?theme=${theme.id}`)}>Search them</a></p>
+      </div>
+      <PubList pubs={pubs} />
+    </div>
+  </section>
+
+  <div class="wrap next">
+    <a class={`next-card d-${next.data.color}`} href={u(`/research/${next.id}/`)}><span class="small">Next domain</span><span class="nt">{next.data.title} →</span></a>
+  </div>
+</Base>
+<style>
+  .dom-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: radial-gradient(40rem 26rem at 100% 0%, color-mix(in srgb, var(--d-glow) 55%, transparent), transparent 65%),
+      radial-gradient(30rem 20rem at 0% 100%, color-mix(in srgb, var(--d) 50%, transparent), transparent 65%), var(--ink); }
+  .crumb { color: var(--night-text); margin-bottom: 1.5rem; }
+  .crumb a { color: #fff; text-decoration-color: var(--d-glow); }
+  .dom-hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
+  .dom-icon { display: grid; place-items: center; width: clamp(4rem, 8vw, 5.5rem); height: clamp(4rem, 8vw, 5.5rem); border-radius: 22px; color: #fff;
+    background: linear-gradient(135deg, var(--d), var(--d-glow)); box-shadow: 0 16px 36px -14px var(--d-glow); }
+  .dom-hero h1 { color: #fff; font-size: var(--step-5); margin-bottom: 0.4em; }
+  .dom-hero .lead { color: #d5def5; max-width: 52ch; }
+  .facts { color: var(--night-text); margin: 0; }
+  .facts strong { color: #fff; font-size: 1.2em; }
+  @media (max-width: 36rem) { .dom-hero-grid { grid-template-columns: 1fr; } }
+  .body :global(p:first-child) { font-size: var(--step-1); line-height: 1.5; }
+  .ints { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .ints li { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem 1rem 3rem; box-shadow: var(--shadow); position: relative; font-weight: 700; line-height: 1.35; border: 1px solid color-mix(in srgb, var(--d) 14%, transparent); }
+  .ints li::before { content: ''; position: absolute; left: 1.1rem; top: 1.15rem; width: 1rem; height: 1rem; border-radius: 5px; background: linear-gradient(135deg, var(--d), var(--d-glow)); }
+  .apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .apps li { background: var(--d-soft); border-radius: var(--radius); padding: 1rem 1.2rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.3; color: var(--ink); border-left: 4px solid var(--d); }
+  .ph { font-size: var(--step-1); margin-bottom: 0.25rem; }
+  .ppl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1.25rem; text-align: center; }
+  .ppl a { display: grid; justify-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; font-size: var(--step--1); line-height: 1.3; }
+  .ring { display: block; width: 100%; max-width: 7rem; aspect-ratio: 1; border-radius: 50%; padding: 3px; background: var(--aurora); }
+  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--paper); }
+  .ppl a:hover span:last-child { color: var(--brand-text); }
+  .next { padding-top: var(--space-section); }
+  .next-card { display: grid; gap: 0.2rem; text-decoration: none; padding: 1.5rem 1.75rem; border-radius: var(--radius); color: #fff;
+    background: linear-gradient(120deg, var(--d), var(--d-glow)); box-shadow: var(--shadow); max-width: 36rem; transition: transform 0.2s ease; }
+  .next-card:hover { color: #fff; transform: translateY(-3px); }
+  .nt { font: 600 var(--step-2)/1.2 var(--serif); }
+</style>

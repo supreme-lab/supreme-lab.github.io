@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubList from '../../components/PubList.astro';
+import Portrait from '../../components/Portrait.astro';
+import { render, getCollection } from 'astro:content';
+import { getProjects, getPublications, membersOf, getPeople, getThemes, formatDate, grantPeriod, money } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const pubs = (await getPublications()).filter((p) => d.publications.includes(p.id));
+const allPeople = await getPeople();
+const pi = allPeople.find((p) => p.data.role === 'pi')!;
+const team = [...new Map([pi, ...allPeople.filter((p) => d.people.includes(p.id)), ...(await membersOf(pubs))].map((p) => [p.id, p])).values()];
+const grants = (await getCollection('grants')).filter((g) => d.grants.includes(g.id));
+const themes = (await getThemes()).filter((t) => (d.themes as string[]).includes(t.id));
+const statusText = d.status === 'active' ? 'Active' : d.status === 'completed' ? 'Completed' : undefined;
+const period = d.start ? `${formatDate(d.start, true)}${d.end ? ` to ${formatDate(d.end, true)}` : ''}` : pubs.length ? `Publications from ${Math.min(...pubs.map((p) => p.data.year))} to ${Math.max(...pubs.map((p) => p.data.year))}` : undefined;
+---
+<Base title={d.title} description={d.summary}>
+  <div class="wrap page-intro">
+    <p class="small"><a href={u('/projects/')}>Projects</a></p>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+  </div>
+
+  <div class="wrap layout">
+    <div class="prose body"><Content /></div>
+    <aside class="facts" aria-label="Project details">
+      <dl>
+        {statusText && <><dt>Status</dt><dd>{statusText}</dd></>}
+        {period && <><dt>Period</dt><dd>{period}</dd></>}
+        {grants.length > 0 && <><dt>Funding</dt><dd>{grants.map((g) => <p>{g.data.sponsor}{g.data.amount ? `, ${money(g.data.amount)}` : ''} ({grantPeriod(g.data.start, g.data.end)})</p>)}</dd></>}
+        {themes.length > 0 && <><dt>Themes</dt><dd><ul class="plain">{themes.map((t) => <li><a href={u(`/research/${t.id}/`)}>{t.data.title}</a></li>)}</ul></dd></>}
+        {d.links.length > 0 && <><dt>Links</dt><dd><ul class="plain">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul></dd></>}
+      </dl>
+    </aside>
+  </div>
+
+  <section class="band" aria-labelledby="team-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="team-h">Team</h2><p>The director and lab members who authored the project's papers.</p></div>
+      <ul class="team" role="list">
+        {team.map((p) => <li><a href={u(`/people/${p.id}/`)}><Portrait person={p} /><span>{p.data.role === 'pi' ? `Dr. ${p.data.name}` : p.data.name}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {pubs.length > 0 && (
+    <section class="band" aria-labelledby="pubs-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="pubs-h">Related publications</h2><p>Lab papers on this project's topic. A listing here does not mean the paper was funded by the project's award.</p></div>
+        <PubList pubs={pubs} summary />
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .layout { display: grid; gap: 2rem var(--gap); padding-top: 2.5rem; }
+  @media (min-width: 60rem) { .layout { grid-template-columns: minmax(0, 8fr) minmax(15rem, 4fr); } }
+  .body :global(h2) { font-size: var(--step-2); margin-top: 1.5em; }
+  .body :global(h2:first-child) { margin-top: 0; }
+  .facts { border-top: 3px solid var(--ink); padding-top: 1rem; align-self: start; }
+  .facts dl { margin: 0; display: grid; gap: 0.2rem; }
+  .facts dt { font-weight: 700; font-size: var(--step--1); color: var(--slate); margin-top: 0.8rem; }
+  .facts dd { margin: 0; }
+  .facts dd p { margin: 0 0 0.3rem; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1.25rem; }
+  .team a { display: grid; gap: 0.4rem; text-decoration: none; font-weight: 700; font-size: var(--step--1); }
+  .team a:hover span { text-decoration: underline; text-decoration-color: var(--orange); }
+</style>

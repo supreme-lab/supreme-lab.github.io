@@ -1,0 +1,16 @@
+# Person record. Field reference: templates/person.yaml
+name: Marco Alanis
+role: ms
+status: alumni
+photo: marco.jpeg
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education: []
+interests:
+- Security and privacy
+- Federated learning
+- Distributed systems
+themes:
+  - security-privacy
+  - federated-learning
+order: 20

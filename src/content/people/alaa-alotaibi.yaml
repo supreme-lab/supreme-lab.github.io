@@ -1,0 +1,16 @@
+# Person record. Field reference: templates/person.yaml
+name: Alaa M. Alotaibi
+role: ms
+status: alumni
+photo: alaa.png
+department: School of Computing
+institution: Southern Illinois University Carbondale
+education: []
+interests:
+- Security and privacy
+- Federated learning
+- Distributed systems
+themes:
+  - security-privacy
+  - federated-learning
+order: 22

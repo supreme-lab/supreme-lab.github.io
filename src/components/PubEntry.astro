@@ -1,0 +1,147 @@
+---
+import Authors from './Authors.astro';
+import { venueLabel, statusLabel, TYPE_LABEL, getAuthorIndex, personForAuthor, getThemes, figurePath, type Pub } from '../lib/data';
+import { toBibtex } from '../lib/bibtex';
+import { u } from '../lib/url';
+
+interface Props {
+  pub: Pub;
+  summary?: boolean;
+  highlight?: string;
+  filterable?: boolean;
+  headingLevel?: 'h3' | 'h4';
+  /** Show the paper's figure (if it has one). `side` puts it left or right of the text. */
+  showFigure?: boolean;
+  side?: 'left' | 'right';
+}
+const { pub, summary = false, highlight, filterable = false, headingLevel = 'h3', showFigure = false, side = 'right' } = Astro.props;
+const d = pub.data;
+const Heading = headingLevel;
+const status = statusLabel(pub);
+const links = [
+  d.doi && { label: 'DOI', href: `https://doi.org/${d.doi}` },
+  d.url && !d.doi && { label: 'Paper', href: d.url },
+  d.pdf && { label: 'PDF', href: d.pdf },
+  d.arxiv && { label: 'arXiv', href: `https://arxiv.org/abs/${d.arxiv}` },
+  d.code && { label: 'Code', href: d.code },
+  d.data && { label: 'Data', href: d.data },
+  d.project_page && { label: 'Project page', href: d.project_page },
+  d.slides && { label: 'Slides', href: d.slides },
+  d.video && { label: 'Video', href: d.video },
+].filter(Boolean) as { label: string; href: string }[];
+
+const themeById = new Map((await getThemes()).map((t) => [t.id, t]));
+const domains = (d.themes as string[]).map((id) => themeById.get(id)).filter(Boolean) as Awaited<ReturnType<typeof getThemes>>;
+const fig = showFigure ? figurePath(pub) : undefined;
+const figSrc = fig ? (/^https?:/.test(fig) ? fig : u(fig)) : undefined;
+const isVideo = fig ? /\.(mp4|webm)$/i.test(fig) : false;
+
+let dataAttrs: Record<string, string> = {};
+if (filterable) {
+  const idx = await getAuthorIndex();
+  const members = [...new Set(d.authors.map((a) => personForAuthor(idx, a)).filter(Boolean))];
+  dataAttrs = {
+    'data-year': String(d.year),
+    'data-type': d.type,
+    'data-themes': d.themes.join(' '),
+    'data-members': members.join(' '),
+    'data-featured': d.featured ? '1' : '0',
+    'data-venue': (d.venue_short ?? d.venue).replace(/\s*\d{4}$/, ''),
+    'data-text': [d.title, d.authors.join(' '), d.venue, d.venue_short ?? '', d.doi ?? '', d.summary ?? ''].join(' ').toLowerCase(),
+  };
+}
+const bib = toBibtex(pub);
+const accent = domains[0]?.data.color ?? 'blue';
+---
+<li class:list={['pub', `d-${accent}`, { 'has-figure': figSrc, 'fig-left': figSrc && side === 'left' }]} id={pub.id} {...dataAttrs}>
+  {figSrc && (
+    <figure class="pub-figure">
+      {isVideo ? (
+        <video src={figSrc} autoplay muted loop playsinline aria-label={d.figure_alt ?? `Figure for ${d.title}`}></video>
+      ) : (
+        <img src={figSrc} alt={d.figure_alt ?? `Figure for ${d.title}`} width="480" height="300" loading="lazy" decoding="async" />
+      )}
+    </figure>
+  )}
+  <div class="pub-body">
+    {domains.length > 0 && (
+      <ul class="chips pub-chips" aria-label="Research domains">
+        {domains.map((t) => <li class={`chip d-${t.data.color}`}>{t.data.short}</li>)}
+      </ul>
+    )}
+    <Heading class="pub-title">{d.title}</Heading>
+    <p class="pub-authors"><Authors authors={d.authors} highlight={highlight} /></p>
+    <p class="pub-venue">
+      <span class="venue-short">{venueLabel(pub)}</span>
+      {d.venue_short && <span class="venue-full">{d.venue}</span>}
+      {status && <span class="pub-status">{status}</span>}
+    </p>
+    {(d.award || d.note) && (
+      <p class="pub-note">
+        {d.award && <span class="award">{d.award}</span>}
+        {d.award && d.note && ' '}
+        {d.note && <span>{d.note}</span>}
+      </p>
+    )}
+    {summary && d.summary && <p class="pub-summary">{d.summary}</p>}
+    <div class="pub-actions">
+      <span class="visually-hidden">{TYPE_LABEL[d.type]}. Links: </span>
+      {links.map((l) => <a href={l.href}>{l.label}<span class="visually-hidden"> for {d.title}</span></a>)}
+      <details class="bib">
+        <summary>BibTeX<span class="visually-hidden"> for {d.title}</span></summary>
+        <div class="bib-body">
+          <pre><code>{bib}</code></pre>
+          <button type="button" class="copy" data-copy={bib}>Copy BibTeX</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</li>
+
+<style>
+  .pub { padding-block: 1.25rem; border-top: 1px solid var(--rule); position: relative; }
+  .pub-chips { margin-bottom: 0.55rem; }
+  .pub-title { font: 600 var(--step-1)/1.3 var(--serif); margin: 0 0 0.35rem; letter-spacing: 0; max-width: 62ch; }
+  .pub-authors { margin: 0 0 0.25rem; font-size: var(--step--1); color: var(--slate); }
+  .pub-authors :global(a), .pub-authors :global(strong) { color: var(--ink); }
+  .pub-venue { margin: 0 0 0.35rem; font-size: var(--step--1); display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; }
+  .venue-short { font-weight: 700; color: var(--d-text); }
+  .venue-full { color: var(--slate); }
+  .pub-status { color: var(--orange-text); font-weight: 700; }
+  .pub-note { margin: 0 0 0.35rem; font-size: var(--step--1); color: var(--slate); }
+  .award { color: var(--orange-text); font-weight: 700; }
+  .pub-summary { font-size: var(--step--1); max-width: 70ch; margin: 0.4rem 0 0.5rem; }
+  .pub-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; font-size: var(--step--1); font-weight: 700; }
+  .pub-actions > a, .bib summary {
+    padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--mist); text-decoration: none; color: var(--ink); cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .pub-actions > a:hover, .bib summary:hover { background: var(--d-soft); color: var(--d-text); }
+  .bib summary { list-style: none; display: inline-block; }
+  .bib summary::-webkit-details-marker { display: none; }
+  .bib[open] summary { background: var(--d-soft); color: var(--d-text); }
+  .bib[open] { flex-basis: 100%; }
+  .bib-body { margin-top: 0.5rem; background: var(--mist); border-radius: var(--radius-sm); padding: 0.9rem 1rem; font-weight: 400; }
+  .bib-body pre { margin: 0 0 0.75rem; overflow-x: auto; white-space: pre; font-size: 0.8rem; line-height: 1.5; }
+  .copy { font: 700 0.85rem var(--sans); background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink);
+    border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; min-height: 2.25rem; }
+
+  /* Entries with a figure become a two-column card; the figure alternates sides down the list. */
+  .has-figure {
+    display: grid; gap: 1.25rem 2rem; align-items: center;
+    background: var(--surface); border: 1px solid rgb(10 19 48 / 0.06); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: clamp(0.9rem, 2vw, 1.25rem); margin-block: 1.1rem; border-top: 1px solid rgb(10 19 48 / 0.06);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .has-figure::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: var(--radius) 0 0 var(--radius); background: linear-gradient(180deg, var(--d), var(--d-glow)); }
+  .has-figure:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .has-figure + :global(.pub:not(.has-figure)) { border-top: 0; }
+  @media (min-width: 52rem) {
+    .has-figure { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .has-figure .pub-figure { order: 2; }
+    .has-figure.fig-left { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .has-figure.fig-left .pub-figure { order: 0; }
+  }
+  .pub-figure { margin: 0; }
+  .pub-figure img, .pub-figure video { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: calc(var(--radius) - 4px); background: var(--ink); }
+</style>

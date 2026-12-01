@@ -1,0 +1,16 @@
+# Person record. Field reference: templates/person.yaml
+name: Ebrahim Maghsoudlou
+role: ms
+status: alumni
+photo: ebrahim.jpg
+department: School of Computing
+institution: Southern Illinois University Carbondale
+interests:
+- IoT and IIoT
+- Machine learning
+- Blockchain
+- Distributed systems
+themes:
+  - security-privacy
+  - critical-infrastructure
+order: 26

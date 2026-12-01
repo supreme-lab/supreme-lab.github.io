@@ -1,0 +1,63 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# One-time setup: repository Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        run: npm run build
+        env:
+          # Works for both organisation sites (served at /) and project sites (served at /repo-name).
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Standalone project pages (e.g. /ai-in-the-loop/, /emovis/) live in top-level
+      # folders of this repository. Copy every folder that has an index.html into the
+      # build so those URLs keep working. Never overwrites a path the site already uses.
+      - name: Include standalone project pages
+        run: |
+          for d in */; do
+            d="${d%/}"
+            case "$d" in node_modules|dist|src|public|scripts|templates|data|docs) continue ;; esac
+            if [ -f "$d/index.html" ] && [ ! -e "dist/$d" ]; then
+              cp -r "$d" "dist/$d"
+              echo "Included /$d/"
+            fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

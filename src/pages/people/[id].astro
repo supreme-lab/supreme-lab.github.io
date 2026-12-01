@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import PubList from '../../components/PubList.astro';
+import { getPeople, pubsForPerson, getNews, getThemes, getProjects, ROLE_LABEL, formatDate, NEWS_LABEL, photoPath } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getPeople()).map((p) => ({ params: { id: p.id }, props: { person: p } }));
+}
+const { person } = Astro.props;
+const d = person.data;
+const pubs = await pubsForPerson(person.id);
+const themes = (await getThemes()).filter((t) => (d.themes as string[]).includes(t.id));
+const pubIds = new Set(pubs.map((p) => p.id));
+const news = (await getNews()).filter((n) => n.data.people.includes(person.id) || n.data.publications.some((id) => pubIds.has(id))).slice(0, 8);
+const projects = (await getProjects()).filter((p) => p.data.people.includes(person.id) || p.data.publications.some((id) => pubIds.has(id)));
+const isPI = d.role === 'pi';
+const display = isPI ? `Dr. ${d.name}` : d.name;
+const roleLine = isPI ? d.title : `${ROLE_LABEL[d.role]}${d.status === 'alumni' ? ', alumni' : ''}`;
+const linkLabels: Record<string, string> = { website: 'Personal website', scholar: 'Google Scholar', github: 'GitHub', linkedin: 'LinkedIn', orcid: 'ORCID', dblp: 'DBLP', twitter: 'X (Twitter)', researchgate: 'ResearchGate' };
+const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
+const coauthors = pubs.length;
+const photo = photoPath(person);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.name,
+  jobTitle: isPI ? d.title : ROLE_LABEL[d.role],
+  affiliation: { '@type': 'CollegeOrUniversity', name: d.institution ?? site.university },
+  ...(photo ? { image: new URL(u(photo), Astro.site).toString() } : {}),
+  ...(d.email ? { email: d.email } : {}),
+  sameAs: links.map(([, v]) => v),
+  knowsAbout: d.interests,
+  memberOf: { '@type': 'ResearchOrganization', name: site.full_name },
+};
+const description = `${display}, ${roleLine} in the ${site.name} at ${site.university_short}.${d.interests.length ? ' Research interests: ' + d.interests.slice(0, 4).join(', ') + '.' : ''}`;
+---
+<Base title={display} description={description} type="profile" jsonld={jsonld}>
+  <div class="wrap profile">
+    <div class="photo"><Portrait person={person} eager /></div>
+    <div class="head">
+      <p class="crumbs small"><a href={u('/people/')}>People</a></p>
+      <h1>{display}</h1>
+      <p class="role">{roleLine}</p>
+      <p class="muted">{[d.department, d.institution].filter(Boolean).join(', ')}{d.graduated ? `. Graduated ${formatDate(d.graduated, true)}.` : ''}</p>
+      {d.current_position && <p><strong>Now:</strong> {d.current_position}</p>}
+      {(links.length > 0 || d.email) && (
+        <ul class="links" role="list">
+          {links.map(([k, v]) => <li><a href={v}>{linkLabels[k]}</a></li>)}
+          {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+        </ul>
+      )}
+    </div>
+  </div>
+
+  <div class="wrap margin-grid facts">
+    <div class="margin-head"><h2>About</h2></div>
+    <div>
+      {d.bio && <div class="prose bio">{d.bio.split('\n\n').map((para) => <p>{para}</p>)}</div>}
+      <dl class="dl">
+        {d.interests.length > 0 && <><dt>Research interests</dt><dd>{d.interests.join(', ')}</dd></>}
+        {themes.length > 0 && <><dt>Research themes</dt><dd><ul class="inline-list">{themes.map((t) => <li><a href={u(`/research/${t.id}/`)}>{t.data.title}</a></li>)}</ul></dd></>}
+        {d.education.length > 0 && <><dt>Education</dt><dd><ul class="plain">{d.education.map((e) => <li>{e}</li>)}</ul></dd></>}
+        {d.previous_position && <><dt>Before the lab</dt><dd>{d.previous_position}</dd></>}
+        {coauthors > 0 && <><dt>Publications</dt><dd>{coauthors} in the lab's list</dd></>}
+      </dl>
+    </div>
+  </div>
+
+  {projects.length > 0 && (
+    <section class="band" aria-labelledby="pr-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="pr-h">Projects</h2></div>
+        <ul class="rows" role="list">
+          {projects.map((p) => <li><a href={u(`/projects/${p.id}/`)}><strong>{p.data.title}</strong></a><br /><span class="small muted">{p.data.summary}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {pubs.length > 0 && (
+    <section class="band" aria-labelledby="pubs-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head">
+          <h2 id="pubs-h">Publications</h2>
+          <p><a href={u(`/publications/?author=${person.id}`)}>Filter in the full list</a></p>
+        </div>
+        <PubList pubs={pubs} highlight={person.id} />
+      </div>
+    </section>
+  )}
+
+  {news.length > 0 && (
+    <section class="band" aria-labelledby="news-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="news-h">In the news</h2></div>
+        <ul class="rows" role="list">
+          {news.map((n) => <li><span class="small muted">{formatDate(n.data.date)}, {NEWS_LABEL[n.data.category]}</span><br />{n.data.title}</li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .profile { display: grid; gap: 1.5rem 3rem; padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: 2.5rem; align-items: end; }
+  @media (min-width: 48rem) { .profile { grid-template-columns: minmax(12rem, 18rem) 1fr; } }
+  .photo { max-width: 18rem; }
+  .crumbs { margin-bottom: 0.5rem; }
+  .head h1 { margin-bottom: 0.25rem; }
+  .role { font-size: var(--step-1); margin-bottom: 0.25rem; }
+  .links { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-weight: 600; }
+  .facts { border-top: 1px solid var(--rule); padding-top: 2.5rem; }
+  .bio { margin-bottom: 1.5rem; }
+  .dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; margin: 0; }
+  @media (min-width: 40rem) { .dl { grid-template-columns: 12rem 1fr; } }
+  .dl dt { font-weight: 700; padding-top: 0.75rem; }
+  .dl dd { margin: 0; padding-top: 0.75rem; max-width: 60ch; }
+  @media (min-width: 40rem) { .dl dt, .dl dd { border-top: 1px solid var(--rule); } }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .dl dd a { display: inline-block; padding-block: 0.15rem; }
+  .rows a { text-decoration-color: var(--rule); }
+</style>

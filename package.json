@@ -1,0 +1,29 @@
+{
+  "name": "supreme-lab-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website of the Security and Privacy Enhanced Machine Learning (SUPREME) Lab at The University of Texas at El Paso.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate && astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-content.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "sync-publications": "node scripts/sync-publications.mjs",
+    "review-publications": "node scripts/review-publications.mjs",
+    "import-bibtex": "node scripts/import-bibtex.mjs",
+    "fetch-legacy-images": "node scripts/fetch-legacy-images.mjs",
+    "test": "node --test scripts/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "astro": "^7.4.13",
+    "yaml": "^2.9.1"
+  }
+}

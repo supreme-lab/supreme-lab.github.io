@@ -1,0 +1,15 @@
+---
+import { photoPath, initials, type Person } from '../lib/data';
+import { u } from '../lib/url';
+interface Props { person: Person; eager?: boolean; sizes?: string; class?: string }
+const { person, eager = false, class: cls } = Astro.props;
+const src = photoPath(person);
+---
+{src ? (
+  <img class:list={['portrait', cls]} src={u(src)} alt={`Portrait of ${person.data.name}`} width="400" height="500"
+    loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class:list={['portrait', 'portrait--initials', cls]} role="img" aria-label={`${person.data.name} (no photo yet)`}>
+    <span aria-hidden="true">{initials(person.data.name)}</span>
+  </div>
+)}

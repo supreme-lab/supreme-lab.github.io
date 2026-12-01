@@ -1,0 +1,9 @@
+# Person record. Field reference: templates/person.yaml
+name: Neil Noyes
+role: undergrad
+status: alumni
+photo: neil.jpeg
+department: Department of Computer Science
+institution: Pennsylvania Western University
+current_position: Software Engineer
+order: 53

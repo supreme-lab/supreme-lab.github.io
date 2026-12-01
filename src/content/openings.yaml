@@ -1,0 +1,33 @@
+# Recruitment status shown on the Join page and the home page.
+# status: confirmed (a real, announced opening), interest (enquiries welcome), closed.
+# Update "updated" whenever you change an entry so visitors can see it is current.
+
+- id: phd-funded
+  title: Fully funded Ph.D. positions
+  level: phd
+  status: confirmed
+  funding: Fully funded
+  description: "Dr. Talukder has multiple fully funded Ph.D. positions for strongly motivated students with a solid background who want to work on security, privacy, machine learning and social network research."
+  source: https://www.cs.utep.edu/stalukder/
+  updated: 2026-11
+
+- id: ms-research
+  title: Master's research
+  level: ms
+  status: interest
+  description: "UTEP master's students interested in a thesis or project in the lab's research areas are welcome to get in touch. M.S. alumni have completed their theses in the lab."
+  updated: 2026-11
+
+- id: undergrad-research
+  title: Undergraduate research
+  level: undergrad
+  status: interest
+  description: "UTEP undergraduates can join ongoing projects. Dr. Talukder has mentored undergraduates through NSF REU and the CAHSI LREU program."
+  updated: 2026-11
+
+- id: postdoc
+  title: Postdoctoral researchers and visiting scholars
+  level: postdoc
+  status: interest
+  description: "There is no posted postdoctoral opening at present. Researchers with their own funding or fellowship plans who want to collaborate are welcome to write."
+  updated: 2026-11

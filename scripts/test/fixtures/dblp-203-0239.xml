@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<dblpperson name="Sajedul Talukder" pid="203/0239" n="4">
+<person key="homepages/203/0239" mdate="2026-01-01"><author pid="203/0239">Sajedul Talukder</author></person>
+<r><inproceedings key="conf/compsac/PuppalaHATBT24" mdate="2024-09-01">
+<author pid="111/1111">Sai Puppala</author><author pid="222/2222">Ismail Hossain</author><author pid="333/3333">Md Jahangir Alam</author><author pid="444/4444">Zahidur Talukder</author><author pid="555/5555">Syed Bahauddin 0001</author><author pid="203/0239">Sajedul Talukder</author>
+<title>SCALE: Self-Regulated Clustered FederAted LEarning in a Homogeneous Environment.</title>
+<pages>801-806</pages><year>2024</year><booktitle>COMPSAC</booktitle>
+<ee>https://doi.org/10.1109/COMPSAC61105.2024.00112</ee><crossref>conf/compsac/2024</crossref><url>db/conf/compsac/compsac2024.html#PuppalaHATBT24</url>
+</inproceedings></r>
+<r><article key="journals/corr/abs-2699-00001" mdate="2026-10-01" publtype="informal">
+<author pid="222/2222">Ismail Hossain</author><author pid="203/0239">Sajedul Talukder</author>
+<title>A Brand New Benchmark for Testing Agent Skill Supply Chains.</title>
+<journal>CoRR</journal><volume>abs/2699.00001</volume><year>2026</year>
+<ee type="oa">https://doi.org/10.48550/arXiv.2699.00001</ee><url>db/journals/corr/corr2699.html#abs-2699-00001</url>
+</article></r>
+<r><inproceedings key="conf/sac/TalukderHAC22" mdate="2022-05-01">
+<author pid="203/0239">Sajedul Talukder</author><author>Nestor Hernandez</author><author>Mozhgan Azimpourkivi</author><author>Bogdan Carbunar</author>
+<title>User awareness and defenses against sockpuppet friend invitations in Facebook.</title>
+<pages>1740-1747</pages><year>2022</year><booktitle>SAC</booktitle>
+<ee>https://doi.org/10.1145/3477314.3507012</ee>
+</inproceedings></r>
+<r><inproceedings key="conf/xx/HossainT26" mdate="2026-11-01">
+<author pid="222/2222">Ismail Hossain</author><author pid="203/0239">Sajedul Talukder</author>
+<title>The Art of the Jailbreak: Formulating Jailbreak Attacks for LLM Security Beyond Binary Scoring.</title>
+<pages>1-10</pages><year>2026</year><booktitle>Example Conference on AI Security</booktitle>
+<ee>https://doi.org/10.9999/example.2026.1</ee>
+</inproceedings></r>
+</dblpperson>

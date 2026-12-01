@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNews, getPublications, formatDate, NEWS_LABEL } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+const news = await getNews();
+const pubs = new Map((await getPublications()).map((p) => [p.id, p]));
+const featured = news.filter((n) => n.data.featured);
+const years = [...new Set(news.map((n) => n.data.date.slice(0, 4)))];
+const cats = (Object.keys(NEWS_LABEL) as (keyof typeof NEWS_LABEL)[]).filter((c) => news.some((n) => n.data.category === c));
+---
+<Base title="News and achievements" description={`Papers, awards, grants and people news from the ${site.name} at UTEP.`}>
+  <div class="wrap page-intro">
+    <h1>News and achievements</h1>
+    <p class="lead">Accepted papers, awards, grants, student milestones and media coverage, newest first.</p>
+  </div>
+
+  {featured.length > 0 && (
+    <section class="band" aria-labelledby="feat-h">
+      <div class="wrap margin-grid">
+        <div class="margin-head"><h2 id="feat-h">Highlights</h2></div>
+        <ul class="feat" role="list">
+          {featured.map((n) => (
+            <li>
+              <p class="small muted"><time datetime={n.data.date}>{formatDate(n.data.date, true)}</time>, {NEWS_LABEL[n.data.category]}</p>
+              <h3>{n.data.title}</h3>
+              {n.data.body && <p>{n.data.body}</p>}
+              {n.data.link && <p><a href={n.data.link}>{n.data.link_label ?? 'Read more'}</a></p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap">
+    <form class="filters" id="news-filters" role="search" aria-label="Filter news" onsubmit="return false">
+      <fieldset>
+        <legend>Show</legend>
+        <div class="seg">
+          <label><input type="radio" name="cat" value="" checked /> <span>Everything</span></label>
+          {cats.map((c) => <label><input type="radio" name="cat" value={c} /> <span>{NEWS_LABEL[c]}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="n-q">Search news</label>
+        <input id="n-q" type="search" name="q" autocomplete="off" />
+      </div>
+    </form>
+    <p class="count small muted" id="news-count" role="status" aria-live="polite">{news.length} items.</p>
+  </div>
+
+  <div class="wrap">
+    {years.map((y) => (
+      <section class="margin-grid year" data-year-block aria-labelledby={`ny-${y}`}>
+        <div class="margin-head"><h2 id={`ny-${y}`}>{y}</h2></div>
+        <ul class="items" role="list">
+          {news.filter((n) => n.data.date.startsWith(y)).map((n) => (
+            <li data-cat={n.data.category} data-text={[n.data.title, n.data.body ?? ''].join(' ').toLowerCase()} id={n.id}>
+              <p class="meta"><time datetime={n.data.date}>{formatDate(n.data.date)}</time><span>{NEWS_LABEL[n.data.category]}</span></p>
+              <h3 class="t">{n.data.title}</h3>
+              {n.data.body && <p class="b">{n.data.body}</p>}
+              {(n.data.link || n.data.publications.length > 0) && (
+                <p class="links small">
+                  {n.data.link && <a href={n.data.link}>{n.data.link_label ?? 'Read more'}</a>}
+                  {n.data.publications.filter((id) => pubs.has(id)).map((id) => (
+                    <a href={u(`/publications/#${id}`)}>{pubs.get(id)!.data.title.split(':')[0]}</a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('news-filters') as HTMLFormElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.items > li')];
+  const blocks = [...document.querySelectorAll<HTMLElement>('[data-year-block]')];
+  const count = document.getElementById('news-count')!;
+  const apply = () => {
+    const f = new FormData(form);
+    const cat = String(f.get('cat') ?? '');
+    const terms = String(f.get('q') ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const li of items) {
+      const ok = (!cat || li.dataset.cat === cat) && terms.every((t) => (li.dataset.text ?? '').includes(t));
+      li.hidden = !ok; if (ok) n++;
+    }
+    for (const b of blocks) b.hidden = !b.querySelector('li:not([hidden])');
+    count.textContent = n === items.length ? `${n} items.` : `Showing ${n} of ${items.length} items.`;
+  };
+  form.addEventListener('input', apply);
+  form.addEventListener('change', apply);
+</script>
+
+<style>
+  .feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 3rem; }
+  @media (min-width: 48rem) { .feat { grid-template-columns: 1fr 1fr; } }
+  .feat li { border-top: 3px solid var(--orange); padding-top: 1rem; }
+  .feat h3 { font-size: var(--step-2); }
+  .filters { margin-top: var(--space-section); display: grid; gap: 1rem 2rem; background: var(--mist); padding: 1.25rem; border-radius: var(--radius); }
+  @media (min-width: 56rem) { .filters { grid-template-columns: 1fr 18rem; align-items: end; } }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-size: var(--step--1); font-weight: 700; margin-bottom: 0.4rem; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: inline-block; padding: 0.45rem 0.8rem; border: 1.5px solid #8593a6; border-radius: var(--radius); background: #fff; font-size: var(--step--1); font-weight: 600; min-height: 2.5rem; line-height: 1.5; }
+  .seg input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .seg input:focus-visible + span { outline: 3px solid var(--orange-text); outline-offset: 2px; }
+  .count { margin-top: 1rem; }
+  .year { padding-top: 2.5rem; }
+  .year .margin-head h2 { font-size: var(--step-3); font-weight: 400; color: var(--slate); }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items > li { border-top: 1px solid var(--rule); padding-block: 1.1rem; }
+  .items > li:last-child { border-bottom: 1px solid var(--rule); }
+  .meta { display: flex; gap: 1rem; margin: 0 0 0.25rem; font-size: var(--step--1); color: var(--slate); }
+  .meta time { font-weight: 700; color: var(--ink); min-width: 6.5rem; }
+  .t { font-size: var(--step-1); margin-bottom: 0.3rem; max-width: 60ch; }
+  .b { max-width: 68ch; margin-bottom: 0.4rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>

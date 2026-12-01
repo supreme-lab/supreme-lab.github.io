@@ -1,0 +1,25 @@
+# Paste a block like this into src/content/publications.yaml (anywhere; the site sorts by year).
+# Prefer `npm run sync-publications`, which fills most fields for you.
+
+- id: doe2027example          # unique; convention: first author's family name + year + first title word
+  title: "An Example Paper Title: With a Subtitle"   # quote titles that contain a colon
+  authors: [Jane Doe, Ismail Hossain, Sajedul Talukder]   # exactly as printed; lab members link automatically
+  year: 2027
+  month: 6                    # optional
+  type: conference            # journal | conference | symposium | workshop | chapter | book | poster | preprint | report | thesis
+  venue: "Proceedings of the Example Conference on Security (ExConf)"
+  venue_short: "ExConf 2027"  # shown in bold and used by the venue filter
+  pages: "1-12"               # optional
+  status: published           # published | accepted | under-review | preprint
+  doi: 10.1234/example.2027.1 # without https://doi.org/
+  arxiv: "2701.01234"         # optional, quoted
+  pdf: https://example.org/paper.pdf
+  code: https://github.com/supreme-lab/example
+  project_page: https://supreme-lab.github.io/example/
+  themes: [agentic-ai, security-privacy]       # at least one, so it appears on the theme page
+  featured: false             # true shows it in "Recent work" on the home page
+  award: "Best Paper Award"   # optional
+  note: "Acceptance rate 20%" # optional, short and factual
+  summary: "One or two plain sentences on what the paper shows."
+  locked: []                  # fields the sync must never change, e.g. [title, venue]
+  source: [manual]

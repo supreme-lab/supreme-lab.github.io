@@ -1,0 +1,52 @@
+# Verified grants and awards that fund lab research.
+# Source: https://www.cs.utep.edu/stalukder/award.html (read 2026-11-29)
+# amount is in US dollars. Leave it out if it should not be shown.
+
+- id: nrc-2025
+  sponsor: U.S. Nuclear Regulatory Commission
+  sponsor_short: NRC
+  title: Adaptive Zero-Trust Cybersecurity Architecture with AI-Driven Real-Time Threat Monitoring for U.S. Nuclear Plants
+  role: Principal Investigator
+  amount: 500000
+  start: 2025-08-01
+  end: 2028-07-31
+
+- id: ibm-iidai
+  sponsor: IBM–Illinois Discovery Accelerator Institute
+  sponsor_short: IBM–IIDAI
+  title: "Low-Rank Operator Substrates for Parametric Elliptic PDE Families: A Provably Amortized Complexity Reformulation"
+  role: Co-Principal Investigator
+  amount: 178596
+  start: 2026-08-16
+  end: 2028-08-15
+
+- id: nsf-crii
+  sponsor: National Science Foundation
+  sponsor_short: NSF
+  program: CISE Research Initiation Initiative (CRII), Secure and Trustworthy Cyberspace (SaTC)
+  title: "CRII: SaTC: A Framework to Defend Against Sockpuppet Connection Requests in Social Networks"
+  role: Sole Principal Investigator
+  amount: 157888
+  start: 2024-10-31
+  end: 2027-03-31
+  award_url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2153482
+  note: "Originally awarded in 2022 at Southern Illinois University; the dates shown are the current award period."
+
+- id: imec-rapid
+  sponsor: Illinois Manufacturing Excellence Center (IMEC) / NIST
+  sponsor_short: IMEC / NIST
+  title: "RAPID: A Testbed for Experimenting with Industrial IoT and Cybersecurity Integration in Small Manufacturing"
+  role: Co-Principal Investigator
+  amount: 99102
+  start: 2022-06-01
+  end: 2022-11-30
+
+- id: cahsi-lreu
+  sponsor: Computing Alliance of Hispanic-Serving Institutions (CAHSI), NSF BPC-AE
+  sponsor_short: CAHSI
+  title: Research Experiences for Undergraduates (LREU) through CAHSI
+  role: LREU Mentor
+  amount: 15000
+  start: 2024-10-06
+  end: 2025-12-09
+  note: "$5,000 in fall 2024 and $10,000 in fall 2025."

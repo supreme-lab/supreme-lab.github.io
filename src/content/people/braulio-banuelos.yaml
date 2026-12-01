@@ -1,0 +1,17 @@
+# Person record. Field reference: templates/person.yaml
+name: Braulio Banuelos
+role: phd
+status: current
+photo: braulio.png
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education:
+- B.S., The University of Texas at El Paso
+interests:
+- Security and privacy
+- AI security
+- Machine learning
+themes:
+  - agentic-ai
+  - security-privacy
+order: 14

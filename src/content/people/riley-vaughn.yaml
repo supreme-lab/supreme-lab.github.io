@@ -1,0 +1,10 @@
+# Person record. Field reference: templates/person.yaml
+name: Riley Vaughn
+role: undergrad
+status: alumni
+photo: riley.jpeg
+department: Department of Computer Science
+institution: Pennsylvania Western University
+current_position: Ph.D. student, University of Wyoming
+themes: []
+order: 50

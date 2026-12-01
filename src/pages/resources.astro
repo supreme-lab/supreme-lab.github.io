@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getPublications, venueLabel } from '../lib/data';
+import { site } from '../lib/site';
+import { u } from '../lib/url';
+
+const resources = await getCollection('resources');
+const pubs = await getPublications();
+const byId = new Map(pubs.map((p) => [p.id, p]));
+const listed = new Set(resources.map((r) => r.data.publication).filter(Boolean));
+const fromPapers = pubs.filter((p) => (p.data.code || p.data.data) && !listed.has(p.id));
+const kindLabel: Record<string, string> = { code: 'Code', dataset: 'Dataset', benchmark: 'Benchmark', 'project-page': 'Project page', demo: 'Demo', tutorial: 'Tutorial', talk: 'Talk' };
+---
+<Base title="Code and data" description={`Benchmarks, code, datasets and project pages released by the ${site.name} at UTEP.`}>
+  <div class="wrap page-intro">
+    <h1>Code and data</h1>
+    <p class="lead">Benchmarks, code and project pages that accompany our papers. Most of our repositories are on <a href={site.github_org}>GitHub</a>.</p>
+  </div>
+  <section class="band" aria-labelledby="rel-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="rel-h">Released</h2></div>
+      <ul class="rows" role="list">
+        {resources.map((r) => {
+          const pub = r.data.publication ? byId.get(r.data.publication) : undefined;
+          return (
+            <li class="res">
+              <p class="kind small">{kindLabel[r.data.kind]}</p>
+              <h3><a href={r.data.url}>{r.data.title}</a></h3>
+              <p>{r.data.description}</p>
+              {pub && <p class="small muted">From <a href={u(`/publications/#${pub.id}`)}>{pub.data.title}</a>, {venueLabel(pub)}</p>}
+            </li>
+          );
+        })}
+        {fromPapers.map((p) => (
+          <li class="res">
+            <p class="kind small">{p.data.code ? 'Code' : 'Dataset'}</p>
+            <h3><a href={(p.data.code ?? p.data.data)!}>{p.data.title}</a></h3>
+            <p class="small muted">{venueLabel(p)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="add-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="add-h">For lab members</h2></div>
+      <p class="prose">To list a new repository, dataset or demo, add an entry to <code>src/content/resources.yaml</code>, or add a <code>code</code> or <code>data</code> link to the paper in <code>src/content/publications.yaml</code>. Both appear here automatically.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .res h3 { font-size: var(--step-2); margin-bottom: 0.3rem; }
+  .res p { margin-bottom: 0.3rem; max-width: 65ch; }
+  .kind { font-weight: 700; color: var(--orange-text); margin-bottom: 0.2rem; }
+</style>

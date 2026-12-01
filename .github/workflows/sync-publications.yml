@@ -1,0 +1,39 @@
+# Every Monday, looks for new publications and opens a pull request with the review
+# queue. Nothing is published until a person approves entries and merges.
+# Setup: add a repository secret OPENALEX_API_KEY (free from https://openalex.org/settings/api).
+# Without it, the sync still runs using DBLP only.
+name: Sync publications
+
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Query DBLP and OpenAlex
+        run: npm run sync-publications
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: publication-sync
+          title: 'Publication sync: papers to review'
+          commit-message: 'Publication sync review queue'
+          add-paths: data/sync/
+          body: |
+            The weekly publication sync found candidates. See the report in `data/sync/` and the queue in `data/sync/review.yaml`.
+
+            To publish: check out this branch, set `approve: true` on the entries you want, run `npm run review-publications`, add themes to the new records, and push.

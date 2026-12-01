@@ -1,0 +1,19 @@
+# Person record. Field reference: templates/person.yaml
+name: Ajit Shukla
+role: ms
+status: alumni
+photo: ajit.png
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education:
+- B.S., Tribhuvan University
+interests:
+- Security and privacy
+- Machine learning
+- Online social networks
+- Distributed systems
+- Abuse detection
+- AI for social good
+themes:
+  - social-network-analysis
+order: 27

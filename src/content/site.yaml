@@ -1,0 +1,42 @@
+# Site-wide settings. Edit here; every page picks the change up.
+name: SUPREME Lab
+full_name: Security and Privacy Enhanced Machine Learning Lab
+tagline: Machine learning that holds up against attackers and protects the people in its data.
+description: >-
+  The SUPREME Lab at The University of Texas at El Paso builds secure, private and
+  trustworthy AI across six domains: agentic AI, security and privacy, federated learning,
+  social network analysis, cyber-physical and nuclear security, and applications of machine learning.
+university: The University of Texas at El Paso
+university_short: UTEP
+department: Department of Computer Science
+department_url: https://www.utep.edu/cs/
+director: sajedul-talukder
+email: stalukder@utep.edu
+lab_room: CCSB 2.0902
+pi_office: CCSB 3.0502
+pi_phone: "(915) 747-8819"
+address:
+  - Department of Computer Science
+  - The University of Texas at El Paso
+  - 1801 Hawthorne St, CCSB 2.0902
+  - El Paso, TX 79902
+department_phone: "(915) 747-5480"
+department_email: csfrontdesk@utep.edu
+map_url: https://www.openstreetmap.org/search?query=1801%20Hawthorne%20St%2C%20El%20Paso%2C%20TX%2079902
+github_org: https://github.com/supreme-lab
+source_repo: https://github.com/supreme-lab/supreme-lab.github.io
+affiliations:
+  - name: Department of Computer Science, UTEP
+    url: https://www.utep.edu/cs/
+  - name: Institute for Applied AI Innovation (AAII)
+    url: https://www.utep.edu/aaii/people/affiliated-faculty.html
+  - name: NSF IUCRC Center for Intelligent, Distributed, Embedded Applications and Systems (IDEAS)
+    url: https://ideasresearchcenter.org/research/
+  - name: Computing Alliance of Hispanic-Serving Institutions (CAHSI)
+    url: https://cahsi.utep.edu/expert/sajedul-talukder/
+sponsors:
+  - National Science Foundation
+  - U.S. Nuclear Regulatory Commission
+  - National Institute of Standards and Technology, through IMEC
+  - Cyber Florida
+  - IBM–Illinois Discovery Accelerator Institute

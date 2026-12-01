@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+<Base title="Accessibility" description={`Accessibility statement for the ${site.name} website.`}>
+  <div class="wrap page-intro">
+    <h1>Accessibility</h1>
+    <p class="lead">We want everyone to be able to use this site, including people who use screen readers, keyboard navigation, magnification or reduced motion.</p>
+  </div>
+  <div class="wrap prose band">
+    <h2>What we aim for</h2>
+    <p>The site targets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. In practice that means:</p>
+    <ul>
+      <li>Text and controls meet AA contrast ratios, and color is never the only way information is shown.</li>
+      <li>Every page can be used with a keyboard alone, with a visible focus indicator and a link to skip to the main content.</li>
+      <li>Pages use proper headings, landmarks, labels and table headers so assistive technology can navigate them.</li>
+      <li>The body typeface, Atkinson Hyperlegible Next, was designed by the Braille Institute for readers with low vision.</li>
+      <li>Animation is limited to one short sequence on the home page and is turned off if your system asks for reduced motion.</li>
+      <li>The site sets no cookies, loads no third-party scripts and works without JavaScript; search and filters need JavaScript.</li>
+    </ul>
+    <h2>Known limitations</h2>
+    <p>Some linked papers and external sites are not under our control and may not meet the same standard. Charts include a text description; if you need the underlying numbers in another format, ask us.</p>
+    <h2>Report a problem</h2>
+    <p>If something on this site is hard to use, email <a href={`mailto:${site.email}?subject=Website%20accessibility`}>{site.email}</a> and tell us the page and what went wrong. UTEP's university-wide accessibility resources are available through the university website.</p>
+  </div>
+</Base>

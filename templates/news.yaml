@@ -1,0 +1,12 @@
+# Paste at the TOP of src/content/news.yaml. The newest item goes first.
+
+- id: 2027-06-exconf-paper    # unique; date plus a few words works well
+  date: 2027-06-14            # YYYY, YYYY-MM or YYYY-MM-DD
+  category: publication       # publication | award | grant | people | talk | media | service | event | announcement
+  title: "Paper on example attacks accepted at ExConf 2027"
+  body: "Optional one or two sentences."
+  publications: [doe2027example]   # ids from publications.yaml; adds a link to each paper
+  people: [jane-doe]               # ids of people files; shows the item on their profile
+  link: https://example.org/announcement
+  link_label: Read the announcement
+  featured: false             # true pins it under Highlights on the News page

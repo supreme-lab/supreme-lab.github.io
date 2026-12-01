@@ -1,0 +1,35 @@
+# Configuration for `npm run sync-publications`. See docs/PUBLICATIONS.md.
+#
+# Lab authors whose papers the sync looks for. A paper is proposed for the site
+# only if at least one of these people is an author.
+#   person:   id of the file in src/content/people/ (without .yaml)
+#   orcid:    ORCID iD. Used to find the person in OpenAlex.
+#   openalex: OpenAlex author id (A...). Optional; found from the ORCID if left out.
+#   dblp:     DBLP pid, the part after https://dblp.org/pid/ (e.g. 203/0239).
+# Strong identifiers (orcid, openalex, dblp) give confident matches. People with
+# only a name are matched by name, and every such match is flagged for review.
+authors:
+  - person: sajedul-talukder
+    orcid: 0000-0001-8054-9770
+    dblp: 203/0239
+  # Add students here once you know their identifiers, for example:
+  # - person: ismail-hossain
+  #   orcid: 0000-0000-0000-0000
+  #   dblp: 000/0000
+
+# Which sources to query. openalex needs the OPENALEX_API_KEY environment variable
+# (free key from https://openalex.org/settings/api). dblp and crossref need no key.
+sources: [dblp, openalex]
+
+# Fill missing venue, pages and volume details from Crossref for records that have a DOI.
+crossref_enrich: true
+
+# Your email, sent to Crossref and OpenAlex as a courtesy so they can contact you
+# about heavy usage. Not published.
+contact_email: stalukder@utep.edu
+
+# Ignore anything older than this year.
+min_year: 2013
+
+# Papers to never propose again (ids from the review queue, DOIs or exact titles).
+ignore: []

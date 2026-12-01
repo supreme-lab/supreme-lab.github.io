@@ -1,0 +1,26 @@
+# Code, data, benchmarks and project pages released by the lab.
+# Add one entry per resource. publication: the id of the related paper.
+
+- id: lamda
+  title: LAMDA benchmark
+  kind: benchmark
+  description: Longitudinal Android malware benchmark with more than one million apps across 12 years and 1,380 families, with code for concept-drift experiments.
+  url: https://iqsec-lab.github.io/LAMDA/
+  publication: haque2026lamda
+  themes: [agentic-ai, security-privacy]
+
+- id: ai-in-the-loop
+  title: AI-in-the-Loop
+  kind: project-page
+  description: Project page for privacy-preserving real-time scam detection and conversational scam-baiting with LLMs and federated learning.
+  url: https://supreme-lab.github.io/ai-in-the-loop/
+  publication: hossain2026aiintheloop
+  themes: [security-privacy, social-network-analysis]
+
+- id: multilingual-long-context-safety
+  title: Multilingual long-context safety in tool-using agents
+  kind: project-page
+  description: Project page for the NeurIPS 2026 LCFM workshop paper on when guardrails fail across languages and long contexts.
+  url: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
+  publication: alam2026guardrails
+  themes: [agentic-ai, security-privacy]

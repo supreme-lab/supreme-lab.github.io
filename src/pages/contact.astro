@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import { u } from '../lib/url';
+---
+<Base title="Contact" description={`How to reach the ${site.name} at The University of Texas at El Paso.`}>
+  <div class="wrap page-intro">
+    <h1>Contact</h1>
+    <p class="lead">The quickest way to reach the lab is to email Dr. Sajedul Talukder.</p>
+  </div>
+  <div class="wrap grid">
+    <section aria-labelledby="email-h">
+      <h2 id="email-h">Email</h2>
+      <p class="big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="muted">Please put the topic in the subject line, for example “Prospective Ph.D. student” or “Collaboration”.</p>
+    </section>
+    <section aria-labelledby="visit-h">
+      <h2 id="visit-h">Visit</h2>
+      <address>
+        <strong>{site.full_name}</strong><br />
+        {site.address.map((l) => <>{l}<br /></>)}
+      </address>
+      <p>Dr. Talukder's office: {site.pi_office}<br />Phone: <a href={`tel:+1${site.pi_phone.replace(/\D/g, '')}`}>{site.pi_phone}</a></p>
+      <p><a href={site.map_url}>Open the address in OpenStreetMap</a></p>
+    </section>
+    <section aria-labelledby="dept-h">
+      <h2 id="dept-h">Department</h2>
+      <p>{site.department}<br />{site.university}</p>
+      <p>Front desk: <a href={`tel:+1${site.department_phone.replace(/\D/g, '')}`}>{site.department_phone}</a><br /><a href={`mailto:${site.department_email}`}>{site.department_email}</a></p>
+      <p><a href={site.department_url}>Department website</a></p>
+    </section>
+  </div>
+  <div class="wrap routes">
+    <h2>Who to write to</h2>
+    <dl>
+      <dt>Prospective students</dt><dd>Read <a href={u('/join/')}>Join the lab</a> first; it explains what to include in your email.</dd>
+      <dt>Researchers and industry partners</dt><dd>Email Dr. Talukder with a short description of the problem or collaboration you have in mind.</dd>
+      <dt>Media</dt><dd>Email Dr. Talukder, or contact UTEP's communications office through the university website.</dd>
+      <dt>Website corrections</dt><dd>Email the lab, or open an issue on the <a href={site.source_repo}>site repository</a>.</dd>
+    </dl>
+  </div>
+</Base>
+<style>
+  .grid { display: grid; gap: 2.5rem 3rem; padding-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .grid section { border-top: 3px solid var(--ink); padding-top: 1rem; }
+  .grid h2, .routes h2 { font-size: var(--step-2); }
+  .big { font: 500 var(--step-2)/1.2 var(--serif); overflow-wrap: anywhere; }
+  address { font-style: normal; margin-bottom: 1em; }
+  .routes { padding-top: var(--space-section); }
+  .routes dl { display: grid; gap: 0; margin: 0; max-width: 60rem; }
+  @media (min-width: 48rem) { .routes dl { grid-template-columns: 18rem 1fr; } }
+  .routes dt { font-weight: 700; padding-block: 1rem 0; }
+  .routes dd { margin: 0; padding-block: 0.25rem 1rem; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 48rem) { .routes dt, .routes dd { border-top: 1px solid var(--rule); padding-block: 1rem; border-bottom: 0; } }
+</style>

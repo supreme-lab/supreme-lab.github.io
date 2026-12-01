@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getPeople, getPublications, getAuthorIndex, personForAuthor, getThemes, formatDate } from '../lib/data';
+import { site } from '../lib/site';
+import { u } from '../lib/url';
+
+const openings = (await getCollection('openings')).sort((a, b) => ['confirmed', 'interest', 'closed'].indexOf(a.data.status) - ['confirmed', 'interest', 'closed'].indexOf(b.data.status));
+const people = await getPeople();
+const students = new Set(people.filter((p) => p.data.role !== 'pi').map((p) => p.id));
+const idx = await getAuthorIndex();
+const pubs = await getPublications();
+const studentFirst = pubs.filter((p) => p.data.type !== 'preprint' && students.has(personForAuthor(idx, p.data.authors[0]) ?? ''));
+const recentStudentFirst = studentFirst.filter((p) => p.data.year >= 2024);
+const venues = [...new Set(recentStudentFirst.filter((p) => p.data.type !== 'workshop').map((p) => (p.data.venue_short ?? '').replace(/\s*\d{4}.*$/, '')).filter(Boolean))];
+const placements = people.filter((p) => p.data.status === 'alumni' && p.data.current_position && p.data.current_position !== 'Software Engineer');
+const swe = people.filter((p) => p.data.current_position === 'Software Engineer').length;
+const themes = await getThemes();
+const statusLabel = { confirmed: 'Open now', interest: 'Enquiries welcome', closed: 'Not recruiting' } as const;
+const statusClass = { confirmed: 'status--open', interest: 'status--interest', closed: 'status--closed' } as const;
+const updated = openings.map((o) => o.data.updated).sort().reverse()[0];
+const faq = [
+  { q: 'Are the Ph.D. positions funded?', a: 'Yes. Dr. Talukder has announced multiple fully funded Ph.D. positions. Ask him about the details of funding when you write.' },
+  { q: 'Do I apply to the lab or to UTEP?', a: `Both. Admission to the Ph.D. program goes through UTEP's graduate admissions, and joining the lab means Dr. Talukder agrees to advise you. Write to him before or while you apply. Program information is on the <a href="${site.department_url}">Department of Computer Science website</a>.` },
+  { q: 'What background do you look for?', a: 'Dr. Talukder is looking for strongly motivated students with a solid background who are interested in security, privacy, machine learning and social network research. Use your email to show what you have already built or studied in those areas.' },
+  { q: 'I am a UTEP undergraduate. Can I join?', a: 'Yes. The lab currently has undergraduate researchers, and Dr. Talukder has mentored undergraduates through NSF REU and the CAHSI LREU program. Email him with the courses you have taken and what you would like to work on.' },
+  { q: 'Can I collaborate from another university or from industry?', a: `Yes. Email ${site.email} with a short description of the problem you have in mind.` },
+];
+---
+<Base title="Join the lab" description={`Fully funded Ph.D. positions and research opportunities for master's and undergraduate students at the ${site.name}, UTEP.`}>
+  <div class="wrap page-intro">
+    <h1>Join the lab</h1>
+    <p class="lead">
+      We are looking for Ph.D. students who want to make AI systems secure and private, and we welcome master's students,
+      undergraduates and collaborators. This page says what is open, what we look for and how to apply.
+    </p>
+  </div>
+
+  <section class="band" aria-labelledby="open-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head">
+        <h2 id="open-h">What is open</h2>
+        <p>“Open now” means an announced, funded position. Updated {formatDate(updated, true)}.</p>
+      </div>
+      <ul class="openings" role="list">
+        {openings.map((o) => (
+          <li class:list={[o.data.status]}>
+            <p class:list={['status', statusClass[o.data.status]]}>{statusLabel[o.data.status]}</p>
+            <h3>{o.data.title}</h3>
+            <p>{o.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="why-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="why-h">Why this lab</h2></div>
+      <div class="why">
+        <div>
+          <h3>Students lead papers at strong venues</h3>
+          <p>Since 2024, lab students are first authors on {recentStudentFirst.length} peer-reviewed papers, at venues including {venues.slice(0, 6).join(', ')}.</p>
+        </div>
+        <div>
+          <h3>Funded, current problems</h3>
+          <p>Active awards from the U.S. Nuclear Regulatory Commission, the National Science Foundation and the IBM–Illinois Discovery Accelerator Institute fund work on agent security, social-network defense and nuclear cybersecurity.</p>
+        </div>
+        <div>
+          <h3>Where alumni go</h3>
+          <p>{placements.map((p) => `${p.data.role === 'phd' ? 'Dr. ' + p.data.name : p.data.name} (${p.data.current_position})`).join('; ')}. {swe} undergraduate alumni work as software engineers.</p>
+        </div>
+        <div>
+          <h3>Mentoring</h3>
+          <p>Dr. Talukder has mentored more than 40 students, teachers and early-career researchers, and received UTEP's 2025 Student Choice High Impact and Innovative Teaching Award, decided by students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="topics-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="topics-h">What you could work on</h2></div>
+      <ul class="rows" role="list">
+        {themes.map((t) => <li><a href={u(`/research/${t.id}/`)}><strong>{t.data.title}</strong></a><br /><span class="muted">{t.data.question}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="how-h">How to apply</h2></div>
+      <ol class="steps">
+        <li>
+          <h3>Read two or three recent papers</h3>
+          <p>Pick the theme closest to your interests and skim its <a href={u('/publications/')}>recent publications</a>. You will write a better email, and you will know whether the work suits you.</p>
+        </li>
+        <li>
+          <h3>Email Dr. Talukder</h3>
+          <p>Write to <a href={`mailto:${site.email}?subject=Prospective%20student%3A%20`}>{site.email}</a>. We suggest including your CV, transcripts, a few sentences on the problems you want to work on and why, and links to any papers, theses or code.</p>
+        </li>
+        <li>
+          <h3>Apply to UTEP</h3>
+          <p>Submit your application through UTEP's graduate admissions. Program requirements are on the <a href={site.department_url}>Department of Computer Science website</a>.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="faq-h">Questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p set:html={f.a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="visit-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="visit-h">Visit</h2></div>
+      <p class="lead">The lab is in room {site.lab_room} on the UTEP campus in El Paso. Dr. Talukder's office is {site.pi_office}. <a href={u('/contact/')}>Contact details and directions</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .openings { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .openings li { padding: 1.25rem 1.5rem; border: 1.5px solid var(--rule); border-radius: var(--radius); }
+  .openings li.confirmed { border: 2px solid var(--ink); background: #fff; }
+  .openings h3 { font-size: var(--step-2); margin: 0.4rem 0; }
+  .openings p:last-child { margin: 0; max-width: 65ch; }
+  .why { display: grid; gap: 2rem 3rem; }
+  @media (min-width: 48rem) { .why { grid-template-columns: 1fr 1fr; } }
+  .why h3 { font-size: var(--step-1); margin-bottom: 0.4rem; }
+  .why p { margin: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; border-top: 1px solid var(--rule); padding-block: 1.25rem; }
+  .steps li:last-child { border-bottom: 1px solid var(--rule); }
+  .steps li::before { content: counter(step); font: 500 var(--step-3)/1 var(--serif); color: var(--orange-text); grid-row: span 2; }
+  .steps h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+  .steps p { margin: 0; max-width: 62ch; }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; font: 500 var(--step-1)/1.35 var(--serif); padding-block: 1rem; list-style-position: outside; }
+  .faq details p { max-width: 65ch; padding-bottom: 1rem; margin: 0; }
+  .rows a { text-decoration-color: var(--rule); }
+</style>

@@ -1,0 +1,21 @@
+# Person record. Field reference: templates/person.yaml
+name: Md Jahangir Alam
+role: phd
+status: current
+photo: jahangir.png
+department: Department of Computer Science
+institution: The University of Texas at El Paso
+education:
+- B.S., Bangladesh University of Engineering & Technology (BUET)
+previous_position: Software Engineer, REVE Systems
+interests:
+- AI/ML for social network security
+- Privacy
+- Natural language processing
+themes:
+  - agentic-ai
+  - security-privacy
+  - social-network-analysis
+links:
+  website: https://jahangircsebuet.github.io/
+order: 11

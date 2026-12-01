@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getProjects, getThemes, getPublications, formatDate } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+const projects = await getProjects();
+const themes = new Map((await getThemes()).map((t) => [t.id, t]));
+const pubs = new Map((await getPublications()).map((p) => [p.id, p]));
+const years = (ids: string[], start?: string, end?: string) => {
+  if (start) return `${start.slice(0, 4)}${end && end.slice(0, 4) !== start.slice(0, 4) ? '–' + end.slice(0, 4) : ''}`;
+  const ys = ids.map((id) => pubs.get(id)?.data.year).filter(Boolean) as number[];
+  if (!ys.length) return '';
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  return lo === hi ? `${lo}` : `${lo}–${hi}`;
+};
+const active = projects.filter((p) => p.data.status === 'active');
+const others = projects.filter((p) => p.data.status !== 'active');
+---
+<Base title="Projects" description={`Funded and ongoing research projects of the ${site.name} at UTEP.`}>
+  <div class="wrap page-intro">
+    <h1>Projects</h1>
+    <p class="lead">Funded programs and the research lines behind our papers. Each project lists its team, funding and publications.</p>
+  </div>
+
+  <section class="band" aria-labelledby="active-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="active-h">Funded and active</h2><p>Status and dates come from the award records.</p></div>
+      <ul class="active" role="list">
+        {active.map((p) => (
+          <li>
+            <p class="when small">{years(p.data.publications, p.data.start, p.data.end)}{p.data.end && `, through ${formatDate(p.data.end, true)}`}</p>
+            <h3><a href={u(`/projects/${p.id}/`)}>{p.data.title}</a></h3>
+            <p>{p.data.summary}</p>
+            {p.data.themes.length > 0 && <p class="small muted">{p.data.themes.map((t) => themes.get(t)?.data.short).join(', ')}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="all-h">
+    <div class="wrap margin-grid">
+      <div class="margin-head"><h2 id="all-h">Research lines</h2><p>Years are the span of each project's publications.</p></div>
+      <ul class="rows list" role="list">
+        {others.map((p) => (
+          <li>
+            <span class="yrs">{years(p.data.publications, p.data.start, p.data.end)}</span>
+            <div>
+              <h3><a href={u(`/projects/${p.id}/`)}>{p.data.title}</a></h3>
+              <p class="muted">{p.data.summary}</p>
+              <p class="small">
+                {p.data.publications.length > 0 && `${p.data.publications.length} publication${p.data.publications.length > 1 ? 's' : ''}`}
+                {p.data.status === 'completed' && <span class="done">{p.data.publications.length ? ', ' : ''}completed</span>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .active { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 3rem; }
+  @media (min-width: 48rem) { .active { grid-template-columns: 1fr 1fr; } }
+  .active li { border-top: 3px solid var(--ink); padding-top: 1rem; }
+  .active h3 { font-size: var(--step-2); }
+  .active h3 a, .list h3 a { text-decoration: none; }
+  .active h3 a:hover, .list h3 a:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+  .when { font-weight: 700; margin-bottom: 0.4rem; }
+  .list li { display: grid; gap: 0.25rem 2rem; }
+  @media (min-width: 40rem) { .list li { grid-template-columns: 7rem 1fr; } }
+  .yrs { font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
+  .list h3 { font-size: var(--step-1); margin-bottom: 0.25rem; }
+  .list p { margin-bottom: 0.25rem; max-width: 65ch; }
+</style>

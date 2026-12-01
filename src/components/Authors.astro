@@ -1,0 +1,18 @@
+---
+import { getAuthorIndex, getPeople, personForAuthor } from '../lib/data';
+import { u } from '../lib/url';
+interface Props { authors: string[]; highlight?: string }
+const { authors, highlight } = Astro.props;
+const idx = await getAuthorIndex();
+const people = new Map((await getPeople()).map((p) => [p.id, p]));
+const items = authors.map((a) => ({ name: a, id: personForAuthor(idx, a) }));
+---
+<span class="authors">{items.map((a, i) => (
+  <>{a.id ? (
+    a.id === highlight ? <strong>{a.name}</strong>
+    : <a class="member" href={u(`/people/${a.id}/`)} title={people.get(a.id)?.data.name}>{a.name}</a>
+  ) : a.name}{i < items.length - 1 ? ', ' : ''}</>
+))}</span>
+<style>
+  .authors .member { font-weight: 600; }
+</style>

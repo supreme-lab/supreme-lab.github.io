@@ -1,0 +1,156 @@
+---
+/**
+ * Interactive figure on the home page. The lab's name is drawn as a cloud of points, and each point is
+ * moved by Laplace noise whose scale is 1/ε, the mechanism behind differential
+ * privacy. The slider sets ε: small values hide the name (strong privacy), large
+ * values reveal it (weak privacy). One short animation runs on load and is skipped
+ * when the visitor prefers reduced motion.
+ */
+
+
+---
+<section class="dp on-ink" aria-labelledby="dp-title">
+  <div class="wrap dp-grid">
+    <div class="dp-text">
+      <p class="eyebrow dp-eyebrow">Interactive figure</p>
+      <h2 id="dp-title">Our name, released with differential privacy</h2>
+      <p>
+        Every dot below is moved by Laplace noise scaled to 1/<i>ε</i>, the mechanism behind differential privacy.
+        Drag the slider: a small privacy budget hides individual points but blurs the whole; a large one reveals the name and leaks more.
+        That trade-off sits underneath much of what we build.
+      </p>
+    </div>
+    <figure class="viz" aria-labelledby="viz-caption">
+      <div class="canvas-box">
+        <span class="fallback" aria-hidden="true">SUPREME</span>
+        <canvas id="dp-canvas" role="img" aria-label="The word SUPREME drawn with dots that are scattered by random noise. The slider below controls how much noise is added."></canvas>
+      </div>
+      <figcaption id="viz-caption">
+        <div class="control">
+          <label for="epsilon">Privacy budget <i>ε</i></label>
+          <input id="epsilon" type="range" min="0.15" max="6" step="0.05" value="3" aria-describedby="epsilon-help" />
+          <output for="epsilon" id="epsilon-out">3</output>
+        </div>
+        <p id="epsilon-help" class="help">
+          <strong>Figure.</strong> Lower <i>ε</i> protects individual points better but makes the whole harder to read.
+          Colored dots are the ones the noise moved furthest.
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const canvas = document.getElementById('dp-canvas') as HTMLCanvasElement | null;
+  const input = document.getElementById('epsilon') as HTMLInputElement | null;
+  const out = document.getElementById('epsilon-out') as HTMLOutputElement | null;
+  if (canvas && input && out && canvas.getContext) {
+    const ctx = canvas.getContext('2d')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pts: { x: number; y: number; nx: number; ny: number }[] = [];
+    let W = 0, H = 0, dpr = 1, eps = Number(input.value), raf = 0;
+
+    // Seeded RNG so the noise pattern is the same on every visit.
+    let seed = 20220314;
+    const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const laplace = () => { const v = rand() - 0.5; return -Math.sign(v) * Math.log(1 - 2 * Math.abs(v)); };
+
+    function sample() {
+      const box = canvas!.parentElement!.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.round(box.width); H = Math.round(box.height);
+      canvas!.width = W * dpr; canvas!.height = H * dpr;
+      canvas!.style.width = W + 'px'; canvas!.style.height = H + 'px';
+      const off = document.createElement('canvas');
+      off.width = W; off.height = H;
+      const o = off.getContext('2d')!;
+      let size = H * 0.9;
+      o.font = `600 ${size}px "Newsreader Variable", Georgia, serif`;
+      const tw = o.measureText('SUPREME').width;
+      if (tw > W * 0.98) { size *= (W * 0.98) / tw; o.font = `600 ${size}px "Newsreader Variable", Georgia, serif`; }
+      o.textBaseline = 'alphabetic';
+      o.fillStyle = '#fff';
+      o.fillText('SUPREME', 0, H * 0.5 + size * 0.34);
+      const img = o.getImageData(0, 0, W, H).data;
+      const step = Math.max(3, Math.round(W / 230));
+      seed = 20220314;
+      pts = [];
+      for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+        if (img[(y * W + x) * 4 + 3] > 128) pts.push({ x, y, nx: laplace(), ny: laplace() });
+      }
+    }
+
+    const palette = ['rgba(167,139,250,0.95)', 'rgba(56,189,248,0.95)', 'rgba(52,211,153,0.95)', 'rgba(250,204,21,0.95)'];
+    function draw() {
+      const scale = (W / 60) / eps;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const r = Math.max(1.1, W / 650);
+      for (const p of pts) {
+        const dx = p.nx * scale, dy = p.ny * scale;
+        const far = Math.abs(dx) + Math.abs(dy) > W / 22;
+        ctx.fillStyle = far ? palette[Math.min(3, Math.floor((p.x / W) * 4))] : 'rgba(236,243,255,0.95)';
+        ctx.beginPath(); ctx.arc(p.x + dx, p.y + dy, r, 0, Math.PI * 2); ctx.fill();
+      }
+      out!.value = eps.toFixed(2).replace(/0$/, '');
+    }
+
+    function set(v: number) { eps = v; input!.value = String(v); draw(); }
+
+    function intro() {
+      const target = Number(input!.value);
+      if (reduce) { set(target); return; }
+      const t0 = performance.now(), dur = 2200, from = 0.15;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const e = 1 - Math.pow(1 - k, 3);
+        eps = from + (target - from) * e; draw();
+        if (k < 1) raf = requestAnimationFrame(tick); else set(target);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    input.addEventListener('input', () => { cancelAnimationFrame(raf); set(Number(input.value)); });
+    let resizeTimer = 0;
+    new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { sample(); draw(); }, 120); })
+      .observe(canvas.parentElement!);
+
+    const start = () => { sample(); canvas.parentElement!.classList.add('ready'); intro(); };
+    // Play the noisy-to-legible intro when the figure scrolls into view, not while it is off screen.
+    const fonts = document.fonts?.load('600 100px "Newsreader Variable"') ?? Promise.resolve();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fonts.then(start, start); }
+    }, { threshold: 0.3 });
+    io.observe(canvas);
+  }
+</script>
+
+<style>
+  .dp { background: radial-gradient(60rem 30rem at 85% 0%, rgb(124 58 237 / 0.35), transparent 60%), radial-gradient(50rem 30rem at 0% 100%, rgb(14 165 233 / 0.3), transparent 60%), var(--ink);
+    color: #fff; padding-block: var(--space-section); margin-top: var(--space-section); overflow: hidden; }
+  .dp-grid { display: grid; gap: 2rem var(--gap); align-items: center; }
+  @media (min-width: 60rem) { .dp-grid { grid-template-columns: 4fr 8fr; } }
+  .dp-eyebrow { color: var(--blue-glow); }
+  .dp h2 { font-size: var(--step-3); color: #fff; }
+  .dp-text p:not(.eyebrow) { color: var(--night-text); }
+  .viz { margin: 0; }
+  .canvas-box { position: relative; height: clamp(7rem, 15vw, 14rem); overflow: hidden; container-type: inline-size; }
+  .canvas-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fallback { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font: 600 19cqi/1 var(--serif);
+    color: rgb(236 239 243 / 0.18); letter-spacing: -0.01em; white-space: nowrap; }
+  .canvas-box.ready .fallback { display: none; }
+
+  figcaption { display: grid; gap: 0.75rem 2rem; margin-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 1rem; }
+  @media (min-width: 48rem) { figcaption { grid-template-columns: minmax(16rem, 5fr) 7fr; align-items: start; } }
+  .control { display: grid; grid-template-columns: auto 1fr 3.5ch; align-items: center; gap: 0.9rem; }
+  .control label { font-weight: 700; white-space: nowrap; }
+  .control output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; color: var(--yellow); }
+  .help { margin: 0; color: var(--night-text); font-size: var(--step--1); max-width: 62ch; }
+  .help strong { color: #fff; }
+
+  input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; background: transparent; margin: 0; cursor: pointer; }
+  input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--aurora); }
+  input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: var(--aurora); }
+  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.35rem; height: 1.35rem; margin-top: -0.55rem; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 0 0 2px #fff; }
+  input[type='range']::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; border: 3px solid var(--ink); box-shadow: 0 0 0 2px #fff; }
+</style>

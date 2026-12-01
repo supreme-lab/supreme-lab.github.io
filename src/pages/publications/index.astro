@@ -1,0 +1,218 @@
+---
+import Base from '../../layouts/Base.astro';
+import PubEntry from '../../components/PubEntry.astro';
+import CopyScript from '../../components/CopyScript.astro';
+import { getPublications, getThemes, getPeople, TYPE_LABEL, figurePath } from '../../lib/data';
+import { site } from '../../lib/site';
+import { u } from '../../lib/url';
+
+const pubs = await getPublications();
+const themes = await getThemes();
+const people = (await getPeople()).filter((p) =>
+  pubs.some((pub) => pub.data.authors.some((a) => [p.data.name, ...p.data.aliases].includes(a))),
+);
+const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
+const types = Object.entries(TYPE_LABEL).filter(([t]) => pubs.some((p) => p.data.type === t));
+const venues = [...new Set(pubs.filter((p) => p.data.type !== 'preprint').map((p) => (p.data.venue_short ?? '').replace(/\s*\d{4}$/, '')).filter(Boolean))].sort();
+const pi = (await getPeople()).find((p) => p.data.role === 'pi')!;
+// Papers with a figure alternate the figure between the right and left side, in list order.
+const side = new Map<string, 'left' | 'right'>();
+let n = 0;
+for (const p of pubs) if (figurePath(p)) side.set(p.id, n++ % 2 ? 'left' : 'right');
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Publications of the ${site.name}`,
+  hasPart: pubs.slice(0, 60).map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.data.title,
+    author: p.data.authors.map((a) => ({ '@type': 'Person', name: a })),
+    datePublished: String(p.data.year),
+    isPartOf: p.data.venue,
+    ...(p.data.doi ? { sameAs: `https://doi.org/${p.data.doi}` } : {}),
+  })),
+};
+---
+<Base title="Publications" description={`${pubs.length} publications from the ${site.name} at UTEP, searchable by year, research area, author, venue and type, with BibTeX for every entry.`} jsonld={jsonld}>
+  <div class="wrap page-intro">
+    <h1>Publications</h1>
+    <p class="lead">
+      {pubs.length} papers, chapters and preprints from {years[years.length - 1]} to {years[0]}.
+      Search or filter the list; every entry has a BibTeX record.
+    </p>
+    <p class="small muted">
+      Also on <a href={pi.data.links.scholar}>Google Scholar</a> and <a href={pi.data.links.dblp}>DBLP</a>.
+      Like the previous site, the list includes Dr. Talukder's publications from before the lab.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <form class="filters" id="pub-filters" role="search" aria-label="Filter publications" onsubmit="return false">
+      <div class="field search">
+        <label for="f-q">Search titles, authors and venues</label>
+        <input id="f-q" name="q" type="search" autocomplete="off" placeholder="For example: federated, ICWSM, Puppala" />
+      </div>
+      <div class="field">
+        <label for="f-year">Year</label>
+        <select id="f-year" name="year">
+          <option value="">All years</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-theme">Research area</label>
+        <select id="f-theme" name="theme">
+          <option value="">All areas</option>
+          {themes.map((t) => <option value={t.id}>{t.data.short}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-author">Lab author</label>
+        <select id="f-author" name="author">
+          <option value="">Anyone</option>
+          {people.map((p) => <option value={p.id}>{p.data.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-type">Type</label>
+        <select id="f-type" name="type">
+          <option value="">All types</option>
+          {types.map(([t, label]) => <option value={t}>{label}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-venue">Venue</label>
+        <select id="f-venue" name="venue">
+          <option value="">All venues</option>
+          {venues.map((v) => <option value={v}>{v}</option>)}
+        </select>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="f-featured" name="featured" /> Selected papers only</label>
+        <label><input type="checkbox" id="f-preprints" name="preprints" checked /> Include preprints</label>
+        <button type="reset" class="reset">Clear filters</button>
+      </div>
+    </form>
+    <p class="count" id="pub-count" role="status" aria-live="polite">Showing all {pubs.length} publications.</p>
+  </div>
+
+  <div class="wrap">
+    {years.map((y) => (
+      <section class="year-block margin-grid" data-year-block={y} aria-labelledby={`year-${y}`}>
+        <div class="margin-head"><h2 id={`year-${y}`}>{y}</h2></div>
+        <ul class="list" role="list">
+          {pubs.filter((p) => p.data.year === y).map((p) => <PubEntry pub={p} filterable summary showFigure side={side.get(p.id)} />)}
+        </ul>
+      </section>
+    ))}
+    <p class="empty" id="pub-empty" hidden>No publications match these filters. <button type="button" class="linkish" id="pub-clear">Clear all filters</button></p>
+  </div>
+  <CopyScript />
+</Base>
+
+<script>
+  const form = document.getElementById('pub-filters') as HTMLFormElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>('li.pub')];
+  const blocks = [...document.querySelectorAll<HTMLElement>('[data-year-block]')];
+  const count = document.getElementById('pub-count')!;
+  const empty = document.getElementById('pub-empty')!;
+  const total = items.length;
+  const fields = ['q', 'year', 'theme', 'author', 'type', 'venue', 'featured', 'preprints'] as const;
+
+  function state() {
+    const f = new FormData(form);
+    return {
+      q: String(f.get('q') ?? '').trim().toLowerCase(),
+      year: String(f.get('year') ?? ''),
+      theme: String(f.get('theme') ?? ''),
+      author: String(f.get('author') ?? ''),
+      type: String(f.get('type') ?? ''),
+      venue: String(f.get('venue') ?? ''),
+      featured: f.get('featured') === 'on',
+      preprints: f.get('preprints') === 'on',
+    };
+  }
+
+  function apply(push = true) {
+    const s = state();
+    const terms = s.q.split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const d = li.dataset;
+      const ok =
+        (!s.year || d.year === s.year) &&
+        (!s.theme || (d.themes ?? '').split(' ').includes(s.theme)) &&
+        (!s.author || (d.members ?? '').split(' ').includes(s.author)) &&
+        (!s.type || d.type === s.type) &&
+        (!s.venue || d.venue === s.venue) &&
+        (!s.featured || d.featured === '1') &&
+        (s.preprints || d.type !== 'preprint') &&
+        terms.every((t) => (d.text ?? '').includes(t));
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const b of blocks) b.hidden = !b.querySelector('li.pub:not([hidden])');
+    empty.hidden = shown > 0;
+    const filtered = shown !== total;
+    count.textContent = filtered ? `Showing ${shown} of ${total} publications.` : `Showing all ${total} publications.`;
+    if (push) {
+      const p = new URLSearchParams();
+      if (s.q) p.set('q', s.q);
+      for (const k of ['year', 'theme', 'author', 'type', 'venue'] as const) if (s[k]) p.set(k, s[k]);
+      if (s.featured) p.set('selected', '1');
+      if (!s.preprints) p.set('preprints', '0');
+      const qs = p.toString();
+      history.replaceState(null, '', qs ? `?${qs}${location.hash}` : location.pathname + location.hash);
+    }
+  }
+
+  // Restore filters from the URL so filtered views can be shared.
+  const params = new URLSearchParams(location.search);
+  const el = (id: string) => form.elements.namedItem(id) as HTMLInputElement | HTMLSelectElement | null;
+  if (params.size) {
+    for (const k of ['q', 'year', 'theme', 'author', 'type', 'venue']) { const v = params.get(k); const e = el(k); if (v && e) e.value = v; }
+    (el('featured') as HTMLInputElement).checked = params.get('selected') === '1';
+    (el('preprints') as HTMLInputElement).checked = params.get('preprints') !== '0';
+  }
+  void fields;
+
+  let t = 0;
+  form.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => apply(), 120); });
+  form.addEventListener('change', () => apply());
+  form.addEventListener('reset', () => setTimeout(() => apply(), 0));
+  document.getElementById('pub-clear')?.addEventListener('click', () => { form.reset(); (el('q') as HTMLInputElement).focus(); });
+  apply(false);
+
+  // If the page was opened at #paper-id, make sure that paper is visible.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+
+<style>
+  .filters {
+    display: grid; gap: 1rem 1.25rem; margin-top: 2rem; padding: 1.25rem; background: var(--surface); border-radius: var(--radius);
+    box-shadow: var(--shadow); border: 1px solid rgb(10 19 48 / 0.06); position: relative; overflow: hidden;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 40rem) { .filters { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); } }
+  .filters::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--aurora); }
+  .filters .search { grid-column: 1 / -1; }
+  @media (min-width: 64rem) {
+    .filters { grid-template-columns: 2.2fr repeat(5, 1fr); }
+    .filters .search { grid-column: auto; }
+  }
+  .checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; align-items: center; font-size: var(--step--1); }
+  .checks label { display: inline-flex; gap: 0.5rem; align-items: center; min-height: 2.25rem; cursor: pointer; }
+  .checks input { width: 1.15rem; height: 1.15rem; accent-color: var(--brand); }
+  .reset, .linkish { font: inherit; font-weight: 700; background: none; border: 0; padding: 0.25rem 0; color: var(--ink); cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; margin-left: auto; }
+  .linkish { margin-left: 0; }
+  .count { font-size: var(--step--1); color: var(--slate); margin: 1rem 0 0; }
+  .year-block { padding-top: 2.5rem; }
+  .year-block .margin-head h2 { font-size: var(--step-4); font-weight: 700; }
+  .year-block .margin-head h2 { background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list :global(.pub:last-child) { border-bottom: 1px solid var(--rule); }
+  .empty { padding: 3rem 0; font-size: var(--step-1); }
+  [hidden] { display: none !important; }
+</style>

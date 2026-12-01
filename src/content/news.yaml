@@ -1,0 +1,314 @@
+# Lab news and achievements. Put new items at the TOP of the list.
+# The site groups items by year; within a year they appear in the order of this file.
+#
+# date: YYYY, YYYY-MM or YYYY-MM-DD. Use the most precise date you can verify.
+# category: publication | award | grant | people | talk | media | service | event | announcement
+# featured: true pins an item at the top of the News page.
+# editor_note is for maintainers only and is never shown.
+# Field reference: templates/news.yaml
+#
+# Items migrated from the legacy lab site keep their posted dates. Items taken
+# from Dr. Talukder's homepage had no dates there; their year was set from the
+# item's own content and is marked with an editor_note. See docs/AUDIT.md.
+
+- id: 2026-neurips-lcfm-guardrails
+  date: "2026"
+  category: publication
+  title: "Paper on multilingual long-context safety in tool-using agents accepted at the NeurIPS 2026 LCFM workshop"
+  body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use."
+  publications: [alam2026guardrails]
+  link: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
+  link_label: Project page
+  featured: true
+  editor_note: "Year from item; exact date not published on source page."
+
+- id: 2026-npj-ai
+  date: "2026"
+  category: publication
+  title: "Agentic physical AI for nuclear reactor control published in npj Artificial Intelligence"
+  body: "The paper introduces a framework that brings together agentic AI, physical AI and a domain-specific foundation model for the nuclear and wider energy domain."
+  publications: [lee2026agenticphysical]
+  link: https://www.nature.com/articles/s44387-026-00142-x
+  link_label: Read the paper
+  editor_note: "Year from item."
+
+- id: 2026-sai-puppala-defense
+  date: "2026-05"
+  category: people
+  title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
+  body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
+  people: [sai-puppala]
+  featured: true
+  editor_note: "Month from the legacy people page (Graduated: May 2026)."
+
+- id: 2026-ibm-iidai
+  date: "2026"
+  category: grant
+  title: "$178,596 IBM–Illinois Discovery Accelerator Institute grant"
+  body: "The award supports AI-driven and quantum-enhanced operator-learning methods for accelerating complex scientific computations. Dr. Talukder is Co-PI."
+  editor_note: "Award period starts 2026-08-16 per award.html."
+
+- id: 2026-nairr-travel
+  date: "2026"
+  category: award
+  title: "Travel grant to the NSF NAIRR Pilot Expansion Conference"
+  body: "Dr. Talukder received a competitive travel grant to attend the conference in Portland, Oregon, focused on access to national AI research infrastructure."
+
+- id: 2026-nsf-panel
+  date: "2026"
+  category: service
+  title: "Dr. Talukder serves on an NSF Secure and Trustworthy Cyberspace review panel"
+  editor_note: "Year inferred from position in the undated source list. Please confirm."
+
+- id: 2026-aaai-ss
+  date: "2026"
+  category: publication
+  title: "Four papers on agentic AI security accepted as full papers at the AAAI 2026 Summer Symposium"
+  publications: [puppala2026agentfence, alam2026hallperm, hossain2026safetygeometry, ahad2026sif]
+
+- id: 2026-iclr-lamda
+  date: "2026"
+  category: publication
+  title: "LAMDA, a longitudinal Android malware benchmark, accepted at ICLR 2026"
+  body: "LAMDA covers more than one million Android apps across 12 years to study concept drift and temporal robustness in malware detection."
+  publications: [haque2026lamda]
+  link: https://iqsec-lab.github.io/LAMDA/
+  link_label: Benchmark and code
+
+- id: 2025-pioneering-researcher
+  date: "2025"
+  category: award
+  title: "Dr. Talukder recognized as a UTEP Pioneering Researcher"
+  body: "The recognition is for contributions to trustworthy and adversary-resilient AI and cybersecurity research."
+  editor_note: "Source conflict: news list and awards page say 2025, the bio says 2026. Using 2025."
+
+- id: 2025-hiit
+  date: "2025"
+  category: award
+  title: "Dr. Talukder receives UTEP's Student Choice High Impact and Innovative Teaching (HIIT) Award"
+  body: "The award is decided entirely by students and recognizes impact and innovation in teaching."
+
+- id: 2025-nrc-grant
+  date: "2025-08"
+  category: grant
+  title: "$500,000 U.S. Nuclear Regulatory Commission grant for AI-driven nuclear plant cybersecurity"
+  body: "The project, “Adaptive Zero-Trust Cybersecurity Architecture with AI-Driven Real-Time Threat Monitoring for U.S. Nuclear Plants,” runs from August 2025 to July 2028. The award was covered by Yahoo News, MSN, CBS, KFOX, KVIA, KTSM, El Paso Inc., El Diario and El Heraldo de Juárez, among others."
+  featured: true
+  editor_note: "Month from award start date on award.html."
+
+- id: 2025-popets
+  date: "2025"
+  category: publication
+  title: "Paper on privacy-preserving scam detection accepted at PoPETs"
+  publications: [hossain2026aiintheloop]
+  editor_note: "Source says PoPETs/PETS 2025; the paper appears in the 2026 volume, issue 1."
+
+- id: 2025-hypertext
+  date: "2025"
+  category: publication
+  title: "Paper on privacy risk in social networks accepted at ACM Hypertext 2025"
+  publications: [alam2025cprs]
+
+- id: 2025-cikm
+  date: "2025"
+  category: publication
+  title: "Paper on LLM-guided personalized federated graph learning accepted at CIKM 2025"
+  publications: [puppala2025dynamicumap]
+
+- id: 2025-npic-hmit
+  date: "2025"
+  category: publication
+  title: "Six papers accepted at NPIC&HMIT 2025"
+  body: "The conference covers nuclear plant instrumentation, control and human-machine interface technologies."
+  editor_note: "Paper titles not yet in publications.yaml. Add them or run the sync."
+
+- id: 2025-asonam
+  date: "2025"
+  category: publication
+  title: "Five papers accepted at ASONAM 2025"
+  publications: [alam2025digitaldeviance, alam2025beyondtransformers]
+  editor_note: "Only two of the five are in publications.yaml so far."
+
+- id: 2024-ans-panel
+  date: "2024"
+  category: talk
+  title: "Dr. Talukder joins a national expert panel at the 2024 American Nuclear Society Annual Meeting"
+  body: "Fellow panelists included faculty and senior researchers from UIUC, Purdue University and Idaho National Laboratory."
+
+- id: 2024-asonam
+  date: "2024"
+  category: publication
+  title: "Eight papers accepted at ASONAM 2024"
+  publications: [puppala2024socfedgpt, alam2024echochambers, hossain2024evolve, alam2024camera]
+  editor_note: "Only four of the eight are in publications.yaml so far."
+
+- id: 2024-join-utep
+  date: "2024"
+  category: announcement
+  title: "Dr. Talukder joins the UTEP Department of Computer Science as an Assistant Professor"
+
+- id: 2024-compsac
+  date: "2024"
+  category: publication
+  title: "Five papers accepted at IEEE COMPSAC 2024"
+  publications: [zaman2024pso, alam2024socialguard, puppala2024scale, alam2024multimodal, puppala2024scan]
+
+- id: 2024-icwsm
+  date: "2024"
+  category: publication
+  title: "Paper on tracking emotional sentiment dynamics accepted at ICWSM 2024"
+  publications: [hossain2024visualicwsm]
+
+- id: 2024-ans-annual
+  date: "2024"
+  category: publication
+  title: "Five papers published in ANS Transactions at the 2024 ANS Annual Conference"
+  editor_note: "Paper titles not yet in publications.yaml."
+
+- id: 2024-alaa-thesis
+  date: "2024"
+  category: people
+  title: "Alaa Alotaibi defends his M.S. thesis"
+  people: [alaa-alotaibi]
+  editor_note: "Year inferred from position in the undated source list. Please confirm."
+
+- id: 2024-saika-thesis
+  date: "2024"
+  category: people
+  title: "Saika Zaman defends her M.S. thesis"
+  people: [saika-zaman]
+  editor_note: "Year inferred from position in the undated source list. Please confirm."
+
+- id: 2023-dsc
+  date: "2023"
+  category: publication
+  title: "Paper on intrusion attacks and defenses for federated learning in connected vehicles accepted at IEEE DSC 2023"
+  publications: [hossain2023flid]
+
+- id: 2023-kmov
+  date: "2023-10-12"
+  category: media
+  title: "KMOV TV interviews Dr. Talukder on cybersecurity and ransomware"
+  body: "KMOV (Channel 4), a CBS-affiliated television station in St. Louis, asked Dr. Talukder for his expert view on ransomware."
+
+- id: 2023-asonam
+  date: "2023-09-15"
+  category: publication
+  title: "Three papers accepted at IEEE/ACM ASONAM 2023"
+  body: "ASONAM 2023 accepted about 14% of submissions."
+  publications: [alam2023zkp, hossain2023monitoring, ahmed2023bangla]
+
+- id: 2023-medical-imaging-book
+  date: "2023-08-28"
+  category: publication
+  title: "Seven chapters published in the Springer book “Data-driven Approaches to Medical Imaging”"
+  publications: [jahangir2023imaginginformatics, biswas2023activelearning, biswas2023gan, sarker2023casestudies, jidney2023automl, islam2023modalities, bhuiyan2023onlinelearning]
+
+- id: 2023-icaic
+  date: "2023-08-28"
+  category: publication
+  title: "Two papers published at the IEEE International Conference on AI in Cybersecurity (ICAIC 2023)"
+  publications: [hossain2023dpfl, puppala2023lead]
+
+- id: 2023-blockchain-book
+  date: "2023-08-28"
+  category: publication
+  title: "Two chapters published in a Springer book on cybersecurity applications of blockchain and smart contracts"
+  publications: [alam2023blockchainrobotics, talukder2023egov]
+  editor_note: "Legacy news names the book 'Blockchain and Smart-Contract Technologies for Innovative Applications'; the publication list names it 'Building Cybersecurity Applications with Blockchain and Smart Contracts'. Merged into one item."
+
+- id: 2023-icmlant
+  date: "2023-08-28"
+  category: publication
+  title: "Paper on federated contraband detection in airport X-rays published at IEEE ICMLANT"
+  publications: [puppala2022contrabandicmlant]
+
+- id: 2023-ans-winter
+  date: "2023"
+  category: publication
+  title: "Two papers on nuclear cybersecurity published in ANS Transactions at the 2023 ANS Winter Conference"
+  publications: [talukder2023zerotrust, gupta2023adversarialnpp]
+
+- id: 2023-ssci-smc
+  date: "2023"
+  category: publication
+  title: "Papers published at IEEE SSCI 2023 and IEEE SMC 2023"
+  publications: [siddique2023ics, bhowmik2023nuclearintegrated]
+
+- id: 2022-cyberforce
+  date: "2022-11-05"
+  category: award
+  title: "Lab members place 16th nationally in the Department of Energy CyberForce Competition"
+  body: "CyberSalukis, a graduate team from SIU's School of Computing advised by Dr. Talukder, placed 16th of more than 140 teams from 108 institutions, and 4th among Illinois universities. Lab members Ismail Hossain and Sai Puppala competed with Tyler Joseph, Mohammad Mashud Nesary, Trenton D. Spencer and Robert Wigfall."
+  people: [ismail-hossain, sai-puppala]
+  link: https://cs.siu.edu/_common/documents/news_events/students/Salukis-Secure-16th-Position-in-2022-CyberForce-Competition.pdf
+  link_label: SIU announcement (PDF)
+
+- id: 2022-imec
+  date: "2022-06-30"
+  category: grant
+  title: "NIST IMEC grant to build a cybersecurity testbed for small manufacturers"
+  body: "Dr. Talukder and two co-investigators received funding for RAPID, a testbed for experimenting with industrial IoT and cybersecurity integration in small and mid-size manufacturing in Southern Illinois."
+  link: https://news.siu.edu/2022/06/063022-Two-SIU-researchers-receive-grants-to-improve-manufacturing.php
+  link_label: SIU News
+
+- id: 2022-ideas
+  date: "2022"
+  category: announcement
+  title: "Dr. Talukder joins the faculty of the NSF IUCRC Center for Intelligent, Distributed, Embedded Applications and Systems (IDEAS)"
+  body: "IDEAS is a multi-university NSF Industry–University Cooperative Research Center whose projects target wearables, mobile devices, edge and cloud computing and embedded systems."
+  link: https://ideasresearchcenter.org/research/
+  link_label: IDEAS
+  editor_note: "Year inferred from legacy home page context (SIU era). Please confirm."
+
+- id: 2022-nsf-crii
+  date: "2022-03-14"
+  category: grant
+  title: "NSF CRII award to defend against sockpuppet connection requests on social media"
+  body: "Dr. Talukder received a CISE Research Initiation Initiative (CRII) award from NSF's Secure and Trustworthy Cyberspace program, as sole PI, to build a framework rooted in cognitive psychology, user-centered research and machine learning that helps people recognize and reject sockpuppet connection requests."
+  link: https://news.siu.edu/2022/03/031422-SIU-professor-aims-to-prevent-fraud-caused-by-sock-puppet-social-media-accounts.php
+  link_label: SIU News
+  featured: false
+  editor_note: "Date from SIU News URL. Amount stated as $158,000 (SIU News) and $157,888 (award.html)."
+
+- id: 2022-sac
+  date: "2022"
+  category: publication
+  title: "Paper on defenses against sockpuppet friend invitations accepted at ACM SAC 2022"
+  publications: [talukder2022sockpuppet]
+
+- id: 2022-covfilter
+  date: "2022"
+  category: publication
+  title: "CovFilter, a low-cost COVID-19 prediction device for rural communities, published in IJAIA"
+  publications: [talukder2022covfilter]
+
+- id: 2021-scientific-reports
+  date: "2021"
+  category: publication
+  title: "Decision-support toolkit for safe reopening published in Scientific Reports"
+  publications: [shonchoy2021reopening]
+
+- id: 2021-chi
+  date: "2021"
+  category: talk
+  title: "“A Study of Friend Abuse Perception in Facebook” invited for presentation in the ACM CHI journal track"
+  publications: [talukder2020tsc]
+
+- id: 2021-asyu
+  date: "2021"
+  category: award
+  title: "Best Paper Award at IEEE ASYU 2021"
+  body: "For “Evaluating Machine Learning Models for Handwriting Recognition-based Systems under Local Differential Privacy.” A second paper on differentially private machine learning in healthcare was presented at the same conference."
+  publications: [shahid2021asyuhandwriting, shahid2021asyuhealthcare]
+
+- id: 2021-smartgencon
+  date: "2021"
+  category: publication
+  title: "Paper on alternative proof of work for cryptocurrencies accepted at IEEE SMARTGENCON"
+  publications: [talukder2021smartgencon]
+
+- id: 2021-join-siu
+  date: "2021"
+  category: announcement
+  title: "Dr. Talukder joins the SIU School of Computing as an Assistant Professor"
