@@ -11,7 +11,8 @@ import { getThemes, getPublications, pubsForTheme, membersOf, getNews, getPeople
 import { site } from '../lib/site';
 import { u } from '../lib/url';
 
-const themes = await getThemes();
+const allThemes = await getThemes();
+const themes = allThemes.filter((t) => t.id !== 'federated-learning');
 const themeById = new Map(themes.map((t) => [t.id, t]));
 const allPubs = await getPublications();
 const domainStats = await Promise.all(themes.map(async (t) => {
@@ -103,7 +104,8 @@ const jsonld = {
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">What we do</p>
-          <h2 id="domains-h">Research at the intersection of AI, security and privacy.</h2>
+          <h2 id="domains-h">Five connected research pillars.</h2>
+        <p class="research-intro">Across these areas, we develop and apply federated learning, privacy-enhancing technologies, cryptography, graph learning and adversarial machine learning.</p>
         </div>
         <a class="more" href={u('/research/')}>Research overview →</a>
       </div>
