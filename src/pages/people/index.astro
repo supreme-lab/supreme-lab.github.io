@@ -39,7 +39,7 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
         <Portrait person={pi} eager />
         <div>
           <h3><a href={u(`/people/${pi.id}/`)}>Dr. {pi.data.name}</a></h3>
-          <p class="muted">{pi.data.title}<br />{pi.data.department}, {pi.data.institution}</p>
+          <p class="muted">{pi.data.title}</p>
           <p>{pi.data.bio?.split('\n\n')[0]}</p>
           <p>{pi.data.bio?.split('\n\n')[1]}</p>
           {pi.data.recognition.length > 0 && <div class="director-recognition">
@@ -47,12 +47,11 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
             <ul>{pi.data.recognition.map((r) => <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}</li>)}</ul>
           </div>}
           <ul class="inline-list small">
-            {pi.data.links.website && <li><a href={pi.data.links.website}>Homepage</a></li>}
-            {pi.data.links.scholar && <li><a href={pi.data.links.scholar}>Google Scholar</a></li>}
-            {pi.data.links.orcid && <li><a href={pi.data.links.orcid}>ORCID</a></li>}
+            <li><a href={u(`/people/${pi.id}/`)}><strong>Full profile →</strong></a></li>
             {pi.data.email && <li><a href={`mailto:${pi.data.email}`}>{pi.data.email}</a></li>}
+            {pi.data.links.website && <li><a href={pi.data.links.website}>UTEP profile</a></li>}
+            {pi.data.links.scholar && <li><a href={pi.data.links.scholar}>Google Scholar</a></li>}
           </ul>
-          <p><a href={u(`/people/${pi.id}/`)}>Full profile and publications</a></p>
         </div>
       </article>
     </div>
