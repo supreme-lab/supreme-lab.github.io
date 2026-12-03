@@ -13,6 +13,7 @@
 
 - id: 2026-hpcwire-energy-award
   date: "2026-11-19"
+  image: "/images/gallery/lab-group.jpg"
   category: award
   title: "UTEP joins research team recognized with 2026 HPCwire Readers’ Choice Award for Best Use of HPC/AI in Energy"
   body: "Dr. Sajedul Talukder was part of the multi-institutional team recognized for its work on agentic physical AI for nuclear reactor control, developed with collaborators at the University of Illinois Urbana-Champaign, NCSA, and IIT Delhi."
@@ -22,6 +23,7 @@
 
 - id: 2026-neurips-lcfm-guardrails
   date: "2026"
+  image: "/images/publications/alam2026guardrails.svg"
   category: publication
   title: "Paper on multilingual long-context safety in tool-using agents accepted at the NeurIPS 2026 LCFM workshop"
   body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use."
@@ -33,6 +35,7 @@
 
 - id: 2026-npj-ai
   date: "2026"
+  image: "/images/publications/lee2026agenticphysical.svg"
   category: publication
   title: "Agentic physical AI for nuclear reactor control published in npj Artificial Intelligence"
   body: "The paper introduces a framework that brings together agentic AI, physical AI and a domain-specific foundation model for the nuclear and wider energy domain."
@@ -43,6 +46,7 @@
 
 - id: 2026-sai-puppala-defense
   date: "2026-05"
+  image: "/images/gallery/lab-sai.jpg"
   category: people
   title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
   body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
@@ -52,6 +56,7 @@
 
 - id: 2026-ibm-iidai
   date: "2026"
+  image: "/images/gallery/lab-talukder.png"
   category: grant
   title: "$178,596 IBM–Illinois Discovery Accelerator Institute grant"
   body: "The award supports AI-driven and quantum-enhanced operator-learning methods for accelerating complex scientific computations. Dr. Talukder is Co-PI."
@@ -59,6 +64,7 @@
 
 - id: 2026-nairr-travel
   date: "2026"
+  image: "/images/gallery/lab-group.jpg"
   category: award
   title: "Travel grant to the NSF NAIRR Pilot Expansion Conference"
   body: "Dr. Talukder received a competitive travel grant to attend the conference in Portland, Oregon, focused on access to national AI research infrastructure."
