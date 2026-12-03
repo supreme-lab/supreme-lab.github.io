@@ -35,7 +35,7 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured).sl
 const firstYear = Math.min(...allPubs.map((p) => p.data.year));
 
 const stats = [
-  { value: `${allPubs.length}+`, label: 'publications' },
+  { value: '140+', label: 'papers' },
   { value: String(themes.length), label: 'research domains' },
   { value: String(current.length + 1), label: 'researchers today' },
   { value: String(alumni.length), label: 'alumni' },
@@ -193,8 +193,14 @@ const jsonld = {
         <div>
           <p class="eyebrow">Director</p>
           <h3><a href={u(`/people/${pi.id}/`)}>Dr. {pi.data.name}</a></h3>
-          <p class="muted">{pi.data.title}, {site.department}</p>
+          <p class="muted">{pi.data.title}</p>
           <p>{pi.data.bio?.split('\n\n')[1]}</p>
+          <ul class="inline-list small pi-links">
+            <li><a href={u(`/people/${pi.id}/`)}><strong>Full profile →</strong></a></li>
+            {pi.data.email && <li><a href={`mailto:${pi.data.email}`}>{pi.data.email}</a></li>}
+            {pi.data.links.website && <li><a href={pi.data.links.website}>UTEP profile</a></li>}
+            {pi.data.links.scholar && <li><a href={pi.data.links.scholar}>Google Scholar</a></li>}
+          </ul>
           {pi.data.recognition.length > 0 && <div class="pi-recognition">
             <h4>Recognition</h4>
             <ul>{pi.data.recognition.map((r) => <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}</li>)}</ul>
