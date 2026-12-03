@@ -2,7 +2,7 @@
 title: Agentic AI
 short: Agentic AI
 question: What happens when language models plan, call tools, remember and delegate, and how do we keep them safe while they do it?
-order: 1
+order: 3
 color: violet
 icon: agent
 interests:
