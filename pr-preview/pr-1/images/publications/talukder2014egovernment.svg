@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.30"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">UNIQUE-ID E-GOVERNMENT · BANGLADESH</text>
+<g transform="translate(110 150)"><rect x="-70" y="-46" width="140" height="92" rx="12" fill="#fff" fill-opacity="0.06" stroke="#38BDF8" stroke-width="2"/><circle cx="-38" cy="-6" r="18" fill="#38BDF8" fill-opacity="0.4"/><rect x="-10" y="-20" width="64" height="7" rx="3.5" fill="#EEF3FF" fill-opacity="0.5"/><rect x="-10" y="-4" width="48" height="6" rx="3" fill="#EEF3FF" fill-opacity="0.3"/><text x="-56" y="34" class="mono" style="font-size:10px;fill:#FACC15">UID 1987 4421 03</text></g><line x1="182" y1="150" x2="323" y2="72" stroke="#9AABD4" class="flow"/><g class="pop" style="animation-delay:0.0s"><rect x="323.0" y="59.05771365940052" width="82" height="26" rx="13.0" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA"/><text x="364.0" y="75.8" text-anchor="middle" class="lbw" style="font-size:10.5px">tax</text></g><line x1="182" y1="150" x2="343" y2="105" stroke="#9AABD4" class="flow"/><g class="pop" style="animation-delay:0.5s"><rect x="342.7653718043597" y="92.0" width="82" height="26" rx="13.0" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8"/><text x="383.7653718043597" y="108.8" text-anchor="middle" class="lbw" style="font-size:10.5px">health</text></g><line x1="182" y1="150" x2="350" y2="150" stroke="#9AABD4" class="flow"/><g class="pop" style="animation-delay:1.0s"><rect x="350.0" y="137.0" width="82" height="26" rx="13.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="391.0" y="153.8" text-anchor="middle" class="lbw" style="font-size:10.5px">land</text></g><line x1="182" y1="150" x2="343" y2="195" stroke="#9AABD4" class="flow"/><g class="pop" style="animation-delay:1.5s"><rect x="342.7653718043597" y="182.0" width="82" height="26" rx="13.0" fill="#FACC15" fill-opacity="0.16" stroke="#FACC15"/><text x="383.7653718043597" y="198.8" text-anchor="middle" class="lbw" style="font-size:10.5px">voting</text></g><line x1="182" y1="150" x2="323" y2="228" stroke="#9AABD4" class="flow"/><g class="pop" style="animation-delay:2.0s"><rect x="323.0" y="214.94228634059948" width="82" height="26" rx="13.0" fill="#FF8A1F" fill-opacity="0.16" stroke="#FF8A1F"/><text x="364.0" y="231.7" text-anchor="middle" class="lbw" style="font-size:10.5px">licences</text></g>
+</svg>

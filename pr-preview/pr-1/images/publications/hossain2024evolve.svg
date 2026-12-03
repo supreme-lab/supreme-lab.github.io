@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.30"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">EVOLVE · USER + NETWORK DYNAMICS</text>
+<g class="pop" style="animation-delay:0.0s"><rect x="26" y="80" width="92" height="120" rx="12" fill="#fff" fill-opacity="0.04" stroke="#2B3B6E" /><line x1="86" y1="163" x2="51" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="50" y1="174" x2="51" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><circle cx="86" cy="163" r="7" fill="#FACC15"/><circle cx="50" cy="174" r="4" fill="#38BDF8"/><circle cx="51" cy="152" r="4" fill="#34D399"/><circle cx="44" cy="158" r="4" fill="#FACC15"/><text x="72" y="216" text-anchor="middle" class="lbl">t1</text></g><path d="M120 140 h12" stroke="#9AABD4" stroke-width="1.5"/><g class="pop" style="animation-delay:0.9s"><rect x="130" y="80" width="92" height="120" rx="12" fill="#fff" fill-opacity="0.04" stroke="#2B3B6E" /><line x1="190" y1="163" x2="155" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="154" y1="174" x2="155" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="155" y1="152" x2="152" y2="154" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="155" y1="152" x2="191" y2="158" stroke="#9AABD4" stroke-opacity="0.5" /><circle cx="190" cy="163" r="7" fill="#FACC15"/><circle cx="154" cy="174" r="4" fill="#38BDF8"/><circle cx="155" cy="152" r="4" fill="#34D399"/><circle cx="148" cy="158" r="4" fill="#FACC15"/><circle cx="152" cy="154" r="4" fill="#FF8A1F"/><circle cx="191" cy="158" r="4" fill="#FB7185"/><text x="176" y="216" text-anchor="middle" class="lbl">t2</text></g><path d="M224 140 h12" stroke="#9AABD4" stroke-width="1.5"/><g class="pop" style="animation-delay:1.8s"><rect x="234" y="80" width="92" height="120" rx="12" fill="#fff" fill-opacity="0.04" stroke="#2B3B6E" /><line x1="294" y1="163" x2="259" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="258" y1="174" x2="259" y2="152" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="259" y1="152" x2="256" y2="154" stroke="#9AABD4" stroke-opacity="0.5" /><line x1="259" y1="152" x2="295" y2="158" stroke="#9AABD4" stroke-opacity="0.5" /><circle cx="294" cy="163" r="7" fill="#FACC15"/><circle cx="258" cy="174" r="4" fill="#38BDF8"/><circle cx="259" cy="152" r="4" fill="#34D399"/><circle cx="252" cy="158" r="4" fill="#FACC15"/><circle cx="256" cy="154" r="4" fill="#FF8A1F"/><circle cx="295" cy="158" r="4" fill="#FB7185"/><circle cx="276" cy="165" r="4" fill="#A78BFA"/><circle cx="313" cy="114" r="4" fill="#38BDF8"/><text x="280" y="216" text-anchor="middle" class="lbl">t3</text></g><path d="M328 140 h12" stroke="#9AABD4" stroke-width="1.5"/><g class="pop" style="animation-delay:2.7s"><rect x="338" y="80" width="92" height="120" rx="12" fill="#fff" fill-opacity="0.02" stroke="#38BDF8" stroke-dasharray="5 4"/><line x1="398" y1="163" x2="363" y2="152" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="398" y1="163" x2="356" y2="158" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="362" y1="174" x2="363" y2="152" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="362" y1="174" x2="356" y2="158" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="363" y1="152" x2="360" y2="154" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="363" y1="152" x2="399" y2="158" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="363" y1="152" x2="400" y2="136" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="399" y1="158" x2="371" y2="171" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><line x1="380" y1="165" x2="371" y2="171" stroke="#9AABD4" stroke-opacity="0.5" stroke-dasharray="3 3"/><circle cx="398" cy="163" r="7" fill="#FACC15"/><circle cx="362" cy="174" r="4" fill="#38BDF8"/><circle cx="363" cy="152" r="4" fill="#34D399"/><circle cx="356" cy="158" r="4" fill="#FACC15"/><circle cx="360" cy="154" r="4" fill="#FF8A1F"/><circle cx="399" cy="158" r="4" fill="#FB7185"/><circle cx="380" cy="165" r="4" fill="#A78BFA"/><circle cx="417" cy="114" r="4" fill="#38BDF8"/><circle cx="385" cy="171" r="4" fill="#34D399"/><circle cx="400" cy="136" r="4" fill="#FACC15"/><circle cx="371" cy="171" r="4" fill="#FF8A1F"/><circle cx="356" cy="158" r="4" fill="#FB7185"/><text x="384" y="216" text-anchor="middle" class="lbl">forecast</text></g><g class=""><rect x="184" y="236" width="112" height="26" rx="13.0" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA"/><text x="240.0" y="253.0" text-anchor="middle" class="lbw" style="font-size:11px">fine-tuned GPT</text></g><text x="240" y="286" text-anchor="middle" class="lbl">a user (yellow) and their network grow; the model predicts the next step</text>
+</svg>
