@@ -94,7 +94,7 @@ const jsonld = {
         <button type="reset" class="reset">Clear filters</button>
       </div>
     </form>
-    <p class="count" id="pub-count" role="status" aria-live="polite">Showing all {pubs.length} publications.</p>
+    <p class="count" id="pub-count" role="status" aria-live="polite">Showing all {pubs.length} indexed records.</p>
   </div>
 
   <div class="wrap">
@@ -155,7 +155,7 @@ const jsonld = {
     for (const b of blocks) b.hidden = !b.querySelector('li.pub:not([hidden])');
     empty.hidden = shown > 0;
     const filtered = shown !== total;
-    count.textContent = filtered ? `Showing ${shown} of ${total} indexed records.` : `Showing all ${total} publications.`;
+    count.textContent = filtered ? `Showing ${shown} of ${total} indexed records.` : `Showing all ${total} indexed records.`;
     if (push) {
       const p = new URLSearchParams();
       if (s.q) p.set('q', s.q);
