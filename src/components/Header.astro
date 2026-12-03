@@ -4,10 +4,10 @@ import { site } from '../lib/site';
 
 const nav = [
   { href: '/research/', label: 'Research' },
+  { href: '/news/', label: 'News' },
   { href: '/projects/', label: 'Projects' },
   { href: '/publications/', label: 'Publications' },
   { href: '/people/', label: 'People' },
-  { href: '/news/', label: 'News' },
   { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
