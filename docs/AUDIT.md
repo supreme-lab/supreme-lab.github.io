@@ -45,7 +45,7 @@ Initial audit 29 November 2026; follow-up content pass 3 December 2026. Sources 
 | Content | Records | Where now | Notes |
 | --- | --- | --- | --- |
 | People | 29 (PI, 5 current Ph.D., 1 Ph.D. alumnus, 8 M.S. alumni, 6 current undergraduates, 8 undergraduate alumni) | `src/content/people/` | Education, previous positions, placements and personal sites kept as given. Photos referenced by their original file names. |
-| Publications | 101 records, 97 shown | `src/content/publications.yaml` | Legacy list merged with Dr. Talukder's selected publications and DBLP. Authors, venues and pages taken from DBLP where it had them. DOIs only where a source gave them. |
+| Publications | 105 records, 101 shown | `src/content/publications.yaml` | Legacy list merged with Dr. Talukder's selected publications and DBLP. Authors, venues and pages taken from DBLP where it had them. DOIs only where a source gave them. |
 | News | 45 items | `src/content/news.yaml` | Legacy items keep their dates. Items from the PI homepage had no dates; see below. |
 | Projects | 14 | `src/content/projects/` | The six legacy projects rewritten in a neutral academic tone with every number kept; plus funded projects from the awards page and two research lines built from recent papers. |
 | Research themes | 7 (six primary pillars plus federated learning as a cross-cutting method) | `src/content/themes/` | Derived from the lab's own research statement and the PI's research summary. |
@@ -86,7 +86,7 @@ The PI homepage news has no dates. Each item's year was taken from its content (
 ### Publications
 
 - **Hidden as stale "under review"** (2023 to 2024): FriendLock (IEEE TCSS), the personality-prediction LDP paper (ACM TOPS), the contractual agriculture paper (BDAB 2024), and the Bangla identity paper submitted to ICWSM 2024 (possibly published as SocialGuard at COMPSAC 2024). Unhide with the final venue, or delete.
-- **Missing papers**: news items mention eight ASONAM 2024 papers (four are listed), five ASONAM 2025 papers (two listed), six NPIC&HMIT 2025 papers and five ANS 2024 papers (none listed). Dr. Talukder reports 140+ publications; 97 are currently indexed in the catalogue. The first publication sync should fill most of the gap.
+- **Missing papers**: all five ASONAM 2025 papers are now indexed from the official proceedings. The news archive also mentions eight ASONAM 2024 papers (four listed), six NPIC&HMIT 2025 papers (three individually indexed from the official ANS program) and five ANS 2024 papers (not yet individually listed). Dr. Talukder reports 140+ publications; 101 are currently indexed in the catalogue. Further publication sync and lab review are needed to expand the curated catalogue.
 - **Not migrated**: the 2024 ASONAM workshop version of "A Visual Approach to Tracking Emotional Sentiment Dynamics" (a one-page entry on DBLP that duplicates the ICWSM paper).
 - **Theme tags** were assigned during migration. Please review them; they control the theme pages and the chart on the Research page.
 
