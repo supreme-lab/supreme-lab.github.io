@@ -18,7 +18,8 @@ const news = (await getNews()).filter((n) => n.data.people.includes(person.id) |
 const projects = (await getProjects()).filter((p) => p.data.people.includes(person.id) || p.data.publications.some((id) => pubIds.has(id)));
 const isPI = d.role === 'pi';
 const display = isPI ? `Dr. ${d.name}` : d.name;
-const roleLine = isPI ? d.title : `${ROLE_LABEL[d.role]}${d.status === 'alumni' ? ', alumni' : ''}`;
+const alumniLabels: Partial<Record<typeof d.role, string>> = { phd: 'Ph.D. graduate', ms: 'M.S. graduate', undergrad: 'Undergraduate alum', postdoc: 'Postdoctoral alum', visiting: 'Visiting scholar alum' };
+const roleLine = isPI ? d.title : d.status === 'alumni' ? (alumniLabels[d.role] ?? ROLE_LABEL[d.role]) : ROLE_LABEL[d.role];
 const linkLabels: Record<string, string> = { website: 'Personal website', scholar: 'Google Scholar', github: 'GitHub', linkedin: 'LinkedIn', orcid: 'ORCID', dblp: 'DBLP', twitter: 'X (Twitter)', researchgate: 'ResearchGate' };
 const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
 const coauthors = pubs.length;
@@ -27,7 +28,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: d.name,
-  jobTitle: isPI ? d.title : ROLE_LABEL[d.role],
+  jobTitle: roleLine,
   affiliation: { '@type': 'CollegeOrUniversity', name: d.institution ?? site.university },
   ...(photo ? { image: new URL(u(photo), Astro.site).toString() } : {}),
   ...(d.email ? { email: d.email } : {}),
