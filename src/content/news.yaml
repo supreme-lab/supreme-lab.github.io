@@ -11,6 +11,15 @@
 # from Dr. Talukder's homepage had no dates there; their year was set from the
 # item's own content and is marked with an editor_note. See docs/AUDIT.md.
 
+- id: 2026-hpcwire-energy-award
+  date: "2026-11-19"
+  category: award
+  title: "UTEP joins research team recognized with 2026 HPCwire Readers’ Choice Award for Best Use of HPC/AI in Energy"
+  body: "Dr. Sajedul Talukder was part of the multi-institutional team recognized for its work on agentic physical AI for nuclear reactor control, developed with collaborators at the University of Illinois Urbana-Champaign, NCSA, and IIT Delhi."
+  link: https://npre.illinois.edu/news/stories/hpc-wire-2026
+  link_label: Research team and award
+  featured: true
+
 - id: 2026-neurips-lcfm-guardrails
   date: "2026"
   category: publication
