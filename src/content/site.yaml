@@ -1,7 +1,7 @@
 # Site-wide settings. Edit here; every page picks the change up.
 name: SUPREME Lab
 full_name: Security and Privacy Enhanced Machine Learning Lab
-tagline: Machine learning that holds up against attackers and protects the people in its data.
+tagline: Secure, privacy-preserving, trustworthy AI for adversarial and safety-critical environments.
 description: >-
   The SUPREME Lab at The University of Texas at El Paso advances secure, privacy-preserving
   and trustworthy AI across six research pillars: security and privacy, trustworthy AI,
