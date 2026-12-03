@@ -43,7 +43,7 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured).sl
 const firstYear = Math.min(...allPubs.map((p) => p.data.year));
 
 const stats = [
-  { value: '140+', label: 'papers' },
+  { value: '140+', label: 'publications' },
   { value: String(themes.length), label: 'research domains' },
   { value: String(current.length + 1), label: 'researchers today' },
   { value: String(alumni.length), label: 'alumni' },
