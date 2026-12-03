@@ -33,8 +33,6 @@ const { openingText, domains, stats } = Astro.props;
         <a class="button button--ghost" href={u('/publications/')}>Read our papers</a>
       </div>
       {openingText && <p class="opening"><span class="status status--open">Open now</span> {openingText} <a href={u('/join/')}>How to apply</a></p>}
-    </div>
-
       <ul class="domains" role="list" aria-label="Research domains">
         {domains.map((d) => (
           <li><a href={u('/research/' + d.id + '/')}>{d.data.title}</a></li>
@@ -45,7 +43,23 @@ const { openingText, domains, stats } = Astro.props;
       <video id="hero-video" class="video" muted loop playsinline preload="metadata" poster={u('/video/lab-tour-poster.jpg')}>
         <source src={u('/video/lab-tour.mp4')} type="video/mp4" />
       </video>
+      <div class="controls">
+        <button type="button" class="ctl" id="hero-play" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+          <span class="lbl">Pause video</span>
+        </button>
+        <button type="button" class="ctl" id="hero-sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="i-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="i-off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="lbl">Sound on</span>
+        </button>
+      </div>
     </div>
+  </div>
+  <div class="wrap bottom">
+    <dl class="stats">
+      {stats.map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
+    </dl>
+  </div>
 </section>
 
 <script>
