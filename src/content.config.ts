@@ -141,6 +141,8 @@ const news = defineCollection({
       'announcement',
     ]),
     body: z.string().optional(),
+    /** Optional editorial image used for image-led news cards. */
+    image: z.string().optional(),
     link: url.optional(),
     link_label: z.string().optional(),
     /** Publication ids this item is about. */
