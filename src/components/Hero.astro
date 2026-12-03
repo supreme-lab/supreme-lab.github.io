@@ -91,7 +91,7 @@ const { openingText, domains, stats } = Astro.props;
   }
 </script>
 
-<style>
+<style> 
   .hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #101820; border-bottom: 1px solid rgba(255,255,255,.2); display: grid; grid-template-rows: 1fr auto; min-height: 38rem; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(7,18,29,.34); pointer-events: none; }
   .media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
@@ -102,25 +102,25 @@ const { openingText, domains, stats } = Astro.props;
   .kicker img { width: 2rem; height: 2rem; object-fit: contain; }
   h1 { color: #fff; font-family: var(--sans); font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: 1.06; letter-spacing: -.045em; font-weight: 750; margin: 0 0 1.25rem; max-width: 16ch; }
   .hl, .hl-2 { color: #fff; background: none; }
-  .sub { .sub { color: rgba(255,255,255,.92); font-size: 1.08rem; line-height: 1.65; max-width: 39rem; }
+  .sub { color: rgba(255,255,255,.92); font-size: 1.08rem; line-height: 1.65; max-width: 39rem; }
   .button-row { margin-top: 1.6rem; }
-  .hero .button--solid { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .hero .button--solid:hover { background: var(--brand-text); border-color: var(--brand-text); }
+  .hero .button--solid { background: #fff; border-color: #fff; color: var(--ink); }
+  .hero .button--solid:hover { background: rgba(255,255,255,.88); border-color: rgba(255,255,255,.88); }
   .button--ghost { border-color: rgba(255,255,255,.72); color: #fff; background: rgba(8,18,28,.22); }
   .button--ghost:hover { background: rgba(255,255,255,.16); color: #fff; }
-  .opening { margin-top: 1.25rem; font-size: var(--step--1); color: var(--slate); }
-  .opening .status--open { color: #286044; } .opening a { color: #fff; text-decoration-color: var(--orange); }
-  .domains { list-style: none; margin: 1.8rem 0 0; padding: 1rem 0 0; .domains { border-top: 1px solid rgba(255,255,255,.38); display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; }
+  .opening { margin-top: 1.25rem; font-size: var(--step--1); color: rgba(255,255,255,.86); }
+  .opening .status--open { color: #b9e5c8; } .opening a { color: #fff; text-decoration-color: var(--orange); }
+  .domains { list-style: none; margin: 1.8rem 0 0; padding: 1rem 0 0; border-top: 1px solid rgba(255,255,255,.38); display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; }
   .domains li { margin: 0; }
   .domains a { color: rgba(255,255,255,.88); font-size: .88rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; }
-  .domains a:hover { color: var(--brand-text); border-color: var(--orange); }
+  .domains a:hover { color: #fff; border-color: var(--orange); }
   .bottom { position: relative; z-index: 1; padding-bottom: 1.5rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; .stats { border-top: 1px solid rgba(255,255,255,.38); padding-top: 1.25rem; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1rem 3rem; border-top: 1px solid rgba(255,255,255,.38); padding-top: 1.25rem; margin: 0; }
   .stats div { display: flex; align-items: baseline; gap: .55rem; }
-  .stats dd { margin: 0; font: 700 1.5rem/1 var(--sans); color: var(--ink); }
-  .stats dt { font-size: .83rem; color: var(--slate); }
+  .stats dd { margin: 0; font: 700 1.5rem/1 var(--sans); color: #fff; }
+  .stats dt { font-size: .83rem; color: rgba(255,255,255,.82); }
   .controls { position: absolute; z-index: 2; right: max(1.5rem, calc((100vw - var(--wrap, 76rem))/2)); bottom: 1rem; display: flex; gap: .5rem; }
-  .ctl { display: inline-flex; align-items: center; gap: .45rem; font: 600 .8rem var(--sans); .ctl { color: #fff; cursor: pointer; min-height: 2.35rem; background: rgba(8,18,28,.48); border: 1px solid rgba(255,255,255,.5); border-radius: 2px; padding: .35rem .7rem; }
+  .ctl { display: inline-flex; align-items: center; gap: .45rem; font: 600 .8rem var(--sans); color: #fff; cursor: pointer; min-height: 2.35rem; background: rgba(8,18,28,.48); border: 1px solid rgba(255,255,255,.5); border-radius: 2px; padding: .35rem .7rem; }
   .ctl:hover { color: #fff; border-color: #fff; background: rgba(8,18,28,.72); }
   .ctl .i-play { display: none; } .ctl.is-paused .i-play { display: block; } .ctl.is-paused .i-pause { display: none; }
   .ctl .i-on { display: none; } .ctl.is-on .i-on { display: block; } .ctl.is-on .i-off { display: none; }
