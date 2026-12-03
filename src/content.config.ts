@@ -11,7 +11,7 @@ import { z } from 'astro/zod';
 
 const url = z.string().url();
 /** The lab's six research domains. One file per domain in src/content/themes/. */
-const themeId = z.enum(['agentic-ai', 'security-privacy', 'federated-learning', 'social-network-analysis', 'critical-infrastructure', 'applied-ml']);
+const themeId = z.enum(['agentic-ai', 'security-privacy', 'federated-learning', 'physical-distributed-ai', 'social-network-analysis', 'critical-infrastructure', 'applied-ml']);
 /** Dates may be a year, a year-month, or a full date: "2026", "2026-05", "2026-05-14". */
 const fuzzyDate = z
   .union([z.string(), z.number(), z.date()])
