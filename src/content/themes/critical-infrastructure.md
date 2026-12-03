@@ -1,8 +1,8 @@
 ---
-title: Cyber-Physical Systems
-short: Cyber-physical systems
+title: Cyber-Physical and Energy Systems
+short: Cyber-physical & energy
 question: How can we secure and make resilient the connected physical systems that underpin energy, industry and everyday life?
-order: 5
+order: 6
 color: amber
 icon: reactor
 interests:
