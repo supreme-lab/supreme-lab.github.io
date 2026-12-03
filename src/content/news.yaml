@@ -141,8 +141,7 @@
   category: publication
   title: "Six papers accepted at NPIC&HMIT 2025"
   body: "The conference covers nuclear plant instrumentation, control and human-machine interface technologies."
-  publications: [puppala2025optimusq, hossain2025secureanomaly, hossain2025safetychatbot]
-  editor_note: "Three of the six accepted papers have been individually indexed from the official ANS program; the remaining three still need citation details."
+  publications: [puppala2025optimusq, hossain2025secureanomaly, hossain2025safetychatbot, alam2025sdnquantum, hossain2025proactivequantumllm, hossain2025privacyaware]
 
 - id: 2025-asonam
   date: "2025"
