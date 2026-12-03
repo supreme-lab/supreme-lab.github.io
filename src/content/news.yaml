@@ -141,14 +141,15 @@
   category: publication
   title: "Six papers accepted at NPIC&HMIT 2025"
   body: "The conference covers nuclear plant instrumentation, control and human-machine interface technologies."
-  editor_note: "Paper titles not yet in publications.yaml. Add them or run the sync."
+  publications: [puppala2025optimusq, hossain2025secureanomaly, hossain2025safetychatbot]
+  editor_note: "Three of the six accepted papers have been individually indexed from the official ANS program; the remaining three still need citation details."
 
 - id: 2025-asonam
   date: "2025"
   category: publication
   title: "Five papers accepted at ASONAM 2025"
-  publications: [alam2025digitaldeviance, alam2025beyondtransformers]
-  editor_note: "Only two of the five are in publications.yaml so far."
+  publications: [alam2025digitaldeviance, alam2025beyondtransformers, puppala2025contentadaptation, alam2025privacycontrol, hossain2025towardempathetic]
+  editor_note: "All five accepted papers are now indexed from the official proceedings."
 
 - id: 2024-ans-panel
   date: "2024"
