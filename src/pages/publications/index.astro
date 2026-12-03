@@ -34,16 +34,16 @@ const jsonld = {
   })),
 };
 ---
-<Base title="Publications" description={`${pubs.length} publications from the ${site.name} at UTEP, searchable by year, research area, author, venue and type, with BibTeX for every entry.`} jsonld={jsonld}>
+<Base title="Publications" description={`The lab's broader record includes 140+ publications; this searchable catalogue contains ${pubs.length} indexed records, searchable by year, research area, author, venue and type.`} jsonld={jsonld}>
   <div class="wrap page-intro">
     <h1>Publications</h1>
     <p class="lead">
-      {pubs.length} papers, chapters and preprints from {years[years.length - 1]} to {years[0]}.
-      Search or filter the list; every entry has a BibTeX record.
+      The lab's broader publication record includes 140+ scholarly publications. This searchable catalogue currently indexes {pubs.length} records from {years[years.length - 1]} to {years[0]}.
+      Search or filter the catalogue; every entry has a BibTeX record.
     </p>
     <p class="small muted">
       Also on <a href={pi.data.links.scholar}>Google Scholar</a> and <a href={pi.data.links.dblp}>DBLP</a>.
-      Like the previous site, the list includes Dr. Talukder's publications from before the lab.
+      The catalogue includes Dr. Talukder's publications from before the lab, but it is a curated subset rather than a complete inventory of all 140+ works.
     </p>
   </div>
 
@@ -155,7 +155,7 @@ const jsonld = {
     for (const b of blocks) b.hidden = !b.querySelector('li.pub:not([hidden])');
     empty.hidden = shown > 0;
     const filtered = shown !== total;
-    count.textContent = filtered ? `Showing ${shown} of ${total} publications.` : `Showing all ${total} publications.`;
+    count.textContent = filtered ? `Showing ${shown} of ${total} indexed records.` : `Showing all ${total} publications.`;
     if (push) {
       const p = new URLSearchParams();
       if (s.q) p.set('q', s.q);
