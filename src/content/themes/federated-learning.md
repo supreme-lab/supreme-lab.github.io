@@ -1,5 +1,5 @@
 ---
-title: Federated Learning
+title: Federated Learning (Cross-Cutting Method)
 short: Federated learning
 question: How can hospitals, phones and factories train one model together without ever pooling their data?
 order: 3
