@@ -13,7 +13,7 @@
 
 - id: 2026-hpcwire-energy-award
   date: "2026-11-19"
-  image: "/images/gallery/lab-group.jpg"
+  image: "/images/gallery/hpcwire-award.jpg"
   category: award
   title: "UTEP joins research team recognized with 2026 HPCwire Readers’ Choice Award for Best Use of HPC/AI in Energy"
   body: "Dr. Sajedul Talukder was part of the multi-institutional team recognized for its work on agentic physical AI for nuclear reactor control, developed with collaborators at the University of Illinois Urbana-Champaign, NCSA, and IIT Delhi."
@@ -46,7 +46,7 @@
 
 - id: 2026-sai-puppala-defense
   date: "2026-05"
-  image: "/images/people/sai.png"
+  image: "/images/gallery/sai-defense.jpg"
   category: people
   title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
   body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
