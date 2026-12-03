@@ -7,7 +7,8 @@ import { getThemes, pubsForTheme, membersOf, getProjects, grantPeriod, money } f
 import { site } from '../../lib/site';
 import { u } from '../../lib/url';
 
-const themes = await getThemes();
+const allThemes = await getThemes();
+const themes = allThemes.filter((t) => t.id !== 'federated-learning');
 const projects = await getProjects();
 const rows = await Promise.all(themes.map(async (t) => {
   const pubs = await pubsForTheme(t.id);
@@ -15,7 +16,7 @@ const rows = await Promise.all(themes.map(async (t) => {
 }));
 const grants = (await getCollection('grants')).sort((a, b) => b.data.start.localeCompare(a.data.start));
 ---
-<Base title="Research" description={`Research domains of the ${site.name}: agentic AI, security and privacy, federated learning, social network analysis, cyber-physical and nuclear security, and applications of machine learning.`}>
+<Base title="Research" description={`Research domains of the ${site.name}: security and privacy, trustworthy AI, agentic AI, social networks and trust, and cyber-physical systems.`}>
   <div class="wrap page-intro">
     <h1>Research</h1>
     <p class="lead">
@@ -23,9 +24,7 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
       users, models and components keep changing, may be adversarial, and cannot be fully trusted?
     </p>
     <p class="muted prose">
-      We pursue it in six connected domains: agentic AI, security and privacy, federated learning, social network analysis,
-      cyber-physical and nuclear security, and applications of machine learning. Our methods combine machine learning, adversarial modeling, privacy-enhancing technologies, graph learning,
-      federated learning and human-centered security.
+      We organize our work around five connected pillars: Security & Privacy, Trustworthy AI, Agentic AI, Social Networks & Trust, and Cyber-Physical Systems. Federated learning, differential privacy, cryptography, graph learning and adversarial machine learning are cross-cutting methods that connect these areas.
     </p>
   </div>
 
@@ -64,8 +63,8 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
   <section class="band" aria-labelledby="matrix-h">
     <div class="wrap margin-grid">
       <div class="margin-head">
-        <h2 id="matrix-h">How the work has shifted</h2>
-        <p>Larger dots mean more papers in that domain that year.</p>
+        <h2 id="matrix-h">Research methods across our work</h2>
+        <p>Federated learning is one of several methods that connect our five research pillars. Larger dots indicate publication activity over time.</p>
       </div>
       <ThemeMatrix />
     </div>
