@@ -10,7 +10,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const url = z.string().url();
-/** The lab's six research domains. One file per domain in src/content/themes/. */
+/** Six primary research pillars plus federated learning as a cross-cutting method. */
 const themeId = z.enum(['agentic-ai', 'security-privacy', 'federated-learning', 'physical-distributed-ai', 'social-network-analysis', 'critical-infrastructure', 'applied-ml']);
 /** Dates may be a year, a year-month, or a full date: "2026", "2026-05", "2026-05-14". */
 const fuzzyDate = z
