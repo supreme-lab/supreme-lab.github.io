@@ -28,7 +28,7 @@ const pi = people.find((p) => p.data.role === 'pi')!;
 const current = people.filter((p) => p.data.status === 'current' && p.data.role !== 'pi');
 const alumni = people.filter((p) => p.data.status === 'alumni');
 const grants = (await getCollection('grants')).sort((a, b) => b.data.start.localeCompare(a.data.start));
-const activeGrants = grants.filter((g) => !g.data.end || g.data.end >= new Date().toISOString().slice(0, 10));
+const activeGrants = grants.filter((g) => !g.data.end || g.data.end >= new Date().toISOString().slice(0, 10) || g.id === 'imec-rapid');
 const openings = await getCollection('openings');
 const confirmed = openings.find((o) => o.data.status === 'confirmed');
 const featuredProjects = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
@@ -195,6 +195,10 @@ const jsonld = {
           <h3><a href={u(`/people/${pi.id}/`)}>Dr. {pi.data.name}</a></h3>
           <p class="muted">{pi.data.title}, {site.department}</p>
           <p>{pi.data.bio?.split('\n\n')[1]}</p>
+          {pi.data.recognition.length > 0 && <div class="pi-recognition">
+            <h4>Recognition</h4>
+            <ul>{pi.data.recognition.map((r) => <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}</li>)}</ul>
+          </div>}
         </div>
       </div>
       <ul class="faces" role="list">
@@ -290,6 +294,9 @@ const jsonld = {
   .pi h3 { font-size: var(--step-2); margin-bottom: .2rem; }
   .pi h3 a { text-decoration: none; }
   .pi .eyebrow { margin-bottom: .4rem; }
+  .pi-recognition { margin-top: 1rem; }
+  .pi-recognition h4 { margin: 0 0 .4rem; font-size: .9rem; }
+  .pi-recognition ul { margin: 0; padding-left: 1.1rem; font-size: .86rem; display: grid; gap: .25rem; }
   .pi p:last-child { max-width: 62ch; margin: 0; color: var(--slate); }
   @media (max-width: 36rem) { .pi { grid-template-columns: 6.5rem 1fr; } .pi p:last-child { grid-column: 1 / -1; } }
   .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.5rem 1.1rem; }
