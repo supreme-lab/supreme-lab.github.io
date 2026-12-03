@@ -21,8 +21,8 @@
   authors: [Md Jahangir Alam, Ismail Hossain, Tanzim Ahad, Sai Puppala, Sajedul Talukder]
   year: 2026
   type: workshop
-  venue: "NeurIPS 2026 Workshop on Long-Context Foundation Models (LCFM)"
-  venue_short: "NeurIPS 2026 LCFM"
+  venue: "NeurIPS 2026"
+  venue_short: "NeurIPS 2026"
   status: accepted
   project_page: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
   themes: [agentic-ai, security-privacy]
