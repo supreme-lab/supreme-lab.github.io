@@ -62,13 +62,48 @@ const jsonld = {
     openingText={confirmed ? `${confirmed.data.title} for students interested in security, privacy and machine learning.` : undefined}
   />
 
-  <!-- Research domains -->
+  <!-- News + funding -->
+  <section class="band band--mist" aria-labelledby="news-h">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="section-head small-head">
+          <h2 id="news-h">News</h2>
+          <a class="more" href={u('/news/')}>Archive →</a>
+        </div>
+        <ul class="news" role="list">
+          {news.map((n) => (
+            <li>
+              <p class="news-meta"><time datetime={n.data.date}>{formatDate(n.data.date)}</time><span class={`tag tag-${n.data.category}`}>{NEWS_LABEL[n.data.category]}</span></p>
+              <p class="news-title">{n.data.link ? <a href={n.data.link}>{n.data.title}</a> : n.data.title}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="section-head small-head"><h2 id="funding-h">Funding</h2></div>
+        <ul class="grants" role="list" aria-labelledby="funding-h">
+          {activeGrants.map((g) => (
+            <li class="card">
+              <p class="g-sponsor">{g.data.sponsor}</p>
+              <p class="g-title">{g.data.title}</p>
+              <p class="small muted">{g.data.role}, {grantPeriod(g.data.start, g.data.end)}{g.data.amount ? `, ${money(g.data.amount)}` : ''}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted sponsors">Supported over the years by {site.sponsors.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+<!-- Research domains -->
   <section class="band domains-band" aria-labelledby="domains-h">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
           <p class="eyebrow">What we do</p>
-          <h2 id="domains-h">Six research domains, one question: can AI be <span class="gradient-text">trusted under attack?</span></h2>
+          <h2 id="domains-h">Research at the intersection of AI, security and privacy.</h2>
         </div>
         <a class="more" href={u('/research/')}>Research overview →</a>
       </div>
@@ -92,26 +127,9 @@ const jsonld = {
     </div>
   </section>
 
-  <!-- Latest papers with figures -->
-  <section class="band" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">New in {latestYear}</p>
-          <h2 id="work-h">Recent papers</h2>
-          <p>{allPubs.length} publications since {firstYear}, from ICLR and NeurIPS workshops to PoPETs and npj Artificial Intelligence.</p>
-        </div>
-        <a class="more" href={u('/publications/')}>All publications →</a>
-      </div>
-      <ul class="featured" role="list">
-        {latest.map((p, i) => <PubEntry pub={p} summary showFigure side={i % 2 ? 'left' : 'right'} />)}
-      </ul>
-    </div>
-  </section>
+  
 
-  <PrivacyFigure />
-
-  <!-- Projects -->
+<!-- Projects -->
   <section class="band" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="section-head reveal">
@@ -138,7 +156,30 @@ const jsonld = {
     </div>
   </section>
 
-  <!-- People -->
+  
+
+<!-- Latest papers with figures -->
+  <section class="band" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">New in {latestYear}</p>
+          <h2 id="work-h">Recent papers</h2>
+          <p>{allPubs.length} publications since {firstYear}, from ICLR and NeurIPS workshops to PoPETs and npj Artificial Intelligence.</p>
+        </div>
+        <a class="more" href={u('/publications/')}>All publications →</a>
+      </div>
+      <ul class="featured" role="list">
+        {latest.map((p, i) => <PubEntry pub={p} summary showFigure side={i % 2 ? 'left' : 'right'} />)}
+      </ul>
+    </div>
+  </section>
+
+  <PrivacyFigure />
+
+  
+
+<!-- People -->
   <section class="band people-band" aria-labelledby="people-h">
     <div class="wrap">
       <div class="section-head reveal">
@@ -181,40 +222,9 @@ const jsonld = {
     </div>
   </section>
 
-  <!-- News + funding -->
-  <section class="band band--mist" aria-labelledby="news-h">
-    <div class="wrap split">
-      <div class="reveal">
-        <div class="section-head small-head">
-          <h2 id="news-h">News</h2>
-          <a class="more" href={u('/news/')}>Archive →</a>
-        </div>
-        <ul class="news" role="list">
-          {news.map((n) => (
-            <li>
-              <p class="news-meta"><time datetime={n.data.date}>{formatDate(n.data.date)}</time><span class={`tag tag-${n.data.category}`}>{NEWS_LABEL[n.data.category]}</span></p>
-              <p class="news-title">{n.data.link ? <a href={n.data.link}>{n.data.title}</a> : n.data.title}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="reveal">
-        <div class="section-head small-head"><h2 id="funding-h">Funding</h2></div>
-        <ul class="grants" role="list" aria-labelledby="funding-h">
-          {activeGrants.map((g) => (
-            <li class="card">
-              <p class="g-sponsor">{g.data.sponsor}</p>
-              <p class="g-title">{g.data.title}</p>
-              <p class="small muted">{g.data.role}, {grantPeriod(g.data.start, g.data.end)}{g.data.amount ? `, ${money(g.data.amount)}` : ''}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="small muted sponsors">Supported over the years by {site.sponsors.join(', ')}.</p>
-      </div>
-    </div>
-  </section>
+  
 
-  <!-- Join -->
+<!-- Join -->
   <section class="band join" aria-labelledby="join-h">
     <div class="wrap">
       <div class="join-inner on-ink reveal">
@@ -235,117 +245,97 @@ const jsonld = {
     </div>
   </section>
   <CopyScript />
+
 </Base>
 
 <style>
-  /* Domains */
-  .domain-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
-  @media (min-width: 52rem) { .domain-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 80rem) { .domain-grid { grid-template-columns: repeat(3, 1fr); } .interests { grid-template-columns: 1fr !important; } }
-  .domain {
-    position: relative; overflow: hidden; isolation: isolate;
-    background: var(--surface); border-radius: calc(var(--radius) + 6px); padding: clamp(1.4rem, 3vw, 2rem);
-    border: 1px solid color-mix(in srgb, var(--d) 18%, transparent); box-shadow: var(--shadow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .domain::before {
-    content: ''; position: absolute; z-index: -1; width: 22rem; height: 22rem; right: -8rem; top: -10rem; border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--d-glow) 45%, transparent), transparent 70%);
-  }
-  .domain::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--d), var(--d-glow)); }
-  .domain:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-  .domain-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
-  .domain-icon { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 16px; color: #fff;
-    background: linear-gradient(135deg, var(--d), var(--d-glow)); box-shadow: 0 10px 24px -10px var(--d); }
-  .domain-count { font-size: var(--step--1); color: var(--slate); text-align: right; }
-  .domain-count strong { color: var(--d-text); }
-  .domain h3 { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  /* Editorial homepage: clear hierarchy, fine rules, and research-led content. */
+  .domain-grid, .projects, .featured, .faces, .news, .grants, .al-faces { list-style: none; margin: 0; padding: 0; }
+  .section-head { align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .section-head h2 { max-width: 25ch; font-size: var(--step-3); }
+  .section-head p { max-width: 58ch; }
+  .section-head .more { font-size: .9rem; }
+
+  /* Research domains: an organized research agenda, not feature cards. */
+  .domain-grid { display: grid; grid-template-columns: 1fr; column-gap: 2.5rem; }
+  @media (min-width: 48rem) { .domain-grid { grid-template-columns: 1fr 1fr; } }
+  .domain { position: relative; padding: 1.5rem 0 1.7rem; border-top: 1px solid var(--rule); background: transparent; border-radius: 0; box-shadow: none; overflow: visible; }
+  .domain::before, .domain::after { display: none; }
+  .domain-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
+  .domain-icon { display: none; }
+  .domain-count { color: var(--slate); font-size: .78rem; text-align: right; }
+  .domain-count strong { color: var(--ink); }
+  .domain h3 { font-size: 1.25rem; margin: 0 0 .45rem; }
   .domain h3 a { text-decoration: none; }
-  .domain h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-  .domain h3 a:hover { color: var(--d-text); }
-  .domain:focus-within { outline: 3px solid var(--d); outline-offset: 3px; }
-  .domain h3 a:focus-visible { outline: none; }
-  .domain-q { color: var(--slate); margin-bottom: 1rem; }
-  .interests { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.45rem; font-size: var(--step--1); }
-  @media (min-width: 72rem) { .interests { grid-template-columns: 1fr 1fr; gap: 0.45rem 1.25rem; } }
-  .interests li { position: relative; padding-left: 1.4rem; line-height: 1.4; }
-  .interests li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.7rem; height: 0.7rem; border-radius: 4px; background: var(--d-soft); box-shadow: inset 0 0 0 2px var(--d); }
-  .domain-link { font-weight: 700; color: var(--d-text); text-decoration: none; font-size: var(--step--1); }
+  .domain h3 a:hover { color: var(--orange-text); }
+  .domain-q { max-width: 58ch; color: var(--slate); margin-bottom: .85rem; font-size: .97rem; }
+  .interests { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem .7rem; margin: 0 0 .9rem; padding: 0; font-size: .82rem; color: var(--slate); }
+  .interests li { padding: 0; }
+  .interests li::before { content: "·"; position: static; display: inline; width: auto; height: auto; margin-right: .45rem; border: 0; background: none; box-shadow: none; color: var(--orange-text); }
+  .domain-link { font-size: .86rem; font-weight: 700; color: var(--ink); text-decoration-color: var(--orange); }
+  .domain:hover .domain-link { color: var(--orange-text); }
 
-  .featured { list-style: none; margin: 0; padding: 0; }
-
-  /* Projects */
-  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
-  @media (min-width: 48rem) { .projects { grid-template-columns: 1fr 1fr; } }
-  .project { padding: 1.5rem; border-top: 4px solid var(--d); }
-  .project .chips { margin-bottom: 0.75rem; }
-  .project h3 { font-size: var(--step-1); }
+  /* Featured publications retain their figures but lose generic card treatment. */
+  .featured { border-top: 1px solid var(--rule); }
+  .projects { display: grid; grid-template-columns: 1fr; gap: 0; }
+  @media (min-width: 48rem) { .projects { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; } }
+  .project { padding: 1.35rem 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
+  .project .chips { margin-bottom: .65rem; }
+  .project h3 { font-size: 1.15rem; }
   .project h3 a { text-decoration: none; }
-  .project h3 a:hover { color: var(--d-text); text-decoration: underline; text-decoration-color: var(--d); }
-  .project p { margin-bottom: 0.4rem; color: var(--slate); }
-  .active { display: flex; gap: 0.4rem; align-items: center; }
+  .project p { max-width: 60ch; color: var(--slate); font-size: .94rem; }
+  .project .small { font-size: .82rem; }
+  .project .chip { border-radius: 2px; padding: .28rem .5rem; font-size: .7rem; }
 
-  /* People */
-  .pi { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr; gap: 1.75rem; align-items: center; margin-bottom: 2.5rem; padding: clamp(1rem, 3vw, 1.75rem); }
-  .pi h3 { font-size: var(--step-3); margin-bottom: 0.2rem; }
+  /* People: simple portraits and names, with no decorative rings or shadows. */
+  .pi { display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr; gap: 1.5rem; align-items: center; margin: 0 0 2.25rem; padding: 0 0 2rem; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; }
+  .pi h3 { font-size: var(--step-2); margin-bottom: .2rem; }
   .pi h3 a { text-decoration: none; }
-  .pi .eyebrow { margin-bottom: 0.4rem; }
-  .pi p:last-child { max-width: 62ch; margin: 0; }
+  .pi .eyebrow { margin-bottom: .4rem; }
+  .pi p:last-child { max-width: 62ch; margin: 0; color: var(--slate); }
   @media (max-width: 36rem) { .pi { grid-template-columns: 6.5rem 1fr; } .pi p:last-child { grid-column: 1 / -1; } }
-  .faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.75rem 1.25rem; }
-  .faces li { text-align: center; }
-  .faces a { text-decoration: none; display: grid; justify-items: center; gap: 0.6rem; }
-  .ring { display: block; width: 100%; max-width: 8.5rem; aspect-ratio: 1; border-radius: 50%; padding: 4px; background: var(--aurora); transition: transform 0.25s ease; }
-  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--paper); }
-  .faces a:hover .ring { transform: scale(1.05) rotate(-2deg); }
-  .face-name { font-weight: 700; line-height: 1.25; }
-  .faces a:hover .face-name { color: var(--brand-text); }
-  .face-role { display: block; font-size: 0.85rem; line-height: 1.35; color: var(--slate); margin-top: 0.2rem; }
+  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.5rem 1.1rem; }
+  .faces li { text-align: left; }
+  .faces a { display: grid; justify-items: start; gap: .55rem; text-decoration: none; }
+  .ring { display: block; width: 100%; max-width: 7rem; aspect-ratio: 1; padding: 0; border-radius: 0; background: transparent; }
+  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 0; border: 0; }
+  .faces a:hover .ring { transform: none; }
+  .face-name { font-size: .94rem; font-weight: 700; line-height: 1.25; }
+  .faces a:hover .face-name { color: var(--orange-text); }
+  .face-role { font-size: .8rem; color: var(--slate); margin-top: -.3rem; }
+  .alumni-strip { margin-top: 2rem; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .al-title { margin: 0; font-size: .84rem; color: var(--slate); }
+  .al-faces { display: flex; flex-wrap: wrap; flex: 1; }
+  .al-faces li { margin-right: .5rem; }
+  .al-faces a { display: block; width: 2.7rem; height: 2.7rem; border: 0; border-radius: 0; overflow: hidden; box-shadow: none; }
+  .al-faces a:hover, .al-faces a:focus-visible { transform: none; }
+  .al-faces :global(.portrait) { width: 100%; height: 100%; aspect-ratio: 1; border-radius: 0; }
 
-  .alumni-strip { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
-    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-  .al-title { margin: 0; font-size: var(--step--1); color: var(--slate); }
-  .al-title strong { color: var(--ink); }
-  .al-faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; flex: 1; }
-  .al-faces li { margin-right: -0.6rem; }
-  .al-faces a { display: block; width: 3.1rem; height: 3.1rem; border-radius: 50%; border: 3px solid var(--surface); overflow: hidden; box-shadow: 0 2px 8px rgb(10 19 48 / 0.18); transition: transform 0.2s ease; position: relative; }
-  .al-faces a:hover, .al-faces a:focus-visible { transform: translateY(-4px) scale(1.12); z-index: 2; }
-  .al-faces :global(.portrait) { width: 100%; height: 100%; aspect-ratio: 1; border-radius: 0; font-size: 1rem; }
-  .alumni-strip .more { font-weight: 700; }
-
-  /* News + funding */
+  /* News and funding: visible early, with publication-style dividers. */
   .split { display: grid; gap: 3rem var(--gap); }
   @media (min-width: 60rem) { .split { grid-template-columns: 7fr 5fr; } }
-  .small-head { margin-bottom: 1rem; }
-  .small-head h2 { font-size: var(--step-3); }
-  .news { list-style: none; margin: 0; padding: 0; }
-  .news li { padding-block: 1rem; border-top: 1px solid var(--rule); }
-  .news-meta { display: flex; gap: 0.8rem; align-items: center; margin: 0 0 0.3rem; font-size: var(--step--1); color: var(--slate); }
+  .small-head { margin-bottom: .8rem; }
+  .small-head h2 { font-size: var(--step-2); }
+  .news li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .news-meta { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin: 0 0 .3rem; font-size: .78rem; color: var(--slate); }
   .news-meta time { font-weight: 700; color: var(--ink); }
-  .tag { font-size: 0.75rem; font-weight: 700; padding: 0.2em 0.65em; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); }
-  .tag-publication { background: var(--violet-soft); color: var(--violet-text); }
-  .tag-award { background: #fff4d6; color: #8a5a00; }
-  .tag-grant { background: var(--green-soft); color: var(--green-text); }
-  .tag-people { background: var(--coral-soft); color: var(--coral-text); }
-  .news-title { margin: 0; font: 600 var(--step-1)/1.3 var(--serif); max-width: 60ch; }
-  .news-title a { text-decoration-thickness: 1px; }
-  .grants { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
-  .grants li { padding: 1.1rem 1.25rem; border-left: 4px solid var(--green); }
-  .grants p { margin: 0 0 0.2rem; }
-  .g-sponsor { font-weight: 700; color: var(--green-text); font-size: var(--step--1); }
-  .g-title { font: 600 var(--step-0)/1.35 var(--serif); }
-  .sponsors { margin-top: 1rem; }
+  .tag { font-size: .68rem; font-weight: 700; padding: .1rem .35rem; border-radius: 2px; background: var(--mist); color: var(--ink-2); }
+  .tag-publication, .tag-award, .tag-grant, .tag-people { background: var(--mist); color: var(--ink-2); }
+  .news-title { margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 600; max-width: 62ch; }
+  .news-title a { text-decoration-color: var(--orange); }
+  .grants { display: grid; gap: 0; }
+  .grants li { padding: .9rem 0; border: 0; border-top: 1px solid var(--rule); border-left: 0; border-radius: 0; background: transparent; }
+  .grants p { margin: 0 0 .2rem; }
+  .g-sponsor { font-size: .8rem; font-weight: 700; color: var(--slate); }
+  .g-title { font-size: .96rem; line-height: 1.4; font-weight: 600; }
+  .sponsors { margin-top: .8rem; }
 
-  /* Join */
-  .join-inner {
-    display: grid; gap: 2rem; align-items: center; overflow: hidden; position: relative;
-    background: radial-gradient(40rem 24rem at 0% 0%, rgb(124 58 237 / 0.55), transparent 60%), radial-gradient(40rem 24rem at 100% 100%, rgb(14 165 233 / 0.5), transparent 60%), var(--ink);
-    color: #fff; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: calc(var(--radius) + 10px);
-  }
+  /* A simple institutional invitation at the foot of the page. */
+  .join-inner { display: grid; gap: 2rem; align-items: center; overflow: hidden; background: var(--ink); color: #fff; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 0; }
   @media (min-width: 56rem) { .join-inner { grid-template-columns: 7fr 5fr; } }
-  .join-eyebrow { color: var(--green-glow); }
-  .join-inner h2 { font-size: var(--step-4); color: #fff; }
-  .join-inner .lead { color: #d5def5; }
-  .join-inner .button:not(.button--solid) { border-color: rgb(255 255 255 / 0.8); color: #fff; }
-  .join-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6); transform: rotate(1.5deg); border: 4px solid rgb(255 255 255 / 0.9); }
+  .join-eyebrow { color: #ffb45a; }
+  .join-inner h2 { font-size: var(--step-3); color: #fff; }
+  .join-inner .lead { color: #e0e6ed; }
+  .join-inner .button:not(.button--solid) { border-color: rgba(255,255,255,.75); color: #fff; }
+  .join-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; box-shadow: none; transform: none; border: 0; }
 </style>
