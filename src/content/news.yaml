@@ -94,14 +94,14 @@
   link: https://iqsec-lab.github.io/LAMDA/
   link_label: Benchmark and code
 
-- id: 2025-pioneering-researcher
-  date: "2025"
+- id: 2026-pioneering-researcher
+  date: "2026-01-28"
   category: award
   title: "Dr. Talukder recognized as a UTEP Pioneering Researcher"
   body: "The recognition is for contributions to trustworthy and adversary-resilient AI and cybersecurity research."
   link: https://www.utep.edu/research/proposal-development/honorifics-awards/pioneering-research-reception.html
   link_label: UTEP recognition
-  editor_note: "News and awards page give 2025; PI bio lists 2026. Using 2025 pending confirmation."
+  editor_note: "UTEP faculty profile records 28 January 2026 and the current PI bio says 2026; the awards page and an announcement list say 2025. Using the faculty-profile date pending reconciliation."
 
 - id: 2025-hiit
   date: "2025"
