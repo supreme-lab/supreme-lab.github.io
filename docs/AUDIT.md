@@ -1,6 +1,6 @@
 # Audit of the existing site and content migration
 
-Audited 29 November 2026. Sources read:
+Initial audit 29 November 2026; follow-up content pass 3 December 2026. Sources read:
 
 - Legacy lab site: `https://www.cs.utep.edu/stalukder/supremelab/` (index, people, projects, news, publications, gallery, contact, and the two header links)
 - Dr. Talukder's homepage: `https://www.cs.utep.edu/stalukder/` (home, research, publications, awards)
@@ -60,7 +60,7 @@ These are flagged in the content files with `editor_note` (news) or kept hidden 
 
 ### Conflicts between sources
 
-1. **UTEP Pioneering Researcher**: the PI bio says 2026; the news list and awards page say 2025. The site uses 2025.
+1. **UTEP Pioneering Researcher**: the current PI bio and UTEP faculty profile say 2026; the faculty profile records 28 January 2026, while the awards page and an announcement list say 2025. The site uses 28 January 2026, following the faculty profile, pending reconciliation.
 2. **NSF CRII award**: SIU News (March 2022) gives about $158,000; the awards page gives $157,888 with dates October 2024 to March 2027. The site shows $157,888 and notes that the award began at SIU in 2022. Please confirm the dates.
 3. **ICWSM 2018 acceptance rate**: the legacy list says 16%, the PI publication page says 19%. The site shows neither.
 4. **Best Paper Award**: the awards page lists "Best Paper Award, ICEEICT (2014)", but the publication list marks the 2017 ICCTCEEC paper as best paper and has no award on the 2014 ICEEICT paper. The site shows the award on the 2017 paper only, as in the publication list.
