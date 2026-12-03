@@ -1,5 +1,5 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
-# One-time setup: repository Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Builds the site and publishes it to the gh-pages branch.
+# GitHub Pages must be configured to deploy from gh-pages / root.
 name: Deploy site
 
 on:
@@ -8,16 +8,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,39 +23,28 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
       - name: Build
         run: npm run build
         env:
-          # Works for both organisation sites (served at /) and project sites (served at /repo-name).
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      # Standalone project pages (e.g. /ai-in-the-loop/, /emovis/) live in top-level
-      # folders of this repository. Copy every folder that has an index.html into the
-      # build so those URLs keep working. Never overwrites a path the site already uses.
+          SITE_URL: https://supreme-lab.github.io
+          BASE_PATH: /
+      # Keep standalone project pages (e.g. /ai-in-the-loop/, /emovis/) available.
       - name: Include standalone project pages
         run: |
           for d in */; do
             d="${d%/}"
-            case "$d" in node_modules|dist|src|public|scripts|templates|data|docs) continue ;; esac
+            case "$d" in node_modules|dist|src|public|scripts|templates|data|docs|.github) continue ;; esac
             if [ -f "$d/index.html" ] && [ ! -e "dist/$d" ]; then
               cp -r "$d" "dist/$d"
               echo "Included /$d/"
             fi
           done
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish to GitHub Pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
