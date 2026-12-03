@@ -641,7 +641,7 @@
   pages: "263-280"
   publisher: "Springer"
   venue_short: "ASONAM 2024"
-  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
   status: published
   arxiv: "2407.09747"
   themes: [social-network-analysis]
@@ -671,7 +671,7 @@
   pages: "281-293"
   publisher: "Springer"
   venue_short: "ASONAM 2024"
-  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
   status: published
   arxiv: "2408.05242"
   themes: [security-privacy, social-network-analysis, federated-learning]
@@ -684,7 +684,7 @@
   authors: [Md Jahangir Alam, Md Shohanur Rahman Shohan, Ismail Hossain, Sai Puppala, Sajedul Talukder]
   year: 2024
   type: conference
-  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
   venue_short: "ASONAM 2024"
   publisher: "Springer"
   pages: "233-249"
@@ -697,7 +697,7 @@
   authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
   year: 2024
   type: conference
-  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue: "International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
   venue_short: "ASONAM 2024"
   publisher: "Springer"
   pages: "295-312"
