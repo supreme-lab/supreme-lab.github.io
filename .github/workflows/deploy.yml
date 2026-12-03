@@ -41,6 +41,8 @@ jobs:
               echo "Included /$d/"
             fi
           done
+      - name: Disable Jekyll processing for Astro output
+        run: touch dist/.nojekyll
       - name: Publish to GitHub Pages branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
