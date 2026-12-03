@@ -161,8 +161,8 @@
   date: "2024"
   category: publication
   title: "Eight papers accepted at ASONAM 2024"
-  publications: [puppala2024socfedgpt, alam2024echochambers, hossain2024evolve, alam2024camera]
-  editor_note: "Only four of the eight are in publications.yaml so far."
+  publications: [puppala2024socfedgpt, alam2024echochambers, hossain2024evolve, alam2024camera, alam2024banglaemotion, hossain2024socialrec, puppala2024flash, alam2024fourwhcontext]
+  editor_note: "All eight accepted papers are now represented in the catalogue using the official program and proceedings."
 
 - id: 2024-join-utep
   date: "2024"
@@ -185,7 +185,8 @@
   date: "2024"
   category: publication
   title: "Five papers published in ANS Transactions at the 2024 ANS Annual Conference"
-  editor_note: "Paper titles not yet in publications.yaml."
+  publications: [hossain2024nlppredictivemaintenance, hossain2024contextgpt, hossain2024genaiadvancednuclear, alotaibi2024amltin, kobayashi2024otsecurity]
+  editor_note: "All five papers have been individually indexed from the official ANS conference program."
 
 - id: 2024-alaa-thesis
   date: "2024"
