@@ -430,6 +430,48 @@
   themes: [agentic-ai, applied-ml, critical-infrastructure]
   source: [ans-program]
 
+- id: alam2025sdnquantum
+  title: "Securing SDN-Based Advanced Reactors Against DDoS Attacks Using Quantum-Inspired Ensemble Models"
+  authors: [Jahangir Alam, Ismail Hossain, Sai Puppala, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2025
+  month: 6
+  type: conference
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  venue_short: "NPIC&HMIT 2025"
+  pages: "148-157"
+  url: "https://www.ans.org/pubs/proceedings/article-58861/"
+  themes: [security-privacy, critical-infrastructure, applied-ml]
+  status: published
+  source: [ans-proceedings, ans-program]
+
+- id: hossain2025proactivequantumllm
+  title: "Proactive Cybersecurity Framework for Nuclear Power Plants Using Quantum Large Language Models"
+  authors: [Ismail Hossain, Jahangir Alam, Sai Puppala, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2025
+  month: 6
+  type: conference
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  venue_short: "NPIC&HMIT 2025"
+  pages: "444-453"
+  url: "https://www.ans.org/pubs/proceedings/article-58892/"
+  themes: [agentic-ai, security-privacy, critical-infrastructure]
+  status: published
+  source: [ans-proceedings, ans-program]
+
+- id: hossain2025privacyaware
+  title: "A Privacy-Aware Cyber Attack Detection Framework for Advanced Reactors Using Data Fusion and Quantum Deep Learning"
+  authors: [Ismail Hossain, Sai Puppala, Jahangir Alam, Samrendra Roy, Kazuma Kobayashi, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2025
+  month: 6
+  type: conference
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  venue_short: "NPIC&HMIT 2025"
+  pages: "1377-1386"
+  url: "https://www.ans.org/pubs/proceedings/article-58999/"
+  themes: [security-privacy, federated-learning, critical-infrastructure, applied-ml]
+  status: published
+  source: [ans-proceedings, ans-program]
+
 # ---------------------------------------------------------------- 2024
 - id: hossain2024visualicwsm
   title: "A Visual Approach to Tracking Emotional Sentiment Dynamics in Social Network Commentaries"
