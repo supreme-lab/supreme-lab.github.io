@@ -16,7 +16,7 @@ const rows = await Promise.all(themes.map(async (t) => {
 }));
 const grants = (await getCollection('grants')).sort((a, b) => b.data.start.localeCompare(a.data.start));
 ---
-<Base title="Research" description={`Research domains of the ${site.name}: security and privacy, trustworthy AI, agentic AI, social networks and trust, and cyber-physical systems.`}>
+<Base title="Research" description={`Research domains of the ${site.name}: security and privacy, trustworthy AI, agentic AI, physical and distributed AI, social networks and trust, and cyber-physical and energy systems.`}>
   <div class="wrap page-intro">
     <h1>Research</h1>
     <p class="lead">
@@ -24,7 +24,7 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
       users, models and components keep changing, may be adversarial, and cannot be fully trusted?
     </p>
     <p class="muted prose">
-      We organize our work around five connected pillars: Security & Privacy, Trustworthy AI, Agentic AI, Social Networks & Trust, and Cyber-Physical and Energy Systems. Federated learning, differential privacy, cryptography, graph learning and adversarial machine learning are cross-cutting methods that connect these areas.
+      We organize our work around six connected pillars: Security & Privacy, Trustworthy AI, Agentic AI, Physical and Distributed AI, Social Networks & Trust, and Cyber-Physical and Energy Systems. Federated learning, differential privacy, cryptography, graph learning and adversarial machine learning are cross-cutting methods that connect these areas.
     </p>
   </div>
 
@@ -64,7 +64,7 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
     <div class="wrap margin-grid">
       <div class="margin-head">
         <h2 id="matrix-h">Research methods across our work</h2>
-        <p>Federated learning is one of several methods that connect our five research pillars. Larger dots indicate publication activity over time.</p>
+        <p>Federated learning is one of several methods that connect our six research pillars. Larger dots indicate publication activity over time.</p>
       </div>
       <ThemeMatrix />
     </div>
