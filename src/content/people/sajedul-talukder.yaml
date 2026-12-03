@@ -6,7 +6,7 @@ aliases:
 role: pi
 status: current
 photo: sajedul.png
-title: Assistant Professor and Lab Director
+title: Principal Investigator, Assistant Professor of Computer Science
 department: Department of Computer Science
 institution: The University of Texas at El Paso
 education:
@@ -44,7 +44,7 @@ bio: |
 
   His research advances secure, privacy-preserving, and trustworthy artificial intelligence. He develops machine learning methods and intelligent defenses for adversarial online environments, autonomous agents, distributed networks, and safety-critical cyber-physical infrastructure. His work spans AI security, privacy-enhancing technologies, social network trust, federated and distributed learning, and AI for nuclear and energy systems.
 
-  His research has been supported by the National Science Foundation (NSF), the U.S. Nuclear Regulatory Commission (NRC), the National Institute of Standards and Technology (NIST) through IMEC, Cyber Florida, and the IBM–Illinois Discovery Accelerator Institute. He has authored more than 130 peer-reviewed publications and has mentored more than 40 students, teachers, and early-career researchers.
+  His research has been supported by the National Science Foundation (NSF), the U.S. Nuclear Regulatory Commission (NRC), the National Institute of Standards and Technology (NIST) through IMEC, Cyber Florida, and the IBM–Illinois Discovery Accelerator Institute. He has authored more than 140 peer-reviewed publications and has mentored more than 40 students, teachers, and early-career researchers.
 recognition:
   - label: "NSF CISE Research Initiation Initiative (CRII) Award"
     url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2153482
