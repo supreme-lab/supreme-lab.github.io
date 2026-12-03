@@ -86,6 +86,7 @@ The PI homepage news has no dates. Each item's year was taken from its content (
 ### Publications
 
 - **Hidden as stale "under review"** (2023 to 2024): FriendLock (IEEE TCSS), the personality-prediction LDP paper (ACM TOPS), the contractual agriculture paper (BDAB 2024), and the Bangla identity paper submitted to ICWSM 2024 (possibly published as SocialGuard at COMPSAC 2024). Unhide with the final venue, or delete.
+- **External links**: 41 records still have no verified direct paper, DOI or preprint URL. They remain listed with generated BibTeX rather than receiving guessed links; add verified links as source records are checked.
 - **Missing papers**: all eight ASONAM 2024 papers, all five ASONAM 2025 papers and all five ANS 2024 conference papers are now indexed from their official programs/proceedings. The six NPIC&HMIT 2025 papers are only partially indexed (three verified records). Dr. Talukder reports 140+ publications; 108 are currently indexed in the catalogue. Further publication sync and lab review are needed to expand the curated catalogue.
 - **Not migrated**: the 2024 ASONAM workshop version of "A Visual Approach to Tracking Emotional Sentiment Dynamics" (a one-page entry on DBLP that duplicates the ICWSM paper).
 - **Theme tags** were assigned during migration. Please review them; they control the theme pages and the chart on the Research page.
