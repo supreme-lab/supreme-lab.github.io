@@ -11,6 +11,7 @@
 # from Dr. Talukder's homepage had no dates there; their year was set from the
 # item's own content and is marked with an editor_note. See docs/AUDIT.md.
 
+
 - id: 2026-hpcwire-energy-award
   date: "2026-11-19"
   image: "/images/gallery/hpcwire-award.jpg"
@@ -21,12 +22,24 @@
   link_label: Research team and award
   featured: true
 
+
+- id: 2026-sai-puppala-defense
+  date: "2026-05"
+  image: "/images/gallery/sai-defense.jpg"
+  category: people
+  title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
+  body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
+  people: [sai-puppala]
+  featured: true
+  editor_note: "Month from the legacy people page (Graduated: May 2026)."
+
+
 - id: 2026-neurips-lcfm-guardrails
   date: "2026"
   image: "/images/publications/alam2026guardrails.svg"
   category: publication
   title: "Paper on multilingual long-context safety in tool-using agents accepted at NeurIPS 2026"
-  body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use. The work was presented at NeurIPS 2026."
+  body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use."
   publications: [alam2026guardrails]
   link: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
   link_label: Project page
@@ -44,15 +57,6 @@
   link_label: Read the paper
   editor_note: "Year from item."
 
-- id: 2026-sai-puppala-defense
-  date: "2026-05"
-  image: "/images/gallery/sai-defense.jpg"
-  category: people
-  title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
-  body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
-  people: [sai-puppala]
-  featured: true
-  editor_note: "Month from the legacy people page (Graduated: May 2026)."
 
 - id: 2026-ibm-iidai
   date: "2026"
@@ -90,13 +94,14 @@
   link: https://iqsec-lab.github.io/LAMDA/
   link_label: Benchmark and code
 
-- id: 2026-pioneering-researcher
-  date: "2026"
+- id: 2025-pioneering-researcher
+  date: "2025"
   category: award
   title: "Dr. Talukder recognized as a UTEP Pioneering Researcher"
   body: "The recognition is for contributions to trustworthy and adversary-resilient AI and cybersecurity research."
   link: https://www.utep.edu/research/proposal-development/honorifics-awards/pioneering-research-reception.html
   link_label: UTEP recognition
+  editor_note: "News and awards page give 2025; PI bio lists 2026. Using 2025 pending confirmation."
 
 - id: 2025-hiit
   date: "2025"
