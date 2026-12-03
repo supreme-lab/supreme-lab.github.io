@@ -636,14 +636,18 @@
   title: "SocialRec: User Activity Based Post Weighted Dynamic Personalized Post Recommendation System in Social Media"
   authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Sajedul Talukder]
   year: 2024
-  type: preprint
-  venue: "arXiv"
-  status: preprint
+  type: conference
+  url: "https://link.springer.com/book/10.1007/978-3-031-85240-4"
+  pages: "263-280"
+  publisher: "Springer"
+  venue_short: "ASONAM 2024"
+  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  status: published
   arxiv: "2407.09747"
   themes: [social-network-analysis]
   figure: hossain2024socialrec.svg
   figure_alt: "Animated diagram: posts in a feed reorder as activity weights for likes, comments, shares and dwell time grow."
-  source: [dblp]
+  source: [dblp, asonam-proceedings]
 
 - id: puppala2024genaiblockchain
   title: "Generative AI like ChatGPT in Blockchain Federated Learning: Use Cases, Opportunities and Future"
@@ -662,14 +666,104 @@
   title: "FLASH: Federated Learning-Based LLMs for Advanced Query Processing in Social Networks through RAG"
   authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
   year: 2024
-  type: preprint
-  venue: "arXiv"
-  status: preprint
+  type: conference
+  url: "https://link.springer.com/book/10.1007/978-3-031-85240-4"
+  pages: "281-293"
+  publisher: "Springer"
+  venue_short: "ASONAM 2024"
+  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  status: published
   arxiv: "2408.05242"
   themes: [security-privacy, social-network-analysis, federated-learning]
   figure: puppala2024flash.svg
   figure_alt: "Animated diagram: 5 user clients send model updates to a federated LLM with a language model and retrieved documents; raw data never leaves the clients."
-  source: [dblp]
+  source: [dblp, asonam-proceedings]
+
+- id: alam2024banglaemotion
+  title: "Bangla Emotion Detection Dataset with an Extended Taxonomy and Its Evaluation"
+  authors: [Md Jahangir Alam, Md Shohanur Rahman Shohan, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2024"
+  publisher: "Springer"
+  pages: "233-249"
+  url: "https://link.springer.com/book/10.1007/978-3-031-85240-4"
+  themes: [applied-ml, social-network-analysis]
+  source: [asonam-proceedings]
+
+- id: alam2024fourwhcontext
+  title: "4WHContext: A Context Based Hate Speech Detection Framework from Social Media Posts"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2024
+  type: conference
+  venue: "16th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2024"
+  publisher: "Springer"
+  pages: "295-312"
+  url: "https://link.springer.com/book/10.1007/978-3-031-85240-4"
+  themes: [security-privacy, applied-ml, social-network-analysis]
+  source: [asonam-proceedings]
+
+- id: hossain2024nlppredictivemaintenance
+  title: "Natural Language Processing for Predictive Maintenance in Nuclear Power Plant: Digital Twin Context"
+  authors: [Raisa Bentay Hossain, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2024
+  type: conference
+  venue: "Transactions of the American Nuclear Society (2024 ANS Annual Conference)"
+  venue_short: "ANS 2024"
+  publisher: "American Nuclear Society"
+  url: "https://www.ans.org/meetings/ac2024/session/view-2525/"
+  themes: [applied-ml, critical-infrastructure]
+  source: [ans-program]
+
+- id: hossain2024contextgpt
+  title: "ContextGPT: Predictive Monitoring of Nuclear Power Plant with Contextually-Informed Situational Understanding"
+  authors: [Raisa Bentay Hossain, Farid Ahmed, Md Jahangir Alam, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2024
+  type: conference
+  venue: "Transactions of the American Nuclear Society (2024 ANS Annual Conference)"
+  venue_short: "ANS 2024"
+  publisher: "American Nuclear Society"
+  url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
+  themes: [agentic-ai, applied-ml, critical-infrastructure]
+  source: [ans-program]
+
+- id: hossain2024genaiadvancednuclear
+  title: "Enhancing the Cybersecurity of Advanced Nuclear Power Plants Through Generative AI and Large Language Models"
+  authors: [Raisa Bentay Hossain, Ismail Hossain, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2024
+  type: conference
+  venue: "Transactions of the American Nuclear Society (2024 ANS Annual Conference)"
+  venue_short: "ANS 2024"
+  publisher: "American Nuclear Society"
+  url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
+  themes: [security-privacy, applied-ml, critical-infrastructure]
+  source: [ans-program]
+
+- id: alotaibi2024amltin
+  title: "Adaptive Machine Learning-Based Threat Intelligence in Nuclear Facilities (AML-TIN): A Framework for Enhanced Cybersecurity in Nuclear Computing Environments"
+  authors: [Alaa M. Alotaibi, Farid Ahmed, Sai Puppala, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2024
+  type: conference
+  venue: "Transactions of the American Nuclear Society (2024 ANS Annual Conference)"
+  venue_short: "ANS 2024"
+  publisher: "American Nuclear Society"
+  url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
+  themes: [security-privacy, applied-ml, critical-infrastructure]
+  source: [ans-program]
+
+- id: kobayashi2024otsecurity
+  title: "Enhancing OT Security in Advanced Reactors: Microsegmentation and Zero-Trust Strategies Against Emerging Cyber Threats"
+  authors: [Kazuma Kobayashi, Md Jahangir Alam, Sajedul Talukder, Syed Bahauddin Alam]
+  year: 2024
+  type: conference
+  venue: "Transactions of the American Nuclear Society (2024 ANS Annual Conference)"
+  venue_short: "ANS 2024"
+  publisher: "American Nuclear Society"
+  url: "https://www.ans.org/meetings/ac2024/session/view-2527/"
+  themes: [security-privacy, critical-infrastructure]
+  source: [ans-program]
 
 # ---------------------------------------------------------------- 2023
 - id: talukder2023zerotrust
