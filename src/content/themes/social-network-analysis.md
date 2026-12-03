@@ -1,6 +1,6 @@
 ---
-title: Social Network Analysis
-short: Social networks
+title: Social Networks & Trust
+short: Social networks & trust
 question: How do people, posts and relationships evolve online, and how do we protect users from the accounts and content designed to deceive them?
 order: 4
 color: coral
