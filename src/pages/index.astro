@@ -22,7 +22,7 @@ const domainStats = await Promise.all(themes.map(async (t) => {
 const latestYear = Math.max(...allPubs.map((p) => p.data.year));
 const withFigures = allPubs.filter((p) => p.data.year === latestYear && figurePath(p));
 const latest = (withFigures.length ? withFigures : allPubs.filter((p) => p.data.featured)).slice(0, 6);
-const news = (await getNews()).slice(0, 5);
+const news = (await getNews()).slice(0, 6);
 const people = await getPeople();
 const pi = people.find((p) => p.data.role === 'pi')!;
 const current = people.filter((p) => p.data.status === 'current' && p.data.role !== 'pi');
@@ -327,7 +327,7 @@ const jsonld = {
   @media (min-width: 60rem) { .split { grid-template-columns: 7fr 5fr; } }
   .small-head { margin-bottom: .8rem; }
   .small-head h2 { font-size: var(--step-2); }
-  .news li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .news { max-height: 31rem; overflow-y: auto; overscroll-behavior: contain; padding-right: .65rem; scrollbar-gutter: stable; }\n  .news li { padding: 1rem 0; border-top: 1px solid var(--rule); }
   .news-meta { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin: 0 0 .3rem; font-size: .78rem; color: var(--slate); }
   .news-meta time { font-weight: 700; color: var(--ink); }
   .tag { font-size: .68rem; font-weight: 700; padding: .1rem .35rem; border-radius: 2px; background: var(--mist); color: var(--ink-2); }
