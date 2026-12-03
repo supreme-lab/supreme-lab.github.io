@@ -112,10 +112,6 @@ const jsonld = {
       <ul class="domain-grid" role="list">
         {domainStats.map(({ theme: t, count, people }) => (
           <li class={`domain reveal d-${t.data.color}`}>
-            <div class="domain-top">
-              <span class="domain-icon"><DomainIcon icon={t.data.icon} size={30} /></span>
-              <span class="domain-count"><strong>{count}</strong> papers · <strong>{people}</strong> lab authors</span>
-            </div>
             <h3><a href={u(`/research/${t.id}/`)}>{t.data.title}</a></h3>
             <p class="domain-q">{t.data.question}</p>
             <h4 class="visually-hidden">Research interests</h4>
