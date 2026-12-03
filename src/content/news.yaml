@@ -26,7 +26,7 @@
   image: "/images/publications/alam2026guardrails.svg"
   category: publication
   title: "Paper on multilingual long-context safety in tool-using agents accepted at NeurIPS 2026"
-  body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use."
+  body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use. The work was presented at NeurIPS 2026."
   publications: [alam2026guardrails]
   link: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
   link_label: Project page
