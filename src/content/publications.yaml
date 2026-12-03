@@ -715,7 +715,7 @@
   publisher: "American Nuclear Society"
   url: "https://www.ans.org/meetings/ac2024/session/view-2525/"
   themes: [applied-ml, critical-infrastructure]
-  source: [ans-program]
+  source: [ans-program, pi-site]
 
 - id: hossain2024contextgpt
   title: "ContextGPT: Predictive Monitoring of Nuclear Power Plant with Contextually-Informed Situational Understanding"
@@ -727,7 +727,7 @@
   publisher: "American Nuclear Society"
   url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
   themes: [agentic-ai, applied-ml, critical-infrastructure]
-  source: [ans-program]
+  source: [ans-program, pi-site]
 
 - id: hossain2024genaiadvancednuclear
   title: "Enhancing the Cybersecurity of Advanced Nuclear Power Plants Through Generative AI and Large Language Models"
@@ -739,7 +739,7 @@
   publisher: "American Nuclear Society"
   url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
   themes: [security-privacy, applied-ml, critical-infrastructure]
-  source: [ans-program]
+  source: [ans-program, pi-site]
 
 - id: alotaibi2024amltin
   title: "Adaptive Machine Learning-Based Threat Intelligence in Nuclear Facilities (AML-TIN): A Framework for Enhanced Cybersecurity in Nuclear Computing Environments"
@@ -751,7 +751,7 @@
   publisher: "American Nuclear Society"
   url: "https://www.ans.org/meetings/ac2024/session/view-2523/"
   themes: [security-privacy, applied-ml, critical-infrastructure]
-  source: [ans-program]
+  source: [ans-program, pi-site]
 
 - id: kobayashi2024otsecurity
   title: "Enhancing OT Security in Advanced Reactors: Microsegmentation and Zero-Trust Strategies Against Emerging Cyber Threats"
@@ -763,7 +763,7 @@
   publisher: "American Nuclear Society"
   url: "https://www.ans.org/meetings/ac2024/session/view-2527/"
   themes: [security-privacy, critical-infrastructure]
-  source: [ans-program]
+  source: [ans-program, pi-site]
 
 # ---------------------------------------------------------------- 2023
 - id: talukder2023zerotrust
