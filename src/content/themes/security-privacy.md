@@ -1,8 +1,8 @@
 ---
-title: Security and Privacy
-short: Security and privacy
+title: Security & Privacy
+short: Security & Privacy
 question: How can institutions learn from sensitive data, and keep critical systems running, when attackers are part of the picture?
-order: 2
+order: 1
 color: blue
 icon: shield
 interests:
