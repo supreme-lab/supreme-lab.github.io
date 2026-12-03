@@ -79,7 +79,7 @@ const jsonld = {
           {news.map((n) => (
             <li class="news-card">
               <a class="news-image-link" href={n.data.link ?? u('/news/')} aria-label={n.data.title}>
-                {n.data.image && <img class="news-image" src={u(n.data.image)} alt="" loading="lazy" />}
+                {n.data.image && <img class="news-image" src={n.data.image.startsWith('http') ? n.data.image : u(n.data.image)} alt="" loading="lazy" />}
               </a>
               <div class="news-card-body">
                 <p class="news-meta"><time datetime={n.data.date}>{formatDate(n.data.date)}</time><span class={`tag tag-${n.data.category}`}>{NEWS_LABEL[n.data.category]}</span></p>
