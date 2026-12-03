@@ -67,7 +67,7 @@ These are flagged in the content files with `editor_note` (news) or kept hidden 
 5. **Lab room vs office**: the lab site gives CCSB 2.0902; the PI homepage gives his office as CCSB 3.0502. The site lists both.
 6. **Blockchain book title**: legacy news says "Blockchain and Smart-Contract Technologies for Innovative Applications"; the publication list says "Building Cybersecurity Applications with Blockchain and Smart Contracts". The site uses the latter and merged the two news items.
 7. **PoPETs year**: news says "PoPETs/PETS 2025"; the paper is in the 2026 volume. The site shows it as PoPETs 2026, accepted in 2025.
-8. **NeurIPS 2026 paper**: listed as "NeurIPS 2026, Long-Context Foundation Models (LCFM)". The site presents it as a NeurIPS 2026 workshop paper, accepted. Please confirm the track.
+8. **NeurIPS 2026 paper**: venue wording is standardized to "NeurIPS 2026" per lab preference; the underlying record remains marked as accepted.
 
 ### Dates that were inferred
 
