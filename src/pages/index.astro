@@ -86,7 +86,7 @@ const jsonld = {
           {activeGrants.map((g) => (
             <li class="card">
               <p class="g-sponsor">{g.data.sponsor}</p>
-              <p class="g-title">{g.data.title}</p>
+              <p class="g-title">{g.data.award_url ? <a href={g.data.award_url}>{g.data.title}</a> : g.data.title}</p>
               <p class="small muted">{g.data.role}, {grantPeriod(g.data.start, g.data.end)}{g.data.amount ? `, ${money(g.data.amount)}` : ''}</p>
             </li>
           ))}
