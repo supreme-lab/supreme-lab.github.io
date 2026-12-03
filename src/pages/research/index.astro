@@ -30,7 +30,7 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
 
   <section class="band" aria-labelledby="themes-h">
     <div class="wrap">
-      <h2 id="themes-h" class="visually-hidden">Research domains</h2>
+      <div class="section-head"><div><p class="eyebrow">Our research agenda</p><h2 id="themes-h">Six primary research pillars</h2><p class="muted">Six connected areas of inquiry, supported by shared methods in security, privacy, and machine learning.</p></div></div>
       <ol class="domain-list" role="list">
         {rows.map(({ t, pubs, people, projects }, i) => (
           <li class={`dom card reveal d-${t.data.color}`}>
