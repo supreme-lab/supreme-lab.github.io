@@ -348,11 +348,11 @@
   source: [dblp]
 
 - id: puppala2025optimusq
-  title: "Optimus-Q: Utilizing Federated Learning in Adaptive Robots for Intelligent Advanced Reactor Operations through Quantum Cryptography"
+  title: "Optimus-Q: Utilizing Federated Learning in Adaptive Robots for Intelligent Advanced Reactor Operations Through Quantum Cryptography"
   authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
   year: 2025
   type: conference
-  url: "https://www.ans.org/pubs/proceedings/issue-3413/"
+  url: "https://www.ans.org/pubs/proceedings/article-58986/"
   pages: "1262-1271"
   month: 6
   venue_short: "NPIC&HMIT 2025"
@@ -414,7 +414,8 @@
   type: conference
   venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
   venue_short: "NPIC&HMIT 2025"
-  url: "https://www.ans.org/meetings/ac2025/session/view-3324/"
+  pages: "738-747"
+  url: "https://www.ans.org/pubs/proceedings/article-58923/"
   themes: [security-privacy, federated-learning, critical-infrastructure]
   source: [ans-program]
 
@@ -426,7 +427,8 @@
   type: conference
   venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
   venue_short: "NPIC&HMIT 2025"
-  url: "https://www.ans.org/meetings/ac2025/session/view-3321/"
+  pages: "1488-1497"
+  url: "https://www.ans.org/pubs/proceedings/article-59010/"
   themes: [agentic-ai, applied-ml, critical-infrastructure]
   source: [ans-program]
 
