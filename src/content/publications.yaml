@@ -348,30 +348,87 @@
   source: [dblp]
 
 - id: puppala2025optimusq
-  title: "Optimus-Q: Utilizing Federated Learning in Adaptive Robots for Intelligent Nuclear Power Plant Operations through Quantum Cryptography"
-  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
+  title: "Optimus-Q: Utilizing Federated Learning in Adaptive Robots for Intelligent Advanced Reactor Operations through Quantum Cryptography"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
   year: 2025
-  type: preprint
-  venue: "arXiv"
-  status: preprint
+  type: conference
+  url: "https://www.ans.org/pubs/proceedings/issue-3413/"
+  pages: "1262-1271"
+  month: 6
+  venue_short: "NPIC&HMIT 2025"
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  status: published
   arxiv: "2511.15614"
   themes: [security-privacy, federated-learning, critical-infrastructure, applied-ml]
   figure: puppala2025optimusq.svg
   figure_alt: "Animated diagram: 4 robot clients send model updates to a plant model; raw data never leaves the clients."
-  source: [dblp]
+  source: [dblp, ans-proceedings]
 
 - id: puppala2025contentadaptation
   title: "Real-Time Personalized Content Adaptation through Matrix Factorization and Context-Aware Federated Learning"
   authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Sajedul Talukder]
   year: 2025
-  type: preprint
-  venue: "arXiv"
-  status: preprint
+  type: conference
+  url: "https://web.ntpu.edu.tw/~myday/doc/ASONAM2025/ASONAM2025_Proceedings/pdf/papers/2127_104.pdf"
+  month: 8
+  venue_short: "ASONAM 2025"
+  venue: "17th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  status: published
   arxiv: "2511.18489"
   themes: [security-privacy, federated-learning]
   figure: puppala2025contentadaptation.svg
   figure_alt: "Animated diagram: a sparse users-by-content matrix fills in as it is factorized into latent user and content factors, trained with context-aware federated learning."
-  source: [dblp]
+  source: [dblp, asonam-proceedings]
+
+- id: alam2025privacycontrol
+  title: "Privacy Control in Social Networks: Integrating Behavioral Patterns and Content Sensitivity for Audience Recommendation"
+  authors: [Md Jahangir Alam, Ismail Hossain, Sai Puppala, Sajedul Talukder]
+  year: 2025
+  month: 8
+  type: conference
+  venue: "17th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2025"
+  publisher: "Springer"
+  url: "https://web.ntpu.edu.tw/~myday/doc/ASONAM2025/ASONAM2025_Proceedings/pdf/papers/2128_100.pdf"
+  themes: [security-privacy, social-network-analysis]
+  source: [asonam-proceedings]
+
+- id: hossain2025towardempathetic
+  title: "Toward Empathetic AI: Neural-Symbolic LLMs for Emotionally Aligned Conversations"
+  authors: [Ismail Hossain, Md Jahangir Alam, Sai Puppala, Sajedul Talukder]
+  year: 2025
+  month: 8
+  type: conference
+  venue: "17th International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
+  venue_short: "ASONAM 2025"
+  publisher: "Springer"
+  url: "https://web.ntpu.edu.tw/~myday/doc/ASONAM2025/ASONAM2025_Proceedings/pdf/papers/2131_096.pdf"
+  themes: [applied-ml, social-network-analysis]
+  source: [asonam-proceedings]
+
+- id: hossain2025secureanomaly
+  title: "Secure Anomaly Detection in Advanced Reactor Through Quantum Federated Learning with Advanced Cryptography"
+  authors: [Sai Puppala, Ismail Hossain, Md Jahangir Alam, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2025
+  month: 6
+  type: conference
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  venue_short: "NPIC&HMIT 2025"
+  url: "https://www.ans.org/meetings/ac2025/session/view-3324/"
+  themes: [security-privacy, federated-learning, critical-infrastructure]
+  source: [ans-program]
+
+- id: hossain2025safetychatbot
+  title: "LLM-Powered Chatbot for Safety Compliance Assistance in Advance Reactors"
+  authors: [Ismail Hossain, Sai Puppala, Md Jahangir Alam, Kazuma Kobayashi, Samrendra Roy, Syed Bahauddin Alam, Sajedul Talukder]
+  year: 2025
+  month: 6
+  type: conference
+  venue: "Nuclear Plant Instrumentation and Control & Human-Machine Interface Technology (NPIC&HMIT)"
+  venue_short: "NPIC&HMIT 2025"
+  url: "https://www.ans.org/meetings/ac2025/session/view-3321/"
+  themes: [agentic-ai, applied-ml, critical-infrastructure]
+  source: [ans-program]
 
 # ---------------------------------------------------------------- 2024
 - id: hossain2024visualicwsm
