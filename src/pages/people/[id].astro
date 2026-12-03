@@ -28,7 +28,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: d.name,
-  jobTitle: roleLine,
+  jobTitle: isPI ? d.title : d.status === 'alumni' ? (d.current_position ?? roleLine) : ROLE_LABEL[d.role],
   affiliation: { '@type': 'CollegeOrUniversity', name: d.institution ?? site.university },
   ...(photo ? { image: new URL(u(photo), Astro.site).toString() } : {}),
   ...(d.email ? { email: d.email } : {}),
