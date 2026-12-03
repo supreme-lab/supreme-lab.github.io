@@ -48,7 +48,7 @@ const grants = (await getCollection('grants')).sort((a, b) => b.data.start.local
                 <ul class="interests" role="list">{t.data.interests.map((x) => <li>{x}</li>)}</ul>
               </div>
               <dl class="meta small">
-                <div><dt>Publications</dt><dd><a href={u(`/publications/?theme=${t.id}`)}>{pubs}</a></dd></div>
+                <div><dt>Indexed publications</dt><dd><a href={u(`/publications/?theme=${t.id}`)}>{pubs}</a></dd></div>
                 <div><dt>Lab authors</dt><dd><ul class="inline-list">{people.map((p) => <li><a href={u(`/people/${p.id}/`)}>{p.data.name}</a></li>)}</ul></dd></div>
                 {projects.length > 0 && <div><dt>Projects</dt><dd><ul class="inline-list">{projects.map((p) => <li><a href={u(`/projects/${p.id}/`)}>{p.data.title}</a></li>)}</ul></dd></div>}
               </dl>
