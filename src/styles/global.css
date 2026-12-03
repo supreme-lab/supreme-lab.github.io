@@ -2,9 +2,6 @@
    shared components. Page-specific styles live in each page's <style> block.
    Rationale: docs/DESIGN.md */
 
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
-
 :root {
   /* Warm, restrained institutional palette */
   --paper: #fbfaf7;
@@ -35,8 +32,8 @@
   --aurora: #e87522;
   --aurora-soft: none;
 
-  --serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Arial, Helvetica, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --step--1: 0.9rem;
