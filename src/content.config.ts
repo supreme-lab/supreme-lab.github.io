@@ -41,6 +41,7 @@ const people = defineCollection({
     interests: z.array(z.string()).default([]),
     themes: z.array(themeId).default([]),
     bio: z.string().optional(),
+    recognition: z.array(z.object({ label: z.string(), url: url.optional() })).default([]),
     links: z
       .object({
         website: url.optional(),
