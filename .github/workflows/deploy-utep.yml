@@ -86,6 +86,23 @@ jobs:
             /*) ;;
             *) echo "UTEP_REMOTE_PATH must be an absolute path"; exit 1 ;;
           esac
+
+          echo "Checking DNS resolution for the public UTEP host from this runner..."
+          getent ahostsv4 moon2.cs.utep.edu || {
+            echo "GitHub Actions runner cannot resolve moon2.cs.utep.edu."
+            exit 1
+          }
+
+          if [[ "$UTEP_HOST" != "moon2.cs.utep.edu" ]]; then
+            echo "UTEP_HOST secret does not exactly match the expected hostname."
+            exit 1
+          fi
+          echo "UTEP_HOST matches the expected hostname."
+          getent ahostsv4 "$UTEP_HOST" || {
+            echo "The configured UTEP_HOST value cannot be resolved by this runner."
+            exit 1
+          }
+
           remote_archive="/tmp/supreme-lab-site-${RUN_ID}.tar.gz"
           ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$UTEP_USER@$UTEP_HOST" \
             "test -d '$UTEP_REMOTE_PATH' && test -w '$UTEP_REMOTE_PATH'"
