@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#A78BFA" stop-opacity="0.30"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .rd, .sk { opacity: 0; transform-box: fill-box; transform-origin: center; animation: 7.5s ease-in-out infinite; }
+  .r0, .s0 { animation-name: q0; } .r1, .s1 { animation-name: q1; } .r2, .s2 { animation-name: q2; }
+  @keyframes q0 { 0% { opacity: 0; transform: scale(.3) } 6%,30% { opacity: 1; transform: none } 36%,100% { opacity: 0 } }
+  @keyframes q1 { 0%,33% { opacity: 0; transform: scale(.3) } 39%,63% { opacity: 1; transform: none } 69%,100% { opacity: 0 } }
+  @keyframes q2 { 0%,66% { opacity: 0; transform: scale(.3) } 72%,96% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">SKILLVETBENCH · MULTI-DIMENSIONAL RISK</text>
+
+<g transform="translate(36 70)">
+  <circle cx="44" cy="34" r="34" fill="#FACC15" fill-opacity="0.14" stroke="#FACC15" stroke-width="2"/>
+  <path d="M28 30 h32 M44 18 v32 M30 30 l-6 12 h12 z M58 30 l-6 12 h12 z" stroke="#FACC15" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="44" y="92" text-anchor="middle" class="lbw" style="font-size:12px">LLM-as-judge</text>
+  <text x="44" y="108" text-anchor="middle" class="lbl">scores each skill</text>
+  <g transform="translate(0 134)">
+    <rect class="sk s0" width="88" height="22" rx="11" fill="#FB7185" fill-opacity="0.2" stroke="#FB7185"/><text x="44" y="15" text-anchor="middle" class="lbw" style="font-size:10px">skill A</text>
+    <rect class="sk s1" y="28" width="88" height="22" rx="11" fill="#A78BFA" fill-opacity="0.2" stroke="#A78BFA"/><text x="44" y="43" text-anchor="middle" class="lbw" style="font-size:10px">skill B</text>
+    <rect class="sk s2" y="56" width="88" height="22" rx="11" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8"/><text x="44" y="71" text-anchor="middle" class="lbw" style="font-size:10px">skill C</text>
+  </g>
+</g>
+<polygon points="300.0,129.6 326.3,144.8 326.3,175.2 300.0,190.4 273.7,175.2 273.7,144.8" fill="none" stroke="#2B3B6E"/><polygon points="300.0,99.3 352.6,129.6 352.6,190.4 300.0,220.7 247.4,190.4 247.4,129.6" fill="none" stroke="#2B3B6E"/><polygon points="300.0,68.0 379.7,114.0 379.7,206.0 300.0,252.0 220.3,206.0 220.3,114.0" fill="none" stroke="#2B3B6E"/><line x1="300" y1="160" x2="300.0" y2="68.0" stroke="#2B3B6E"/><text x="300" y="56" text-anchor="middle" class="lbl" style="font-size:10px">exfiltration</text><line x1="300" y1="160" x2="379.7" y2="114.0" stroke="#2B3B6E"/><text x="394" y="110" text-anchor="start" class="lbl" style="font-size:10px">privilege</text><line x1="300" y1="160" x2="379.7" y2="206.0" stroke="#2B3B6E"/><text x="394" y="218" text-anchor="start" class="lbl" style="font-size:10px">injection</text><line x1="300" y1="160" x2="300.0" y2="252.0" stroke="#2B3B6E"/><text x="300" y="272" text-anchor="middle" class="lbl" style="font-size:10px">supply chain</text><line x1="300" y1="160" x2="220.3" y2="206.0" stroke="#2B3B6E"/><text x="206" y="218" text-anchor="end" class="lbl" style="font-size:10px">obfuscation</text><line x1="300" y1="160" x2="220.3" y2="114.0" stroke="#2B3B6E"/><text x="206" y="110" text-anchor="end" class="lbl" style="font-size:10px">persistence</text><polygon class="rd r0" points="300.0,77.2 323.9,146.2 355.8,192.2 300.0,196.8 236.3,196.8 284.1,150.8" fill="#FB7185" fill-opacity="0.28" stroke="#FB7185" stroke-width="2.2" stroke-linejoin="round"/><polygon class="rd r1" points="300.0,132.4 363.7,123.2 331.9,178.4 300.0,242.8 276.1,173.8 252.2,132.4" fill="#A78BFA" fill-opacity="0.28" stroke="#A78BFA" stroke-width="2.2" stroke-linejoin="round"/><polygon class="rd r2" points="300.0,114.0 339.8,137.0 371.7,201.4 300.0,187.6 252.2,187.6 232.3,120.9" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

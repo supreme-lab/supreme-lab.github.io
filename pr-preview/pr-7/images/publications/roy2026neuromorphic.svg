@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#A78BFA" stop-opacity="0.30"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .steam { animation: steam 3s ease-in-out infinite; }
+  @keyframes steam { 0% { transform: translateY(6px); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(-16px); opacity: 0 } }
+  .blink { animation: blink 1.2s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .2 } to { opacity: 1 } }
+  .flow { stroke-dasharray: 5 5; animation: flow .8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -10 } }
+  .pulse { animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(.8); opacity: .9 } to { transform: scale(1.3); opacity: 0 } }
+  .k1, .k2, .k3 { transform-box: fill-box; transform-origin: left; animation: 6s ease-out infinite; }
+  .k1 { animation-name: k1; } .k2 { animation-name: k2; } .k3 { animation-name: k3; }
+  @keyframes k1 { 0% { transform: scaleX(0) } 15%,100% { transform: scaleX(1) } }
+  @keyframes k2 { 0%,30% { transform: scaleX(0) } 45%,100% { transform: scaleX(1) } }
+  @keyframes k3 { 0%,60% { transform: scaleX(0) } 75%,100% { transform: scaleX(1) } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">NEUROMORPHIC MONITORING · NUCLEAR PLANTS</text>
+
+<g transform="translate(40 60)">
+  <path d="M30 140 C 40 90, 34 40, 22 0 H 98 C 86 40, 80 90, 90 140 Z" fill="#ffffff" fill-opacity="0.06" stroke="#9AABD4" stroke-width="2"/>
+  <g class="steam"><circle cx="44" cy="-6" r="10" fill="#EEF3FF" fill-opacity="0.25"/><circle cx="64" cy="-14" r="13" fill="#EEF3FF" fill-opacity="0.2"/><circle cx="82" cy="-4" r="9" fill="#EEF3FF" fill-opacity="0.22"/></g>
+  <rect x="104" y="64" width="64" height="76" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#9AABD4" stroke-width="2"/>
+  <circle cx="136" cy="102" r="18" fill="#FF8A1F" fill-opacity="0.25" stroke="#FF8A1F"/>
+</g>
+<text x="60" y="262" class="lbl">plant sensors</text>
+<g transform="translate(60 226)"><circle r="12" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8"/><circle class="blink" style="animation-delay:0.0s" r="4" fill="#38BDF8"/></g><g transform="translate(104 226)"><circle r="12" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8"/><circle class="blink" style="animation-delay:0.3s" r="4" fill="#38BDF8"/></g><g transform="translate(148 226)"><circle r="12" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8"/><circle class="blink" style="animation-delay:0.6s" r="4" fill="#38BDF8"/></g><g transform="translate(192 226)"><circle r="12" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8"/><circle class="blink" style="animation-delay:0.8999999999999999s" r="4" fill="#38BDF8"/></g>
+<path d="M240 226 C 270 226, 270 106, 296 106" fill="none" stroke="#38BDF8" stroke-width="2" class="flow"/>
+<g>
+  <line x1="306" y1="66" x2="306" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="306" y1="146" x2="306" y2="156" stroke="#9AABD4" stroke-width="2"/><line x1="320" y1="66" x2="320" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="320" y1="146" x2="320" y2="156" stroke="#9AABD4" stroke-width="2"/><line x1="334" y1="66" x2="334" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="334" y1="146" x2="334" y2="156" stroke="#9AABD4" stroke-width="2"/><line x1="348" y1="66" x2="348" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="348" y1="146" x2="348" y2="156" stroke="#9AABD4" stroke-width="2"/><line x1="362" y1="66" x2="362" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="362" y1="146" x2="362" y2="156" stroke="#9AABD4" stroke-width="2"/><line x1="376" y1="66" x2="376" y2="56" stroke="#9AABD4" stroke-width="2"/><line x1="376" y1="146" x2="376" y2="156" stroke="#9AABD4" stroke-width="2"/>
+  <rect x="296" y="66" width="90" height="80" rx="10" fill="#A78BFA" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+  <text x="341" y="100" text-anchor="middle" class="lbw" style="font-size:11px">neuromorphic</text>
+  <text x="341" y="116" text-anchor="middle" class="lbl">spiking monitor</text>
+  <circle class="pulse fb" cx="341" cy="106" r="40" fill="none" stroke="#A78BFA"/>
+</g>
+<g transform="translate(286 182)">
+  <text class="lbl" x="0" y="0">sequential deployments</text>
+  <g><rect y="10" width="160" height="10" rx="5" fill="#ffffff" fill-opacity="0.06"/><rect class="k1" y="10" width="160" height="10" rx="5" fill="#34D399"/><text x="166" y="19" class="lbl" style="font-size:10px">I</text></g>
+  <g><rect y="30" width="160" height="10" rx="5" fill="#ffffff" fill-opacity="0.06"/><rect class="k2" y="30" width="150" height="10" rx="5" fill="#38BDF8"/><text x="166" y="39" class="lbl" style="font-size:10px">II</text></g>
+  <g><rect y="50" width="160" height="10" rx="5" fill="#ffffff" fill-opacity="0.06"/><rect class="k3" y="50" width="144" height="10" rx="5" fill="#FACC15"/><text x="166" y="59" class="lbl" style="font-size:10px">III</text></g>
+  <text class="lbl" x="0" y="84" style="font-size:10px">accuracy retained on every earlier phase</text>
+</g>
+</svg>
