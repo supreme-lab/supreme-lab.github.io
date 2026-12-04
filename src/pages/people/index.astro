@@ -19,6 +19,9 @@ const groups = ROLE_ORDER.filter((r) => r !== 'pi')
   }))
   .filter((g) => g.people.length);
 const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: galleryPath(g.data.file) })).filter((g) => g.src);
+const defensePhotos = gallery.filter((g) => g.id.startsWith('sai-defense'));
+const labGroupPhotos = gallery.filter((g) => g.id.startsWith('lab-group') && g.id !== 'lab-group');
+const otherGalleryPhotos = gallery.filter((g) => !g.id.startsWith('sai-defense') && !g.id.startsWith('lab-group'));
 ---
 <Base title="People" description={`The director, students and alumni of the ${site.name} at UTEP.`}>
   <div class="wrap page-intro">
@@ -81,15 +84,51 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
     </section>
   ))}
 
-  {gallery.length > 0 && (
+  {(defensePhotos.length > 0 || labGroupPhotos.length > 0 || otherGalleryPhotos.length > 0) && (
     <section class="band" aria-labelledby="life-h">
       <div class="wrap margin-grid">
-        <div class="margin-head"><h2 id="life-h">In the lab</h2></div>
-        <ul class="gallery" role="list">
-          {gallery.map((g) => (
-            <li><figure><img src={u(g.src!)} alt={g.alt} loading="lazy" decoding="async" />{g.caption && <figcaption class="small muted">{g.caption}</figcaption>}</figure></li>
-          ))}
-        </ul>
+        <div class="margin-head">
+          <h2 id="life-h">In the lab</h2>
+          <p>Research milestones, people and everyday life at SUPREME Lab.</p>
+        </div>
+        <div class="lab-gallery">
+          {defensePhotos.length > 0 && (
+            <section class="gallery-section" aria-labelledby="defense-h">
+              <div class="gallery-heading">
+                <h3 id="defense-h">Ph.D. Defense Celebration</h3>
+                <p class="muted small">Celebrating Sai's doctoral milestone.</p>
+              </div>
+              <ul class="gallery gallery--defense" role="list">
+                {defensePhotos.map((g) => (
+                  <li><figure><img src={u(g.src!)} alt={g.alt} loading="lazy" decoding="async" />{g.caption && <figcaption class="small muted">{g.caption}</figcaption>}</figure></li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {labGroupPhotos.length > 0 && (
+            <section class="gallery-section" aria-labelledby="community-h">
+              <div class="gallery-heading">
+                <h3 id="community-h">Life at SUPREME Lab</h3>
+                <p class="muted small">Snapshots of our lab community.</p>
+              </div>
+              <ul class="gallery gallery--community" role="list">
+                {labGroupPhotos.map((g) => (
+                  <li><figure><img src={u(g.src!)} alt={g.alt} loading="lazy" decoding="async" /></figure></li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {otherGalleryPhotos.length > 0 && (
+            <section class="gallery-section" aria-labelledby="spaces-h">
+              <div class="gallery-heading"><h3 id="spaces-h">Lab Spaces &amp; Activities</h3></div>
+              <ul class="gallery" role="list">
+                {otherGalleryPhotos.map((g) => (
+                  <li><figure><img src={u(g.src!)} alt={g.alt} loading="lazy" decoding="async" />{g.caption && <figcaption class="small muted">{g.caption}</figcaption>}</figure></li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </div>
     </section>
   )}
@@ -128,7 +167,13 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
   .m-next { margin: 0.2rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.35; }
   .m-education, .m-previous { margin: 0.45rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.4; }
   .m-education strong, .m-previous strong { color: var(--ink); font-weight: 650; }
+  .lab-gallery { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+  .gallery-section { min-width: 0; }
+  .gallery-heading { margin-bottom: 1rem; }
+  .gallery-heading h3 { margin: 0; font-size: var(--step-2); }
+  .gallery-heading p { margin: 0.35rem 0 0; }
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .gallery--defense, .gallery--community { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .gallery img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s ease; }
   .gallery img:hover { transform: scale(1.02); }
   .gallery figure { margin: 0; }
