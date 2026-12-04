@@ -21,9 +21,8 @@ const venueNames = (p) => [...new Set(p.data.publications.map((id) => pubs.get(i
 ---
 <Base title="Projects" description={`Selected research projects and substantial research programs of the ${site.name} at UTEP.`}>
   <div class="wrap page-intro">
-    <h1>Projects</h1>
+    <h1>Selected Projects</h1>
     <p class="lead">A curated portfolio of research projects selected for the strength of their scholarly contributions, publication venues, continuity, and external recognition.</p>
-    <p class="portfolio-count"><strong>{selected.length} selected projects</strong> <span>· 8 showcase projects and 8 additional substantial projects</span></p>
   </div>
 
   <section class="band" aria-labelledby="showcase-h">
@@ -88,8 +87,6 @@ const venueNames = (p) => [...new Set(p.data.publications.map((id) => pubs.get(i
   </section>}
 </Base>
 <style>
-  .portfolio-count { margin-top: 1rem; color: var(--muted); font-size: var(--step--1); }
-  .portfolio-count strong { color: var(--ink); }
   .project-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5rem 3rem; counter-reset: project; }
   @media (min-width: 48rem) { .project-grid { grid-template-columns: 1fr 1fr; } }
   .project-grid li { border-top: 3px solid var(--ink); padding-top: 1rem; }
