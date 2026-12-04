@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://supreme-lab.github.io/pr-preview/pr-9/sitemap-index.xml

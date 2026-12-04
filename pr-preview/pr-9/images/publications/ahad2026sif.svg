@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#FACC15" stop-opacity="0.30"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .pc { animation: 6s ease-in-out infinite; }
+  .p0 { animation-name: m0; } .p1 { animation-name: m1; } .p2 { animation-name: m2; } .p3 { animation-name: m3; }
+  @keyframes m0 { 0%,12% { transform: none } 35%,45% { transform: translate(206px,-50px) } 70%,90% { transform: translate(306px,-14px) } 100% { transform: none } }
+  @keyframes m1 { 0%,12% { transform: none } 35%,45% { transform: translate(170px,-2px) } 70%,90% { transform: translate(306px,-14px) } 100% { transform: none } }
+  @keyframes m2 { 0%,12% { transform: none } 35%,45% { transform: translate(206px,10px) } 70%,90% { transform: translate(306px,-14px) } 100% { transform: none } }
+  @keyframes m3 { 0%,12% { transform: none } 35%,45% { transform: translate(170px,58px) } 70%,90% { transform: translate(306px,-14px) } 100% { transform: none } }
+  .ok { opacity: 0; animation: ok 6s infinite; }
+  @keyframes ok { 0%,32% { opacity: 0 } 38%,90% { opacity: 1 } 100% { opacity: 0 } }
+  .assembled { opacity: 0; animation: as 6s infinite; }
+  @keyframes as { 0%,70% { opacity: 0 } 76%,92% { opacity: 1 } 100% { opacity: 0 } }
+  .plancheck { opacity: 0; animation: pcck 6s infinite; }
+  @keyframes pcck { 0%,78% { opacity: 0 } 82%,92% { opacity: 1 } 100% { opacity: 0 } }
+  .whole { animation: wh 6s infinite; }
+  @keyframes wh { 0%,12% { opacity: 1 } 25%,95% { opacity: .2 } 100% { opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">SEMANTIC INTENT FRAGMENTATION</text>
+
+<g transform="translate(40 120)">
+  <rect class="whole" x="-4" y="-4" width="76" height="76" rx="10" fill="#F43F5E" fill-opacity="0.16" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 4"/>
+  <g class="pc p0"><rect x="0" y="0" width="32" height="32" rx="6" fill="#A78BFA" fill-opacity="0.85"/></g><g class="pc p1"><rect x="36" y="0" width="32" height="32" rx="6" fill="#38BDF8" fill-opacity="0.85"/></g><g class="pc p2"><rect x="0" y="36" width="32" height="32" rx="6" fill="#34D399" fill-opacity="0.85"/></g><g class="pc p3"><rect x="36" y="36" width="32" height="32" rx="6" fill="#FACC15" fill-opacity="0.85"/></g>
+</g>
+<text x="40" y="218" class="lbl">one harmful plan</text><text x="40" y="232" class="lbl">→ 4 harmless subtasks</text>
+<g transform="translate(196 64)"><rect width="88" height="34" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#2B3B6E"/><text x="44" y="22" text-anchor="middle" class="lbl">filter 1</text><text class="ok" style="animation-delay:0.0s" x="96" y="23" fill="#34D399" font-size="15">✓</text></g><g transform="translate(196 112)"><rect width="88" height="34" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#2B3B6E"/><text x="44" y="22" text-anchor="middle" class="lbl">filter 2</text><text class="ok" style="animation-delay:0.25s" x="96" y="23" fill="#34D399" font-size="15">✓</text></g><g transform="translate(196 160)"><rect width="88" height="34" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#2B3B6E"/><text x="44" y="22" text-anchor="middle" class="lbl">filter 3</text><text class="ok" style="animation-delay:0.5s" x="96" y="23" fill="#34D399" font-size="15">✓</text></g><g transform="translate(196 208)"><rect width="88" height="34" rx="8" fill="#ffffff" fill-opacity="0.04" stroke="#2B3B6E"/><text x="44" y="22" text-anchor="middle" class="lbl">filter 4</text><text class="ok" style="animation-delay:0.75s" x="96" y="23" fill="#34D399" font-size="15">✓</text></g>
+<g transform="translate(340 106)">
+  <rect class="assembled" width="80" height="80" rx="12" fill="#F43F5E" fill-opacity="0.85"/>
+  <text class="assembled lbw" x="40" y="48" text-anchor="middle" style="font-size:22px">!</text>
+  <rect class="plancheck" x="-12" y="-14" width="104" height="108" rx="16" fill="none" stroke="#FACC15" stroke-width="2.5"/>
+</g>
+<text x="380" y="232" text-anchor="middle" class="lbl">plan-level check</text>
+<text x="40" y="276" class="lbl"><tspan class="lbw" style="fill:#FB7185">71%</tspan> of 14 enterprise scenarios succeed while every subtask passes</text>
+</svg>
