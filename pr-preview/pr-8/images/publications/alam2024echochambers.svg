@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#34D399" stop-opacity="0.30"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">COMBATING ECHO CHAMBERS</text>
+<circle cx="130" cy="150" r="74" fill="#FB7185" fill-opacity="0.07" stroke="#FB7185" stroke-dasharray="4 5" class="spin"/><circle cx="99" cy="120" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="145" cy="99" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="127" cy="98" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="160" cy="155" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="167" cy="136" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="141" cy="142" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="111" cy="154" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="96" cy="140" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="148" cy="152" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="120" cy="201" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="132" cy="134" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="134" cy="136" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="120" cy="141" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="180" cy="151" r="5" fill="#FB7185" fill-opacity="0.85"/><circle cx="350" cy="150" r="74" fill="#38BDF8" fill-opacity="0.07" stroke="#38BDF8" stroke-dasharray="4 5" class="spin"/><circle cx="355" cy="168" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="400" cy="144" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="337" cy="203" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="311" cy="140" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="365" cy="201" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="330" cy="99" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="368" cy="136" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="340" cy="162" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="357" cy="159" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="338" cy="185" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="391" cy="151" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="338" cy="169" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="363" cy="122" r="5" fill="#38BDF8" fill-opacity="0.85"/><circle cx="338" cy="178" r="5" fill="#38BDF8" fill-opacity="0.85"/><path class="draw" style="animation-delay:0.0s" d="M170 110 C 230 70, 260 160, 312 120" fill="none" stroke="#34D399" stroke-width="2.4"/><path class="draw" style="animation-delay:0.6s" d="M170 136 C 230 96, 260 182, 312 142" fill="none" stroke="#34D399" stroke-width="2.4"/><path class="draw" style="animation-delay:1.2s" d="M170 162 C 230 122, 260 204, 312 164" fill="none" stroke="#34D399" stroke-width="2.4"/><path class="draw" style="animation-delay:1.7999999999999998s" d="M170 188 C 230 148, 260 226, 312 186" fill="none" stroke="#34D399" stroke-width="2.4"/><text x="130" y="248" text-anchor="middle" class="lbl" style="fill:#FB7185">community A</text><text x="350" y="248" text-anchor="middle" class="lbl" style="fill:#38BDF8">community B</text><text x="240" y="64" text-anchor="middle" class="lbw" style="fill:#34D399">diverse recommendations</text><text x="240" y="286" text-anchor="middle" class="lbl">cross-cutting content bridges the two clusters</text>
+</svg>

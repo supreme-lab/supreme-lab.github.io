@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#34D399" stop-opacity="0.30"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">ACTIVE LEARNING ON MEDICAL IMAGES</text>
+<rect x="40" y="70" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="80" y="70" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="120" y="70" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="160" y="70" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="40" y="114" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="80" y="114" width="32" height="36" rx="6" fill="#FB7185" fill-opacity="0.55" class="blink"/><rect x="120" y="114" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="160" y="114" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="40" y="158" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="80" y="158" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><rect x="120" y="158" width="32" height="36" rx="6" fill="#FB7185" fill-opacity="0.55" class="blink"/><rect x="160" y="158" width="32" height="36" rx="6" fill="#9AABD4" fill-opacity="0.15" class=""/><text x="40" y="218" class="lbl">unlabeled scans · most uncertain highlighted</text><g transform="translate(300 110)"><circle cy="-7" r="7" fill="#34D399"/><path d="M-12 14 a12 11 0 0 1 24 0 z" fill="#34D399"/><text y="36" text-anchor="middle" class="lbl">radiologist labels</text></g><path d="M200 124 H270" stroke="#FB7185" stroke-width="2" class="flow"/><path d="M330 110 C 400 110, 400 200, 330 220 H 210" stroke="#34D399" stroke-width="2" fill="none" class="flow"/><g class=""><rect x="380" y="150" width="76" height="40" rx="10" fill="#A78BFA" fill-opacity="0.14" stroke="#A78BFA" stroke-width="1.6"/><text x="418.0" y="174.0" text-anchor="middle" class="lbw" style="font-size:11px">model</text></g>
+</svg>
