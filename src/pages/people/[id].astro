@@ -46,7 +46,7 @@ const description = `${display}, ${roleLine} in the ${site.name} at ${site.unive
       <h1>{display}</h1>
       <p class="role">{roleLine}</p>
       <p class="muted">{[d.department, d.institution].filter(Boolean).join(', ')}{d.graduated ? `. Graduated ${formatDate(d.graduated, true)}.` : ''}</p>
-      {d.current_position && <p><strong>Now:</strong> {d.current_position}</p>}
+      {d.current_position && <p><strong>Now:</strong> {d.current_position_url ? <a href={d.current_position_url} target="_blank" rel="noopener noreferrer">{d.current_position}</a> : d.current_position}</p>}
       {(links.length > 0 || d.email) && (
         <ul class="links" role="list">
           {links.map(([k, v]) => <li><a href={v}>{linkLabels[k]}</a></li>)}
