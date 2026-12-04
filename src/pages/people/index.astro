@@ -73,7 +73,7 @@ const otherGalleryPhotos = gallery.filter((g) => !g.id.startsWith('sai-defense')
               <p class:list={['m-status', p.data.status === 'current' ? 'is-current' : 'is-alumni']}>
                 {p.data.status === 'current' ? 'Current member' : 'Alumni'}
               </p>
-              {p.data.status === 'alumni' && p.data.current_position && <p class="m-next">Now: {p.data.current_position}</p>}
+              {p.data.status === 'alumni' && p.data.current_position && <p class="m-next"><strong>Now:</strong> {p.data.current_position_url ? <a href={p.data.current_position_url} target="_blank" rel="noopener noreferrer">{p.data.current_position}</a> : p.data.current_position}</p>}
               {p.data.education?.length > 0 && <p class="m-education"><strong>Education:</strong> {p.data.education.join('; ')}</p>}
               {p.data.previous_position && <p class="m-previous"><strong>Previous:</strong> {p.data.previous_position}</p>}
               {p.data.interests.length > 0 && <p class="m-interests">{p.data.interests.slice(0, 3).join(', ')}</p>}
