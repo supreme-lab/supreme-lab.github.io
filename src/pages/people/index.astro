@@ -74,7 +74,7 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
               {p.data.status === 'alumni' && p.data.current_position && <p class="m-next">Now: {p.data.current_position}</p>}
               {p.data.education?.length > 0 && <p class="m-education"><strong>Education:</strong> {p.data.education.join('; ')}</p>}
               {p.data.previous_position && <p class="m-previous"><strong>Previous:</strong> {p.data.previous_position}</p>}
-              {p.data.interests.length > 0 && <p class="m-int">{p.data.interests.slice(0, 3).join(', ')}</p>}
+              {p.data.interests.length > 0 && <div class="m-interests">{p.data.interests.slice(0, 3).map((interest, i) => <span class:list={['interest-tag', `tone-${i % 5}`]}>{interest}</span>)}</div>}
             </li>
           ))}
         </ul>
@@ -121,7 +121,13 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
   .ring :global(.portrait) { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--surface); }
   .m-name { font: 600 var(--step-1)/1.2 var(--serif); }
   .member:hover .m-name { color: var(--brand-text); }
-  .m-int { font-size: var(--step--1); color: var(--slate); margin: 0.4rem 0 0; line-height: 1.4; }
+  .m-interests { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.65rem; }
+  .interest-tag { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.3rem 0.6rem; font-size: 0.72rem; font-weight: 600; line-height: 1.25; }
+  .interest-tag.tone-0 { color: #155e75; background: #cffafe; }
+  .interest-tag.tone-1 { color: #5b21b6; background: #ede9fe; }
+  .interest-tag.tone-2 { color: #166534; background: #dcfce7; }
+  .interest-tag.tone-3 { color: #9a3412; background: #ffedd5; }
+  .interest-tag.tone-4 { color: #9f1239; background: #ffe4e6; }
   .m-status { margin: 0.45rem 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
   .m-status.is-current { color: var(--brand-text); }
   .m-status.is-alumni { color: var(--slate); }
