@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#FB7185" stop-opacity="0.30"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">MOBILE TECH IN HEALTH CARE · VULNS</text>
+<g transform="translate(90 120)"><g class="bob" style="animation-delay:0.0s"><rect x="-12" y="-19" width="24" height="38" rx="5" fill="#fff" fill-opacity="0.05" stroke="#A78BFA" stroke-width="1.8"/><rect x="-7" y="-12" width="14" height="4" rx="2" fill="#A78BFA" fill-opacity="0.6"/><rect x="-7" y="-5" width="9" height="4" rx="2" fill="#A78BFA" fill-opacity="0.4"/><circle cy="13" r="2" fill="#A78BFA"/></g><text y="38" text-anchor="middle" class="lbl">app</text></g><g class="pop" style="animation-delay:0.0s"><circle cx="110" cy="96" r="9" fill="#F43F5E"/><text x="110" y="100" text-anchor="middle" class="lbw" style="font-size:11px">!</text></g><g transform="translate(190 120)"><g class="bob" style="animation-delay:0.3s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#38BDF8" fill-opacity="0.5"/></g><text y="38" text-anchor="middle" class="lbl">EHR</text></g><g class="pop" style="animation-delay:0.8s"><circle cx="210" cy="96" r="9" fill="#F43F5E"/><text x="210" y="100" text-anchor="middle" class="lbw" style="font-size:11px">!</text></g><g transform="translate(290 120)"><g class="bob" style="animation-delay:0.6s"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="#fff" fill-opacity="0.05" stroke="#34D399" stroke-width="1.8"/><path d="M-7 2 l4 -6 l4 8 l4 -5" stroke="#34D399" stroke-width="1.8" fill="none"/></g><text y="38" text-anchor="middle" class="lbl">wearable</text></g><g class="pop" style="animation-delay:1.6s"><circle cx="310" cy="96" r="9" fill="#F43F5E"/><text x="310" y="100" text-anchor="middle" class="lbw" style="font-size:11px">!</text></g><g transform="translate(390 120)"><g class="bob" style="animation-delay:0.8999999999999999s"><rect x="-16" y="-15" width="32" height="30" rx="4" fill="#fff" fill-opacity="0.05" stroke="#FACC15" stroke-width="1.8"/><path d="M-3 -9 h6 v6 h6 v6 h-6 v6 h-6 v-6 h-6 v-6 h6 z" fill="#FACC15"/></g><text y="38" text-anchor="middle" class="lbl">network</text></g><g class="pop" style="animation-delay:2.4000000000000004s"><circle cx="410" cy="96" r="9" fill="#F43F5E"/><text x="410" y="100" text-anchor="middle" class="lbw" style="font-size:11px">!</text></g><g class="pop" style="animation-delay:2.0s"><rect x="30" y="200" width="100" height="28" rx="14.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="80.0" y="217.8" text-anchor="middle" class="lbw" style="font-size:10.5px">encryption</text></g><g class="pop" style="animation-delay:2.4s"><rect x="138" y="200" width="100" height="28" rx="14.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="188.0" y="217.8" text-anchor="middle" class="lbw" style="font-size:10.5px">authentication</text></g><g class="pop" style="animation-delay:2.8s"><rect x="246" y="200" width="100" height="28" rx="14.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="296.0" y="217.8" text-anchor="middle" class="lbw" style="font-size:10.5px">secure updates</text></g><g class="pop" style="animation-delay:3.2s"><rect x="354" y="200" width="100" height="28" rx="14.0" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="404.0" y="217.8" text-anchor="middle" class="lbw" style="font-size:10.5px">access control</text></g><text x="240" y="270" text-anchor="middle" class="lbl">vulnerabilities (red) and the countermeasures that close them</text>
+</svg>
