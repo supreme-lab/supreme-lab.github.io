@@ -15,7 +15,7 @@ const groups = ROLE_ORDER.filter((r) => r !== 'pi')
     role: r,
     people: people
       .filter((p) => p.data.role === r)
-      .sort((a, b) => Number(a.data.status !== 'current') - Number(b.data.status !== 'current') || a.data.name.localeCompare(b.data.name)),
+      .sort((a, b) => Number(a.data.status !== 'current') - Number(b.data.status !== 'current') || a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
   }))
   .filter((g) => g.people.length);
 const paperCount = new Map(await Promise.all(people.map(async (p) => [p.id, (await pubsForPerson(p.id)).length] as const)));
@@ -70,7 +70,7 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
                 <span class="m-name">{p.data.name}</span>
               </a>
               <p class:list={['m-status', p.data.status === 'current' ? 'is-current' : 'is-alumni']}>
-                {p.data.status === 'current' ? 'Current member' : 'Alumnus'}
+                {p.data.status === 'current' ? 'Current member' : 'Alumni'}
               </p>
               {p.data.status === 'alumni' && p.data.current_position && <p class="m-next">Now: {p.data.current_position}</p>}
               {p.data.interests.length > 0 && <p class="m-int">{p.data.interests.slice(0, 3).join(', ')}</p>}
