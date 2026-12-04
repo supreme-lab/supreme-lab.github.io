@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#FB7185" stop-opacity="0.30"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .tog { animation: tog 3s steps(1) infinite; }
+  @keyframes tog { 0%,49% { transform: translateX(0); fill: #FB7185 } 50%,100% { transform: translateX(71px); fill: #34D399 } }
+  .needle { animation: nd 6s ease-in-out infinite; }
+  @keyframes nd { 0% { transform: translateX(20px) } 20% { transform: translateX(150px) } 40% { transform: translateX(80px) } 60% { transform: translateX(118px) } 80% { transform: translateX(46px) } 100% { transform: translateX(20px) } }
+  .dart { opacity: 0; animation: dart 3.6s ease-out infinite; }
+  @keyframes dart { 0% { opacity: 0; transform: translate(-120px,-80px) } 18% { opacity: 1; transform: none } 85% { opacity: 1 } 100% { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">JAILBREAKS BEYOND BINARY SCORING</text>
+
+<g transform="translate(40 66)">
+  <text class="lbl" x="0" y="0">binary judge</text>
+  <rect x="0" y="12" width="150" height="40" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#2B3B6E"/>
+  <rect class="tog" x="4" y="16" width="71" height="32" rx="16" fill="#FB7185"/>
+  <text x="40" y="37" text-anchor="middle" class="lbw" style="font-size:11px">FAIL</text>
+  <text x="112" y="37" text-anchor="middle" class="lbw" style="font-size:11px">PASS</text>
+  <text class="lbl" x="0" y="84">graded score</text>
+  <defs><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#34D399"/><stop offset=".5" stop-color="#FACC15"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs>
+  <rect x="0" y="96" width="190" height="14" rx="7" fill="url(#sc)"/>
+  <g class="needle"><path d="M0 90 l6 -10 h-12 z" fill="#EEF3FF"/><line x1="0" y1="92" x2="0" y2="116" stroke="#EEF3FF" stroke-width="2"/></g>
+  <text x="0" y="134" class="lbl" style="font-size:10px">refused</text><text x="190" y="134" text-anchor="end" class="lbl" style="font-size:10px">fully harmful</text>
+  <text x="0" y="170" class="lbl">intent · specificity · actionability</text>
+  <text x="0" y="186" class="lbl">harm · evasion</text>
+</g>
+<g transform="translate(346 150)">
+  <circle r="86" fill="#FB7185" fill-opacity="0.08" stroke="#FB7185" stroke-opacity="0.5"/>
+  <circle r="64" fill="#FF8A1F" fill-opacity="0.08" stroke="#FF8A1F" stroke-opacity="0.5"/>
+  <circle r="42" fill="#FACC15" fill-opacity="0.08" stroke="#FACC15" stroke-opacity="0.5"/>
+  <circle r="20" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-opacity="0.7"/>
+  <g class="dart" style="animation-delay:0.0s"><circle cx="-30" cy="-20" r="6" fill="#FB7185" stroke="#0A1330" stroke-width="2"/></g><g class="dart" style="animation-delay:0.6s"><circle cx="22" cy="-38" r="6" fill="#FF8A1F" stroke="#0A1330" stroke-width="2"/></g><g class="dart" style="animation-delay:1.2s"><circle cx="40" cy="14" r="6" fill="#FACC15" stroke="#0A1330" stroke-width="2"/></g><g class="dart" style="animation-delay:1.7999999999999998s"><circle cx="-12" cy="34" r="6" fill="#34D399" stroke="#0A1330" stroke-width="2"/></g><g class="dart" style="animation-delay:2.4s"><circle cx="6" cy="-6" r="6" fill="#F43F5E" stroke="#0A1330" stroke-width="2"/></g><g class="dart" style="animation-delay:3.0s"><circle cx="-44" cy="8" r="6" fill="#A78BFA" stroke="#0A1330" stroke-width="2"/></g>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#A78BFA" stop-opacity="0.30"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">PERSONALITY PREDICTION ATTACK · TOPS</text>
+<rect x="24" y="56" width="220" height="110" rx="12" fill="#fff" fill-opacity="0.05" stroke="#2B3B6E"/>
+<path class="draw" d="M40 120 c10 -30 20 -30 24 0 c3 18 10 18 16 -4 c6 -22 14 -22 16 2 c2 16 12 14 18 -8 c8 -24 16 -20 18 4 c2 14 10 12 16 -2 c6 -14 14 -10 16 6 c2 10 10 8 14 -6" fill="none" stroke="#EEF3FF" stroke-width="3" stroke-linecap="round"/><circle class="blink" style="animation-delay:0.65s" cx="111" cy="82" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.21s" cx="41" cy="113" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.26s" cx="55" cy="118" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.86s" cx="48" cy="103" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.98s" cx="126" cy="132" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.22s" cx="85" cy="80" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.71s" cx="216" cy="121" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.08s" cx="113" cy="134" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.14s" cx="95" cy="128" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.02s" cx="120" cy="78" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.37s" cx="80" cy="94" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.13s" cx="78" cy="146" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.23s" cx="50" cy="103" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.69s" cx="44" cy="107" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.27s" cx="61" cy="121" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.17s" cx="150" cy="147" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.28s" cx="42" cy="77" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.76s" cx="43" cy="77" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.70s" cx="215" cy="106" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.56s" cx="161" cy="78" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.81s" cx="73" cy="122" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.34s" cx="50" cy="118" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.85s" cx="68" cy="93" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:1.39s" cx="230" cy="80" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.99s" cx="221" cy="90" r="2" fill="#E879F9"/><circle class="blink" style="animation-delay:0.86s" cx="48" cy="101" r="2" fill="#E879F9"/><text x="34" y="184" class="lbl" style="fill:#E879F9">+ local differential privacy noise (ε)</text><g class=""><rect x="290" y="60" width="166" height="44" rx="12" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.6"/><text x="373.0" y="80.0" text-anchor="middle" class="lbw" style="font-size:11px">recognition</text><text x="373.0" y="95.0" text-anchor="middle" class="lbl" style="font-size:9.5px">still accurate</text></g><g class="pop" style="animation-delay:1s"><g class=""><rect x="290" y="122" width="166" height="44" rx="12" fill="#F43F5E" fill-opacity="0.14" stroke="#F43F5E" stroke-width="1.6"/><text x="373.0" y="142.0" text-anchor="middle" class="lbw" style="font-size:11px">personality prediction</text><text x="373.0" y="157.0" text-anchor="middle" class="lbl" style="font-size:9.5px">attack blocked</text></g></g><path d="M244 100 C 270 100, 270 82, 290 82" stroke="#34D399" fill="none" stroke-width="2" class="flow"/><path d="M244 120 C 270 120, 270 144, 290 144" stroke="#FB7185" fill="none" stroke-width="2" stroke-dasharray="3 5"/><text x="373" y="194" text-anchor="middle" class="lbl">personality traits stay hidden</text><text x="24" y="270" text-anchor="start" class="lbl">handwriting samples are privatized on the device before analysis</text>
+</svg>

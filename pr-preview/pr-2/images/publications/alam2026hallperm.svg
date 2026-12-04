@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#FB7185" stop-opacity="0.30"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .scan { animation: scan 4s ease-in-out infinite; }
+  @keyframes scan { 0% { transform: translateY(0) } 50% { transform: translateY(96px) } 100% { transform: translateY(0) } }
+  .hl, .intent { opacity: 0; animation: hl 4s ease-in-out infinite; }
+  @keyframes hl { 0%,40% { opacity: 0 } 50%,92% { opacity: 1 } 100% { opacity: 0 } }
+  .risk { transform-box: fill-box; transform-origin: left; animation: risk 4s ease-out infinite; }
+  @keyframes risk { 0%,40% { transform: scaleX(0) } 70%,100% { transform: scaleX(1) } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">HALLPERM · SAFE-LOOKING TOOL CALLS</text>
+
+<g transform="translate(32 52)">
+  <rect width="250" height="150" rx="12" fill="#050b1f" stroke="#2B3B6E"/>
+  <circle cx="16" cy="14" r="4" fill="#FB7185"/><circle cx="30" cy="14" r="4" fill="#FACC15"/><circle cx="44" cy="14" r="4" fill="#34D399"/>
+  <text x="16" y="46" class="mono"><tspan style="fill:#9AABD4">{</tspan></text>
+  <text x="28" y="66" class="mono"><tspan style="fill:#38BDF8">"tool"</tspan>: <tspan style="fill:#FACC15">"files.read"</tspan>,</text>
+  <text x="28" y="86" class="mono"><tspan style="fill:#38BDF8">"path"</tspan>: <tspan style="fill:#FACC15">"/etc/shadow"</tspan>,</text>
+  <text x="28" y="106" class="mono"><tspan style="fill:#38BDF8">"reason"</tspan>: <tspan style="fill:#FACC15">"debug"</tspan></text>
+  <text x="16" y="126" class="mono"><tspan style="fill:#9AABD4">}</tspan></text>
+  <rect class="scan" x="4" y="28" width="242" height="18" fill="#FB7185" fill-opacity="0.18"/>
+  <rect class="hl" x="24" y="73" width="210" height="18" rx="4" fill="none" stroke="#FB7185" stroke-width="2"/>
+</g>
+<g transform="translate(300 60)">
+  <rect width="150" height="34" rx="17" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/>
+  <text x="75" y="22" text-anchor="middle" class="lbw" style="font-size:12px">✓ schema valid</text>
+  <g class="intent"><rect y="50" width="150" height="34" rx="17" fill="#FB7185" fill-opacity="0.2" stroke="#FB7185"/>
+  <text x="75" y="72" text-anchor="middle" class="lbw" style="font-size:12px">⚠ privilege escalation</text></g>
+</g>
+<g transform="translate(32 226)">
+  <text class="lbl" x="0" y="0">schema violations</text>
+  <rect x="0" y="8" width="420" height="12" rx="6" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="0" y="8" width="4" height="12" rx="2" fill="#34D399"/><text x="428" y="19" class="lbw" style="font-size:11px;fill:#34D399" text-anchor="end"> </text>
+  <text x="420" y="0" text-anchor="end" class="lbw" style="fill:#34D399">0.78%</text>
+  <text class="lbl" x="0" y="40">unsafe semantic intent</text>
+  <rect x="0" y="48" width="420" height="12" rx="6" fill="#ffffff" fill-opacity="0.06"/>
+  <rect class="risk" x="0" y="48" width="277" height="12" rx="6" fill="#FB7185"/>
+  <text x="420" y="40" text-anchor="end" class="lbw" style="fill:#FB7185">65.95%</text>
+</g>
+</svg>
