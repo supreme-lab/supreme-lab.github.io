@@ -11,10 +11,34 @@
 # from Dr. Talukder's homepage had no dates there; their year was set from the
 # item's own content and is marked with an editor_note. See docs/AUDIT.md.
 
-- id: 2026-neurips-lcfm-guardrails
+
+- id: 2026-hpcwire-energy-award
+  date: "2026-11-19"
+  image: "/images/gallery/hpcwire-award.jpg"
+  category: award
+  title: "UTEP joins research team recognized with 2026 HPCwire Readers’ Choice Award for Best Use of HPC/AI in Energy"
+  body: "Dr. Sajedul Talukder was part of the multi-institutional team recognized for its work on agentic physical AI for nuclear reactor control, developed with collaborators at the University of Illinois Urbana-Champaign, NCSA, and IIT Delhi."
+  link: https://npre.illinois.edu/news/stories/hpc-wire-2026
+  link_label: Research team and award
+  featured: true
+
+
+- id: 2026-sai-puppala-defense
+  date: "2026-05"
+  image: "/images/gallery/sai-defense.jpg"
+  category: people
+  title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
+  body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
+  people: [sai-puppala]
+  featured: true
+  editor_note: "Month from the legacy people page (Graduated: May 2026)."
+
+
+- id: 2026-neurips-guardrails
   date: "2026"
+  image: "/images/publications/alam2026guardrails.svg"
   category: publication
-  title: "Paper on multilingual long-context safety in tool-using agents accepted at the NeurIPS 2026 LCFM workshop"
+  title: "Paper on multilingual long-context safety in tool-using agents accepted at NeurIPS 2026"
   body: "“When Guardrails Fail: Multilingual Long-Context Safety in Tool-Using Agents” examines how safety guardrails degrade across languages, long contexts and agentic tool use."
   publications: [alam2026guardrails]
   link: https://supreme-lab.github.io/NeurIPS-Multilingual-Long-Context-Safety/
@@ -24,6 +48,7 @@
 
 - id: 2026-npj-ai
   date: "2026"
+  image: "/images/publications/lee2026agenticphysical.svg"
   category: publication
   title: "Agentic physical AI for nuclear reactor control published in npj Artificial Intelligence"
   body: "The paper introduces a framework that brings together agentic AI, physical AI and a domain-specific foundation model for the nuclear and wider energy domain."
@@ -32,17 +57,10 @@
   link_label: Read the paper
   editor_note: "Year from item."
 
-- id: 2026-sai-puppala-defense
-  date: "2026-05"
-  category: people
-  title: "Dr. Sai Puppala defends his dissertation and joins New Mexico Tech"
-  body: "Sai Puppala, the first Ph.D. student to graduate from the lab, successfully defended his dissertation and joined New Mexico Tech as a tenure-track Assistant Professor in the Department of Computer Science and Engineering."
-  people: [sai-puppala]
-  featured: true
-  editor_note: "Month from the legacy people page (Graduated: May 2026)."
 
 - id: 2026-ibm-iidai
   date: "2026"
+  image: "/images/gallery/lab-talukder.png"
   category: grant
   title: "$178,596 IBM–Illinois Discovery Accelerator Institute grant"
   body: "The award supports AI-driven and quantum-enhanced operator-learning methods for accelerating complex scientific computations. Dr. Talukder is Co-PI."
@@ -50,6 +68,7 @@
 
 - id: 2026-nairr-travel
   date: "2026"
+  image: "/images/gallery/lab-group.jpg"
   category: award
   title: "Travel grant to the NSF NAIRR Pilot Expansion Conference"
   body: "Dr. Talukder received a competitive travel grant to attend the conference in Portland, Oregon, focused on access to national AI research infrastructure."
@@ -75,12 +94,14 @@
   link: https://iqsec-lab.github.io/LAMDA/
   link_label: Benchmark and code
 
-- id: 2025-pioneering-researcher
-  date: "2025"
+- id: 2026-pioneering-researcher
+  date: "2026-01-28"
   category: award
   title: "Dr. Talukder recognized as a UTEP Pioneering Researcher"
   body: "The recognition is for contributions to trustworthy and adversary-resilient AI and cybersecurity research."
-  editor_note: "Source conflict: news list and awards page say 2025, the bio says 2026. Using 2025."
+  link: https://www.utep.edu/research/proposal-development/honorifics-awards/pioneering-research-reception.html
+  link_label: UTEP recognition
+  editor_note: "UTEP faculty profile records 28 January 2026 and the current PI bio says 2026; the awards page and an announcement list say 2025. Using the faculty-profile date pending reconciliation."
 
 - id: 2025-hiit
   date: "2025"
@@ -120,14 +141,14 @@
   category: publication
   title: "Six papers accepted at NPIC&HMIT 2025"
   body: "The conference covers nuclear plant instrumentation, control and human-machine interface technologies."
-  editor_note: "Paper titles not yet in publications.yaml. Add them or run the sync."
+  publications: [puppala2025optimusq, hossain2025secureanomaly, hossain2025safetychatbot, alam2025sdnquantum, hossain2025proactivequantumllm, hossain2025privacyaware]
 
 - id: 2025-asonam
   date: "2025"
   category: publication
   title: "Five papers accepted at ASONAM 2025"
-  publications: [alam2025digitaldeviance, alam2025beyondtransformers]
-  editor_note: "Only two of the five are in publications.yaml so far."
+  publications: [alam2025digitaldeviance, alam2025beyondtransformers, puppala2025contentadaptation, alam2025privacycontrol, hossain2025towardempathetic]
+  editor_note: "All five accepted papers are now indexed from the official proceedings."
 
 - id: 2024-ans-panel
   date: "2024"
@@ -139,8 +160,8 @@
   date: "2024"
   category: publication
   title: "Eight papers accepted at ASONAM 2024"
-  publications: [puppala2024socfedgpt, alam2024echochambers, hossain2024evolve, alam2024camera]
-  editor_note: "Only four of the eight are in publications.yaml so far."
+  publications: [puppala2024socfedgpt, alam2024echochambers, hossain2024evolve, alam2024camera, alam2024banglaemotion, hossain2024socialrec, puppala2024flash, alam2024fourwhcontext]
+  editor_note: "All eight accepted papers are now represented in the catalogue using the official program and proceedings."
 
 - id: 2024-join-utep
   date: "2024"
@@ -163,7 +184,8 @@
   date: "2024"
   category: publication
   title: "Five papers published in ANS Transactions at the 2024 ANS Annual Conference"
-  editor_note: "Paper titles not yet in publications.yaml."
+  publications: [hossain2024nlppredictivemaintenance, hossain2024contextgpt, hossain2024genaiadvancednuclear, alotaibi2024amltin, kobayashi2024otsecurity]
+  editor_note: "All five papers have been individually indexed from the official ANS conference program."
 
 - id: 2024-alaa-thesis
   date: "2024"

@@ -1,0 +1,104 @@
+# Manually deploy the Astro site to the dedicated UTEP SUPREME Lab host.
+# Configure repository Actions secrets:
+#   UTEP_HOST, UTEP_USER, UTEP_SSH_PRIVATE_KEY, UTEP_KNOWN_HOSTS
+# Configure repository Actions variable:
+#   UTEP_REMOTE_PATH (normally /var/www/vhosts/supremelab)
+name: Deploy to UTEP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: utep-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Astro site for UTEP
+        run: npm run build
+        env:
+          SITE_URL: https://supremelab.cs.utep.edu
+          BASE_PATH: /
+
+      - name: Verify build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d dist
+          test -s dist/index.html
+          file_count="$(find dist -type f | wc -l | tr -d ' ')"
+          test "$file_count" -gt 1
+          echo "Verified dist/: index.html exists; $file_count files generated."
+          echo "Build size:"
+          du -sh dist
+
+      - name: Package build
+        run: tar -czf /tmp/supreme-lab-site.tar.gz -C dist .
+
+      - name: Configure SSH
+        shell: bash
+        env:
+          UTEP_SSH_PRIVATE_KEY: ${{ secrets.UTEP_SSH_PRIVATE_KEY }}
+          UTEP_KNOWN_HOSTS: ${{ secrets.UTEP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$UTEP_SSH_PRIVATE_KEY" || { echo "Missing UTEP_SSH_PRIVATE_KEY secret"; exit 1; }
+          test -n "$UTEP_KNOWN_HOSTS" || { echo "Missing UTEP_KNOWN_HOSTS secret"; exit 1; }
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$UTEP_SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$UTEP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+      - name: Upload build to UTEP
+        env:
+          UTEP_HOST: ${{ secrets.UTEP_HOST }}
+          UTEP_USER: ${{ secrets.UTEP_USER }}
+          UTEP_REMOTE_PATH: ${{ vars.UTEP_REMOTE_PATH }}
+          RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$UTEP_HOST" || { echo "Missing UTEP_HOST secret"; exit 1; }
+          test -n "$UTEP_USER" || { echo "Missing UTEP_USER secret"; exit 1; }
+          test -n "$UTEP_REMOTE_PATH" || { echo "Missing UTEP_REMOTE_PATH variable"; exit 1; }
+          case "$UTEP_REMOTE_PATH" in
+            /*) ;;
+            *) echo "UTEP_REMOTE_PATH must be an absolute path"; exit 1 ;;
+          esac
+          remote_archive="/tmp/supreme-lab-site-${RUN_ID}.tar.gz"
+          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$UTEP_USER@$UTEP_HOST" \
+            "test -d '$UTEP_REMOTE_PATH' && test -w '$UTEP_REMOTE_PATH'"
+          scp -i ~/.ssh/id_ed25519 -o BatchMode=yes \
+            /tmp/supreme-lab-site.tar.gz "$UTEP_USER@$UTEP_HOST:$remote_archive"
+          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$UTEP_USER@$UTEP_HOST" \
+            "tar -xzf '$remote_archive' -C '$UTEP_REMOTE_PATH' && rm -f '$remote_archive'"
+
+      - name: Verify public website
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            --retry 5 --retry-delay 3 --retry-connrefused \
+            https://supremelab.cs.utep.edu/ -o /tmp/utep-homepage.html
+          grep -qi '<html' /tmp/utep-homepage.html
+          echo "Public website responded successfully: https://supremelab.cs.utep.edu/"

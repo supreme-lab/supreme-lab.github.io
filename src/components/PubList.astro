@@ -25,7 +25,7 @@ for (const p of pubs) if (figurePath(p)) side.set(p.id, n++ % 2 ? 'left' : 'righ
 <CopyScript />
 <style>
   .year-group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0 1.25rem; }
-  .year { font: 700 var(--step-2)/1 var(--serif); padding-top: 1.25rem; margin: 0; background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; height: fit-content; }
+  .year { font: 700 var(--step-2)/1 var(--sans); padding-top: 1.25rem; margin: 0; color: var(--ink); height: fit-content; }
   .pub-list { list-style: none; margin: 0; padding: 0; }
   @media (max-width: 40rem) { .year-group { grid-template-columns: 1fr; } .year { padding-top: 1.5rem; } }
 </style>

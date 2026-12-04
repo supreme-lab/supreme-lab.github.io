@@ -101,6 +101,7 @@ const accent = domains[0]?.data.color ?? 'blue';
 <style>
   .pub { padding-block: 1.25rem; border-top: 1px solid var(--rule); position: relative; }
   .pub-chips { margin-bottom: 0.55rem; }
+  .pub-chips :global(.chip) { border-radius: 2px; padding: 0.3em 0.55em; }
   .pub-title { font: 600 var(--step-1)/1.3 var(--serif); margin: 0 0 0.35rem; letter-spacing: 0; max-width: 62ch; }
   .pub-authors { margin: 0 0 0.25rem; font-size: var(--step--1); color: var(--slate); }
   .pub-authors :global(a), .pub-authors :global(strong) { color: var(--ink); }
@@ -113,18 +114,18 @@ const accent = domains[0]?.data.color ?? 'blue';
   .pub-summary { font-size: var(--step--1); max-width: 70ch; margin: 0.4rem 0 0.5rem; }
   .pub-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; font-size: var(--step--1); font-weight: 700; }
   .pub-actions > a, .bib summary {
-    padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--mist); text-decoration: none; color: var(--ink); cursor: pointer;
+    padding: 0.2rem 0.15rem; border-radius: 0; border-bottom: 1px solid var(--orange); background: transparent; text-decoration: none; color: var(--ink); cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
-  .pub-actions > a:hover, .bib summary:hover { background: var(--d-soft); color: var(--d-text); }
+  .pub-actions > a:hover, .bib summary:hover { background: var(--mist); color: var(--ink); }
   .bib summary { list-style: none; display: inline-block; }
   .bib summary::-webkit-details-marker { display: none; }
-  .bib[open] summary { background: var(--d-soft); color: var(--d-text); }
+  .bib[open] summary { background: var(--mist); color: var(--ink); }
   .bib[open] { flex-basis: 100%; }
   .bib-body { margin-top: 0.5rem; background: var(--mist); border-radius: var(--radius-sm); padding: 0.9rem 1rem; font-weight: 400; }
   .bib-body pre { margin: 0 0 0.75rem; overflow-x: auto; white-space: pre; font-size: 0.8rem; line-height: 1.5; }
   .copy { font: 700 0.85rem var(--sans); background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink);
-    border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; min-height: 2.25rem; }
+    border-radius: 3px; padding: 0.4rem 0.9rem; cursor: pointer; min-height: 2.25rem; }
 
   /* Entries with a figure become a two-column card; the figure alternates sides down the list. */
   .has-figure {
@@ -133,7 +134,7 @@ const accent = domains[0]?.data.color ?? 'blue';
     padding: clamp(0.9rem, 2vw, 1.25rem); margin-block: 1.1rem; border-top: 1px solid rgb(10 19 48 / 0.06);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
   }
-  .has-figure::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: var(--radius) 0 0 var(--radius); background: linear-gradient(180deg, var(--d), var(--d-glow)); }
+  .has-figure::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: var(--radius) 0 0 var(--radius); background: var(--orange); }
   .has-figure:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
   .has-figure + :global(.pub:not(.has-figure)) { border-top: 0; }
   @media (min-width: 52rem) {

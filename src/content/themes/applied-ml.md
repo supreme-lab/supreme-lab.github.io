@@ -1,8 +1,8 @@
 ---
-title: Applications of Machine Learning
-short: Applied ML
-question: Where can trustworthy machine learning make a measurable difference, in health care, public policy, energy and the communities usually left out?
-order: 6
+title: Trustworthy AI
+short: Trustworthy AI
+question: How can we build and deploy machine learning that is robust, privacy-aware and dependable in high-impact settings?
+order: 2
 color: green
 icon: spark
 interests:
@@ -13,6 +13,7 @@ interests:
   - Continual and neuromorphic learning for plant monitoring
   - Decision support for public-health emergencies
   - Low-cost sensing and screening for resource-constrained regions
+  - Robustness, reliability and responsible deployment of machine learning
   - Machine learning for blockchain and proof-of-work systems
 applications:
   - Predicting childhood lead exposure at ZIP-code level
@@ -21,7 +22,7 @@ applications:
   - Portable screening devices for rural communities
 ---
 
-Security and privacy are what make AI usable where data is sensitive and errors fall hardest on vulnerable people. We bring the lab's methods to real problems in health care, public policy, energy and infrastructure, and we hold the applications to the same standard of rigor as the methods.
+Trustworthy AI requires more than model accuracy. We study how machine-learning systems can remain reliable, privacy-aware and useful when data are sensitive, environments shift, and decisions affect people's lives. Our work connects robust learning and privacy-preserving methods with applications in health care, public policy, energy and infrastructure.
 
 Our applied work includes forecasting environmental lead toxicity in children by ZIP code from machine learning and sentiment signals, privately training diabetic retinopathy models across organizations, contraband detection in airport baggage X-rays, and medical imaging more broadly, including seven chapters in a Springer volume on data-driven medical imaging. Newer work brings gradient-free, neuromorphic continual learning to the sequential deployment of nuclear-plant monitoring systems.
 

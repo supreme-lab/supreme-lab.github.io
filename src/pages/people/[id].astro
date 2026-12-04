@@ -18,7 +18,8 @@ const news = (await getNews()).filter((n) => n.data.people.includes(person.id) |
 const projects = (await getProjects()).filter((p) => p.data.people.includes(person.id) || p.data.publications.some((id) => pubIds.has(id)));
 const isPI = d.role === 'pi';
 const display = isPI ? `Dr. ${d.name}` : d.name;
-const roleLine = isPI ? d.title : `${ROLE_LABEL[d.role]}${d.status === 'alumni' ? ', alumni' : ''}`;
+const alumniLabels: Partial<Record<typeof d.role, string>> = { phd: 'Ph.D. graduate', ms: 'M.S. graduate', undergrad: 'Undergraduate alum', postdoc: 'Postdoctoral alum', visiting: 'Visiting scholar alum' };
+const roleLine = isPI ? d.title : d.status === 'alumni' ? (alumniLabels[d.role] ?? ROLE_LABEL[d.role]) : ROLE_LABEL[d.role];
 const linkLabels: Record<string, string> = { website: 'Personal website', scholar: 'Google Scholar', github: 'GitHub', linkedin: 'LinkedIn', orcid: 'ORCID', dblp: 'DBLP', twitter: 'X (Twitter)', researchgate: 'ResearchGate' };
 const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
 const coauthors = pubs.length;
@@ -27,7 +28,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: d.name,
-  jobTitle: isPI ? d.title : ROLE_LABEL[d.role],
+  jobTitle: isPI ? d.title : d.status === 'alumni' ? (d.current_position ?? roleLine) : ROLE_LABEL[d.role],
   affiliation: { '@type': 'CollegeOrUniversity', name: d.institution ?? site.university },
   ...(photo ? { image: new URL(u(photo), Astro.site).toString() } : {}),
   ...(d.email ? { email: d.email } : {}),
@@ -59,6 +60,10 @@ const description = `${display}, ${roleLine} in the ${site.name} at ${site.unive
     <div class="margin-head"><h2>About</h2></div>
     <div>
       {d.bio && <div class="prose bio">{d.bio.split('\n\n').map((para) => <p>{para}</p>)}</div>}
+      {d.recognition.length > 0 && <div class="recognition">
+        <h2>Recognition</h2>
+        <ul>{d.recognition.map((r) => <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}</li>)}</ul>
+      </div>}
       <dl class="dl">
         {d.interests.length > 0 && <><dt>Research interests</dt><dd>{d.interests.join(', ')}</dd></>}
         {themes.length > 0 && <><dt>Research themes</dt><dd><ul class="inline-list">{themes.map((t) => <li><a href={u(`/research/${t.id}/`)}>{t.data.title}</a></li>)}</ul></dd></>}
@@ -114,6 +119,9 @@ const description = `${display}, ${roleLine} in the ${site.name} at ${site.unive
   .links { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-weight: 600; }
   .facts { border-top: 1px solid var(--rule); padding-top: 2.5rem; }
   .bio { margin-bottom: 1.5rem; }
+  .recognition { margin: 1.5rem 0 2rem; }
+  .recognition h2 { font-size: var(--step-1); margin-bottom: .6rem; }
+  .recognition ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
   .dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2rem; margin: 0; }
   @media (min-width: 40rem) { .dl { grid-template-columns: 12rem 1fr; } }
   .dl dt { font-weight: 700; padding-top: 0.75rem; }

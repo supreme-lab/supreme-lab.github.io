@@ -5,8 +5,8 @@ import sitemap from '@astrojs/sitemap';
 // Where the site is served from.
 //  - GitHub Pages organisation site (repo "supreme-lab.github.io"): SITE_URL=https://supreme-lab.github.io, BASE_PATH=/
 //  - GitHub Pages project site (repo "website"):                       SITE_URL=https://supreme-lab.github.io, BASE_PATH=/website
-//  - UTEP CS web directory:                                            SITE_URL=https://www.cs.utep.edu, BASE_PATH=/stalukder/supremelab
-// The deploy workflow sets both values automatically from the repository settings.
+//  - Dedicated UTEP SUPREME Lab host:                                 SITE_URL=https://supremelab.cs.utep.edu, BASE_PATH=/
+// The deployment workflow sets these values for its target automatically.
 const site = process.env.SITE_URL || 'https://supreme-lab.github.io';
 const base = process.env.BASE_PATH || '/';
 

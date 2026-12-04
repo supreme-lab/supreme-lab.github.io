@@ -10,8 +10,8 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const url = z.string().url();
-/** The lab's six research domains. One file per domain in src/content/themes/. */
-const themeId = z.enum(['agentic-ai', 'security-privacy', 'federated-learning', 'social-network-analysis', 'critical-infrastructure', 'applied-ml']);
+/** Six primary research pillars plus federated learning as a cross-cutting method. */
+const themeId = z.enum(['agentic-ai', 'security-privacy', 'federated-learning', 'physical-distributed-ai', 'social-network-analysis', 'critical-infrastructure', 'applied-ml']);
 /** Dates may be a year, a year-month, or a full date: "2026", "2026-05", "2026-05-14". */
 const fuzzyDate = z
   .union([z.string(), z.number(), z.date()])
@@ -41,6 +41,7 @@ const people = defineCollection({
     interests: z.array(z.string()).default([]),
     themes: z.array(themeId).default([]),
     bio: z.string().optional(),
+    recognition: z.array(z.object({ label: z.string(), url: url.optional() })).default([]),
     links: z
       .object({
         website: url.optional(),
@@ -140,6 +141,8 @@ const news = defineCollection({
       'announcement',
     ]),
     body: z.string().optional(),
+    /** Optional editorial image used for image-led news cards. */
+    image: z.string().optional(),
     link: url.optional(),
     link_label: z.string().optional(),
     /** Publication ids this item is about. */

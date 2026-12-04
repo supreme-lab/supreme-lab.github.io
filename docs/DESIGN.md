@@ -33,7 +33,7 @@ Within five seconds of opening the home page a visitor sees: the lab's name and 
 
 Changes from the proposed structure: Projects and Resources were kept but moved down in priority. Resources is in the footer ("Code and data") because the lab has three released artifacts today; it grows automatically as `code` and `data` links are added to papers. The old Gallery page became a section of People. Contact sits in the main navigation because it is a common reason to visit. No dropdown menus: seven items fit on one line on desktop.
 
-> **2026 redesign (current).** The site moved to a more colorful system. Palette comes from the SUPREME Lab logo (sky blue `#0b8fe0`, red, lock yellow, green) plus one accent per research domain: violet `#7c3aed` Agentic AI, blue `#0284c7` Security and Privacy, coral `#e11d48` Social Network Analysis, green `#059669` Applications of ML (each with a `-text` variant that passes 4.5:1 on white and a `-soft` tint). An "aurora" gradient (violet, sky, green, amber) marks headings, rules and the header edge. The home hero is the lab video (muted, pausable, no autoplay with reduced motion); the differential-privacy point cloud is now an interactive section further down. Papers can carry figures (animated SVGs for 2026) that alternate sides. Cards use a 14px radius and soft shadows. Tokens live at the top of `src/styles/global.css`; the notes below describe the original version and are kept for its rationale.
+> **Current visual direction.** SUPREME Lab uses a restrained academic/editorial system aligned with UTEP's institutional identity. The page background is warm off-white; primary text and dark sections use UTEP Blue; UTEP Orange is reserved for rules, small markers, active states and calls to action. Orange text uses a darker accessible variant rather than the bright brand orange. Research-domain labels remain neutral so the subject matter, not a rainbow of category colors, carries the emphasis. The home hero retains the lab video as a full-bleed background, with a restrained navy scrim and white text. Layout favors whitespace, fine rules and simple rectangular controls over gradients, glows, glass effects and decorative cards. The differential-privacy point-cloud figure remains an interactive section further down the page.
 
 ## Creative direction
 
@@ -51,32 +51,31 @@ Everything else is quiet so the figure carries the identity. The figure is capti
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--ink` | `#041E42` (UTEP blue) | Text, dark bands, rules that mark structure |
-| `--paper` | `#FBFBF9` | Page background |
-| `--slate` | `#45566E` | Secondary text (7.2:1 on paper) |
-| `--mist` | `#ECEFF3` | Filter panels, news band, placeholders |
-| `--rule` | `#C9D1DB` | Hairlines between list items |
-| `--orange` | `#FF8200` (UTEP orange) | Link underlines, focus on dark, buttons, slider, chart accents. Never body text on paper (2.4:1) |
-| `--orange-text` | `#A85300` | Orange text and focus rings on paper (5.2:1) |
-| `--night-text` | `#A9B8CC` | Secondary text on ink (8.2:1) |
+| `--ink` | `#041E42` (UTEP Blue) | Primary text, navigation and dark sections |
+| `--paper` | `#FBFAF7` | Warm off-white page background |
+| `--slate` | `#526174` | Secondary text |
+| `--mist` | `#F0F1F2` | Quiet section bands and placeholders |
+| `--rule` | `#D6DBE1` | Hairlines between list items |
+| `--orange` | `#FF8200` (UTEP Orange) | Decorative accents, rules, button fills and chart markers; not small text on white |
+| `--orange-text` | `#A85300` | Orange text and focus rings on light backgrounds |
+| `--night-text` | `#D5DCE5` | Secondary text on UTEP Blue |
 
 Both brand colors come from UTEP's palette. There are no gradients, glows or glass effects.
 
 ### Type
 
-- **Newsreader** (variable, optical sizes) for headings, paper titles and the hero. An editorial serif that reads as scholarly without the usual Playfair or Garamond look.
-- **Atkinson Hyperlegible Next** (variable) for text and interface. Designed by the Braille Institute for low-vision readers; its distinct letterforms (including the slashed zero) suit a site that lists DOIs, page ranges and model names.
+- **Inter / system sans-serif stack** for headings, body copy and interface. The consistent contemporary sans-serif gives the site a clear, cohesive research-institute character.
 - System monospace only inside BibTeX blocks.
-- Both fonts are self-hosted with Fontsource and preloaded; no requests go to Google Fonts.
+- No remote font requests; the system stack uses locally available fonts.
 - Scale (rem): 0.9, 1.0625/1.125 (body), 1.3, 1.5 to 1.85, 1.9 to 2.6, 2.4 to 3.6, 2.6 to 4.75 (fluid with `clamp`). Body line height 1.6, measure about 68 characters.
-- No all-caps labels, no tracked-out eyebrows, no "01 / 02" numbering except the three application steps, which are a real sequence.
+- Eyebrows use restrained uppercase labels with modest tracking; avoid decorative numbering and oversized display treatments.
 
 ### Layout
 
 - **Marginal headings.** Every section puts its heading and a one-line note in a narrow left column (3 of 12) with content on the right (9 of 12), like margin notes in a paper. On wide screens the heading stays in view while the section scrolls (useful in the long publication list). Below 56 rem it collapses to one column.
-- Lists of things are separated by hairline rules, not boxed in cards. Rules mark items; the thicker 3 px ink rule marks a primary item (funded projects, project facts, contact blocks).
+- Lists of things are separated by hairline rules, not boxed in cards. Rules mark items; a short orange rule identifies section headings and key markers.
 - Maximum content width 82 rem; gutters 1.25 to 3 rem.
-- Radius 3 px everywhere it appears (buttons, inputs, images).
+- Small 3–4 px radii on controls and image corners; avoid pill-shaped UI.
 
 ### Components
 

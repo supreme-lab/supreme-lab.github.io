@@ -14,8 +14,10 @@ export async function getStaticPaths() {
 const { theme } = Astro.props;
 const { Content } = await render(theme);
 const all = await getThemes();
-const i = all.findIndex((t) => t.id === theme.id);
-const next = all[(i + 1) % all.length];
+const domains = all.filter((t) => t.id !== 'federated-learning');
+const isCrossCutting = theme.id === 'federated-learning';
+const i = domains.findIndex((t) => t.id === theme.id);
+const next = domains[(Math.max(i, 0) + 1) % domains.length];
 const pubs = await pubsForTheme(theme.id);
 const authors = await membersOf(pubs);
 const tagged = (await getPeople()).filter((p) => (p.data.themes as string[]).includes(theme.id));
@@ -25,13 +27,13 @@ const projects = (await getProjects()).filter((p) => (p.data.themes as string[])
 <Base title={theme.data.title} description={`${theme.data.title} at the ${site.name}, UTEP. ${theme.data.question}`}>
   <div class={`dom-hero on-ink d-${theme.data.color}`}>
     <div class="wrap">
-      <p class="crumb small"><a href={u('/research/')}>Research</a> / Domain {i + 1} of {all.length}</p>
+      <p class="crumb small"><a href={u('/research/')}>Research</a> / {isCrossCutting ? 'Cross-cutting method' : `Domain ${i + 1} of ${domains.length}`}</p>
       <div class="dom-hero-grid">
         <span class="dom-icon"><DomainIcon icon={theme.data.icon} size={44} /></span>
         <div>
           <h1>{theme.data.title}</h1>
           <p class="lead">{theme.data.question}</p>
-          <p class="facts"><strong>{pubs.length}</strong> publications · <strong>{authors.length}</strong> lab authors · <strong>{projects.length}</strong> projects</p>
+          <p class="facts"><strong>{pubs.length}</strong> indexed publications · <strong>{authors.length}</strong> lab authors · <strong>{projects.length}</strong> projects</p>
         </div>
       </div>
     </div>
@@ -96,19 +98,17 @@ const projects = (await getProjects()).filter((p) => (p.data.themes as string[])
     </div>
   </section>
 
-  <div class="wrap next">
-    <a class={`next-card d-${next.data.color}`} href={u(`/research/${next.id}/`)}><span class="small">Next domain</span><span class="nt">{next.data.title} →</span></a>
-  </div>
+  {!isCrossCutting && <div class="wrap next">
+    <a class={`next-card d-${next.data.color}`} href={u(`/research/${next.id}/`)}><span class="small">Next research pillar</span><span class="nt">{next.data.title} →</span></a>
+  </div>}
 </Base>
 <style>
-  .dom-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem);
-    background: radial-gradient(40rem 26rem at 100% 0%, color-mix(in srgb, var(--d-glow) 55%, transparent), transparent 65%),
-      radial-gradient(30rem 20rem at 0% 100%, color-mix(in srgb, var(--d) 50%, transparent), transparent 65%), var(--ink); }
+  .dom-hero { position: relative; color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--ink); border-bottom: 5px solid var(--orange); }
   .crumb { color: var(--night-text); margin-bottom: 1.5rem; }
-  .crumb a { color: #fff; text-decoration-color: var(--d-glow); }
+  .crumb a { color: #fff; text-decoration-color: var(--orange); }
   .dom-hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
-  .dom-icon { display: grid; place-items: center; width: clamp(4rem, 8vw, 5.5rem); height: clamp(4rem, 8vw, 5.5rem); border-radius: 22px; color: #fff;
-    background: linear-gradient(135deg, var(--d), var(--d-glow)); box-shadow: 0 16px 36px -14px var(--d-glow); }
+  .dom-icon { display: grid; place-items: center; width: clamp(4rem, 8vw, 5.5rem); height: clamp(4rem, 8vw, 5.5rem); border-radius: 4px; color: var(--orange);
+    background: transparent; border: 1px solid rgb(255 255 255 / 35%); }
   .dom-hero h1 { color: #fff; font-size: var(--step-5); margin-bottom: 0.4em; }
   .dom-hero .lead { color: #d5def5; max-width: 52ch; }
   .facts { color: var(--night-text); margin: 0; }
@@ -116,19 +116,19 @@ const projects = (await getProjects()).filter((p) => (p.data.themes as string[])
   @media (max-width: 36rem) { .dom-hero-grid { grid-template-columns: 1fr; } }
   .body :global(p:first-child) { font-size: var(--step-1); line-height: 1.5; }
   .ints { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-  .ints li { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.1rem 1rem 3rem; box-shadow: var(--shadow); position: relative; font-weight: 700; line-height: 1.35; border: 1px solid color-mix(in srgb, var(--d) 14%, transparent); }
-  .ints li::before { content: ''; position: absolute; left: 1.1rem; top: 1.15rem; width: 1rem; height: 1rem; border-radius: 5px; background: linear-gradient(135deg, var(--d), var(--d-glow)); }
+  .ints li { background: transparent; border-radius: 0; padding: 0.85rem 0.5rem 0.85rem 1.4rem; position: relative; font-weight: 600; line-height: 1.4; border: 0; border-bottom: 1px solid var(--rule); }
+  .ints li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: 0.45rem; height: 0.45rem; border-radius: 0; background: var(--orange); }
   .apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .apps li { background: var(--d-soft); border-radius: var(--radius); padding: 1rem 1.2rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.3; color: var(--ink); border-left: 4px solid var(--d); }
+  .apps li { background: var(--mist); border-radius: 0; padding: 1rem 1.2rem; font-family: var(--sans); font-size: var(--step-0); line-height: 1.45; color: var(--ink); border-left: 3px solid var(--orange); }
   .ph { font-size: var(--step-1); margin-bottom: 0.25rem; }
   .ppl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1.25rem; text-align: center; }
   .ppl a { display: grid; justify-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; font-size: var(--step--1); line-height: 1.3; }
-  .ring { display: block; width: 100%; max-width: 7rem; aspect-ratio: 1; border-radius: 50%; padding: 3px; background: var(--aurora); }
-  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--paper); }
+  .ring { display: block; width: 100%; max-width: 7rem; aspect-ratio: 1; border-radius: 0; padding: 0; background: transparent; }
+  .ring :global(.portrait) { aspect-ratio: 1; border-radius: 0; border: 0; }
   .ppl a:hover span:last-child { color: var(--brand-text); }
   .next { padding-top: var(--space-section); }
-  .next-card { display: grid; gap: 0.2rem; text-decoration: none; padding: 1.5rem 1.75rem; border-radius: var(--radius); color: #fff;
-    background: linear-gradient(120deg, var(--d), var(--d-glow)); box-shadow: var(--shadow); max-width: 36rem; transition: transform 0.2s ease; }
-  .next-card:hover { color: #fff; transform: translateY(-3px); }
+  .next-card { display: grid; gap: 0.2rem; text-decoration: none; padding: 1.5rem 1.75rem; border-radius: 3px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--orange); max-width: 36rem; transition: border-color 0.2s ease; }
+  .next-card:hover { color: var(--brand-text); border-color: var(--orange); }
   .nt { font: 600 var(--step-2)/1.2 var(--serif); }
 </style>

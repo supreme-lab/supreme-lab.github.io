@@ -6,7 +6,7 @@ aliases:
 role: pi
 status: current
 photo: sajedul.png
-title: Assistant Professor and Lab Director
+title: Principal Investigator, Assistant Professor of Computer Science
 department: Department of Computer Science
 institution: The University of Texas at El Paso
 education:
@@ -39,23 +39,18 @@ links:
   researchgate: https://www.researchgate.net/profile/Sajedul-Talukder
 email: stalukder@utep.edu
 order: 1
-bio: 'Sajedul Talukder is an Assistant Professor in the Department of Computer Science at The University of Texas
-  at El Paso, where he directs the SUPREME Lab. He is an affiliated faculty member of the Institute for Applied
-  AI Innovation (AAII), the NSF IUCRC Center for Intelligent, Distributed, Embedded Applications and Systems (IDEAS),
-  and the Computing Alliance of Hispanic-Serving Institutions (CAHSI).
+bio: |
+  Dr. Sajedul Talukder is an Assistant Professor of Computer Science at The University of Texas at El Paso (UTEP), where he directs the SUPREME Lab. He received his Ph.D. and M.S. in Computer Science from Florida International University and his B.S. in Computer Science and Engineering from Bangladesh University of Engineering and Technology. Before joining UTEP, he held faculty positions at Southern Illinois University Carbondale and Pennsylvania Western University. He is also affiliated with UTEP's Institute for Applied AI Innovation (AAII), the NSF IUCRC Center for Intelligent, Distributed, Embedded Applications and Systems (IDEAS), and the Computing Alliance of Hispanic-Serving Institutions (CAHSI).
 
+  His research advances secure, privacy-preserving, and trustworthy artificial intelligence. He develops machine learning methods and intelligent defenses for adversarial online environments, autonomous agents, distributed networks, and safety-critical cyber-physical infrastructure. His work spans AI security, privacy-enhancing technologies, social network trust, federated and distributed learning, and AI for nuclear and energy systems.
 
-  His research asks how AI systems can stay secure, private and reliable when data, users, models and system components
-  keep changing and cannot be fully trusted. The work spans two connected settings: online social networks and distributed
-  digital ecosystems, where adversaries exploit identities, behavior and algorithmic weaknesses; and cyber-physical
-  and critical infrastructure, including nuclear instrumentation and control, industrial IoT and operational technology,
-  where a cyber compromise can have physical consequences.
-
-
-  His research has been supported by the National Science Foundation (NSF), the U.S. Nuclear Regulatory Commission
-  (NRC), the National Institute of Standards and Technology (NIST) through IMEC, Cyber Florida, and the IBM–Illinois
-  Discovery Accelerator Institute. He has authored over 130 peer-reviewed publications. Before UTEP he was a tenure-track
-  Assistant Professor at Southern Illinois University Carbondale and, before that, at Pennsylvania Western University.
-  He received UTEP''s 2025 Student Choice High Impact and Innovative Teaching (HIIT) Award and has mentored more
-  than 40 students, teachers and early-career researchers through programs including NSF REU, NSF RET, CAHSI LREU
-  and the Science without Borders summer research program.'
+  His research has been supported by the National Science Foundation (NSF), the U.S. Nuclear Regulatory Commission (NRC), the National Institute of Standards and Technology (NIST) through IMEC, Cyber Florida, and the IBM–Illinois Discovery Accelerator Institute. He has authored more than 140 peer-reviewed publications and has mentored more than 40 students, teachers, and early-career researchers.
+recognition:
+  - label: "NSF CISE Research Initiation Initiative (CRII) Award"
+    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2153482
+  - label: "2026 HPCwire Readers' Choice Award — Best Use of HPC/AI in Energy"
+    url: https://www.hpcwire.com/off-the-wire/hpcwire-reveals-winners-of-the-23rd-annual-readers-and-editors-choice-awards-at-sc26/
+  - label: "2026 UTEP Pioneering Researcher"
+    url: https://www.utep.edu/research/proposal-development/honorifics-awards/pioneering-research-reception.html
+  - label: "2025 UTEP Student Choice High Impact and Innovative Teaching (HIIT) Award"
+    url: https://www.utep.edu/cs/news/news-2026/talukder%20award/talukder_award1.html

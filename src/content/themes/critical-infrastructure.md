@@ -1,8 +1,8 @@
 ---
-title: Cyber-Physical and Nuclear Security
-short: Critical infrastructure
-question: How can AI defend nuclear plants, power grids and factories, where a cyber attack has physical consequences?
-order: 5
+title: Cyber-Physical and Energy Systems
+short: Cyber-physical & energy
+question: How can we secure and make resilient the connected physical systems that underpin energy, industry and everyday life?
+order: 6
 color: amber
 icon: reactor
 interests:

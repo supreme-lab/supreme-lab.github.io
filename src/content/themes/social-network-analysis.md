@@ -1,8 +1,8 @@
 ---
-title: Social Network Analysis
-short: Social networks
-question: How do people, posts and relationships evolve online, and how do we protect users from the accounts and content designed to deceive them?
-order: 4
+title: Human-Centered AI & Trust
+short: Human-centered AI & trust
+question: How can we build AI and social technologies that respect people, strengthen trust, and protect users from deception, abuse, and manipulation?
+order: 5
 color: coral
 icon: network
 interests:
@@ -21,7 +21,7 @@ applications:
   - Explaining a user's privacy exposure in plain terms
 ---
 
-Social platforms give attackers direct access to people: a fake friend request can lead to data harvesting, scams or harassment, and a recommender can quietly narrow what millions of people see. We study social networks as living systems, measuring how users, relationships and conversations change, and use that understanding to keep people safe.
+We study how intelligent systems shape people's online experiences, relationships, and decisions—and how those systems can better protect human users. Our work spans social network analysis, online safety, privacy, and human-centered AI, with an emphasis on detecting deception, reducing abuse, and strengthening trust across communities.
 
 This line of work began with **AbuSniff**, which predicts which Facebook friends a user perceives as abusive or as strangers and suggests concrete defenses, and continues with an NSF-funded framework (**FriendLock**) against sockpuppet connection requests that puts users in the loop at the moment an attack happens.
 
