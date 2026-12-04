@@ -1,28 +1,27 @@
 ---
-title: Defending against sockpuppet connection requests
-summary: An NSF-funded framework that combines cognitive psychology, user research and machine learning to help people recognize and reject fake connection requests on social networks.
+title: Defending social networks against sockpuppet attacks and abusive connections
+summary: An NSF-funded research program combining cognitive psychology, user studies, machine learning, and intervention design to help people recognize and reject fake or abusive connection requests.
 status: active
 start: 2022
 end: 2027-03
-themes: [social-network-analysis]
+themes: [social-network-analysis, security-privacy]
 grants: [nsf-crii]
-publications: [talukder2022sockpuppet, talukder2020tsc, talukder2018abusniff]
+publications: [talukder2022sockpuppet, talukder2020tsc, talukder2018abusniff, talukder2017websci, talukder2019abusniffccsc]
 links:
   - label: NSF award 2153482
     url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2153482
-order: 2
+order: 5
 featured: true
 ---
-
 ## The problem
 
-Connection requests are the gateway to most social-network abuse. Once accepted, a fake account can see private posts, collect personal data, spread false information and target the user with scams. Platforms verify very little of what an account claims about itself, so identity deception often works.
+Fake and abusive accounts use connection requests as an entry point to private posts, personal information, scams, harassment, and misinformation. Platforms provide limited ways for users to assess whether a pending connection is genuine.
 
-## Approach
+## Research contributions
 
-The project has three parts. First, surveys and user studies examine how people decide on pending connection requests and why. Second, an app platform collects ground-truth behavior from real users and tests interventions against a control app. Third, a classifier for pending connections drives a "spam connection" folder, and a new interface for processing requests (OSN-PCPI) teaches users about sockpuppet attacks at the moment they decide.
+This research program combines user studies, behavioral data, machine learning, and interface interventions to help people recognize and reject sockpuppet requests. The earlier **AbuSniff** system, developed during Dr. Talukder's doctoral research, studied abusive and unfamiliar Facebook friends and tested practical defenses such as unfriending, unfollowing, restricting, and sandboxing. Later work extended this line toward detecting and preventing sockpuppet connection attacks.
 
-Early results with a Facebook-style interface reduced accepted sockpuppet invitations by 42.6 percentage points and predicted user decisions with an F1 score of 96.52% (ACM SAC 2022).
+The portfolio includes work at ICWSM, ACM Web Science, ACM Transactions on Social Computing, and ACM SAC.
 
 ## Funding
 
