@@ -10,18 +10,16 @@ const people = await getPeople();
 const pi = people.find((p) => p.data.role === 'pi')!;
 const current = people.filter((p) => p.data.status === 'current' && p.data.role !== 'pi');
 const alumni = people.filter((p) => p.data.status === 'alumni');
-const groups = ROLE_ORDER.filter((r) => r !== 'pi').map((r) => ({ role: r, people: current.filter((p) => p.data.role === r) })).filter((g) => g.people.length);
+const groups = ROLE_ORDER.filter((r) => r !== 'pi')
+  .map((r) => ({
+    role: r,
+    people: people
+      .filter((p) => p.data.role === r)
+      .sort((a, b) => Number(a.data.status !== 'current') - Number(b.data.status !== 'current') || a.data.name.localeCompare(b.data.name)),
+  }))
+  .filter((g) => g.people.length);
 const paperCount = new Map(await Promise.all(people.map(async (p) => [p.id, (await pubsForPerson(p.id)).length] as const)));
 const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: galleryPath(g.data.file) })).filter((g) => g.src);
-const alumniGroups = [
-  { key: 'siu', label: 'Southern Illinois University Carbondale', match: 'Southern Illinois' },
-  { key: 'utep', label: 'The University of Texas at El Paso', match: 'Texas at El Paso' },
-  { key: 'pennwest', label: 'Pennsylvania Western University (PennWest)', match: 'Pennsylvania Western' },
-].map((g) => ({ ...g, people: alumni.filter((p) => (p.data.institution ?? '').includes(g.match)) }))
- .filter((g) => g.people.length);
-const ungrouped = alumni.filter((p) => !alumniGroups.some((g) => g.people.includes(p)));
-if (ungrouped.length) alumniGroups.push({ key: 'other', label: 'Other institutions', match: '', people: ungrouped });
-const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergraduate', postdoc: 'Postdoc', visiting: 'Visiting' } as Record<string, string>)[r];
 ---
 <Base title="People" description={`The director, students and alumni of the ${site.name} at UTEP.`}>
   <div class="wrap page-intro">
@@ -60,7 +58,10 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
   {groups.map((g) => (
     <section class="band" aria-labelledby={`g-${g.role}`}>
       <div class="wrap margin-grid">
-        <div class="margin-head"><h2 id={`g-${g.role}`}>{ROLE_GROUP[g.role]}</h2></div>
+        <div class="margin-head">
+          <h2 id={`g-${g.role}`}>{ROLE_GROUP[g.role]}</h2>
+          <p>{g.people.length} {g.people.length === 1 ? 'member' : 'members'}</p>
+        </div>
         <ul class="members" role="list">
           {g.people.map((p) => (
             <li class="card reveal">
@@ -68,6 +69,10 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
                 <span class="ring"><Portrait person={p} /></span>
                 <span class="m-name">{p.data.name}</span>
               </a>
+              <p class:list={['m-status', p.data.status === 'current' ? 'is-current' : 'is-alumni']}>
+                {p.data.status === 'current' ? 'Current member' : 'Alumnus'}
+              </p>
+              {p.data.status === 'alumni' && p.data.current_position && <p class="m-next">Now: {p.data.current_position}</p>}
               {p.data.interests.length > 0 && <p class="m-int">{p.data.interests.slice(0, 3).join(', ')}</p>}
               {paperCount.get(p.id) ? <p class="m-meta">{paperCount.get(p.id)} publications</p> : null}
             </li>
@@ -76,34 +81,6 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
       </div>
     </section>
   ))}
-
-  <section class="band" aria-labelledby="alumni-h">
-    <div class="wrap margin-grid">
-      <div class="margin-head">
-        <h2 id="alumni-h">Alumni</h2>
-        <p>{alumni.length} former members, grouped by where they did their work with Dr. Talukder. Only placements we have confirmed are listed.</p>
-      </div>
-      <div class="alumni-groups">
-        {alumniGroups.map((g) => (
-          <section class="alumni-group" aria-labelledby={`al-${g.key}`}>
-            <h3 id={`al-${g.key}`} class="al-head"><span class="al-dot" aria-hidden="true"></span>{g.label}<span class="al-count">{g.people.length}</span></h3>
-            <ul class="alumni-cards" role="list">
-              {g.people.map((p) => (
-                <li class="al-card card reveal">
-                  <a class="member" href={u(`/people/${p.id}/`)}>
-                    <span class="ring ring--sm"><Portrait person={p} /></span>
-                    <span class="al-name">{p.data.name}</span>
-                  </a>
-                  <span class="al-deg">{degree(p.data.role)}{p.data.graduated ? `, ${formatDate(p.data.graduated)}` : ''}</span>
-                  {p.data.current_position && <span class="al-next">Now: {p.data.current_position}</span>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </div>
-  </section>
 
   {gallery.length > 0 && (
     <section class="band" aria-labelledby="life-h">
@@ -145,18 +122,11 @@ const degree = (r: string) => ({ phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergrad
   .m-name { font: 600 var(--step-1)/1.2 var(--serif); }
   .member:hover .m-name { color: var(--brand-text); }
   .m-int { font-size: var(--step--1); color: var(--slate); margin: 0.4rem 0 0; line-height: 1.4; }
+  .m-status { margin: 0.45rem 0 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+  .m-status.is-current { color: var(--brand-text); }
+  .m-status.is-alumni { color: var(--slate); }
+  .m-next { margin: 0.2rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.35; }
   .m-meta { display: inline-block; font-size: 0.8rem; font-weight: 700; margin: 0.6rem 0 0; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); }
-  .alumni-groups { display: grid; gap: 2.25rem; }
-  .al-head { display: flex; align-items: center; gap: 0.6rem; font: 700 var(--step-0)/1.3 var(--sans); margin-bottom: 1rem; }
-  .al-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; flex: none; background: var(--orange); }
-  .al-count { font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--mist); color: var(--slate); }
-  .alumni-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; }
-  .al-card { display: grid; justify-items: center; text-align: center; gap: 0.3rem; padding: 1.1rem 0.8rem 1rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .al-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-  .ring--sm { max-width: 6.5rem; }
-  .al-name { font: 600 var(--step-0)/1.25 var(--serif); }
-  .al-deg { font-size: 0.82rem; color: var(--slate); }
-  .al-next { font-size: 0.8rem; color: var(--slate); margin-top: 0.25rem; line-height: 1.35; }
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
   .gallery img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s ease; }
   .gallery img:hover { transform: scale(1.02); }
