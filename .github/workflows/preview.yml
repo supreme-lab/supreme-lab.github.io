@@ -10,7 +10,8 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: pr-preview-${{ github.event.number }}
+  # Serialize all writers to gh-pages with the main-site deployment workflow.
+  group: pages
   cancel-in-progress: false
 
 jobs:
