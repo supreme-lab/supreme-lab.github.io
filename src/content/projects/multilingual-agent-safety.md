@@ -6,7 +6,7 @@ publications: [alam2026guardrails]
 links:
   - label: Paper and project
     url: https://jahangircsebuet.github.io/publication/when-guardrails-fail
-order: 5
+order: 6
 featured: true
 ---
 ## The problem
