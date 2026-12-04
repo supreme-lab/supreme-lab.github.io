@@ -31,7 +31,7 @@ const otherGalleryPhotos = gallery.filter((g) => !g.id.startsWith('sai-defense')
     </p>
   </div>
 
-  <section class="band" aria-labelledby="director-h">
+  <section class="band people-first-band" aria-labelledby="director-h">
     <div class="wrap margin-grid">
       <div class="margin-head"><h2 id="director-h">Director</h2></div>
       <article class="director card">
@@ -142,6 +142,7 @@ const otherGalleryPhotos = gallery.filter((g) => !g.id.startsWith('sai-defense')
 </Base>
 
 <style>
+  .people-first-band { padding-top: clamp(1.25rem, 2.5vw, 2rem); }
   .director { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: minmax(0, 1fr); padding: clamp(1.25rem, 3vw, 2rem); position: relative; overflow: hidden; }
   .director::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--aurora); }
   @media (min-width: 40rem) { .director { grid-template-columns: minmax(10rem, 15rem) 1fr; } }
