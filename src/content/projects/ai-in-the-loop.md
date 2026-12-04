@@ -6,7 +6,7 @@ publications: [hossain2026aiintheloop]
 links:
   - label: Project page
     url: https://supreme-lab.github.io/ai-in-the-loop/
-order: 4
+order: 2
 featured: true
 ---
 ## The problem
