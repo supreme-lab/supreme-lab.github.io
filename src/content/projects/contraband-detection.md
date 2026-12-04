@@ -1,9 +1,9 @@
 ---
 title: Federated contraband detection in airport baggage X-rays
-summary: Training contraband detectors across airports with federated learning, so screening images never have to be pooled.
-themes: [security-privacy, federated-learning]
+summary: Training contraband detectors across airport screening sites with federated learning, so sensitive X-ray images can remain local rather than being pooled centrally.
+themes: [security-privacy, federated-learning, applied-ml]
 publications: [talukder2022contraband, puppala2022contrabandicmlant]
-order: 33
+order: 15
+featured: true
 ---
-
-Security screeners work under pressure and can miss concealed items; machine learning helps, but X-ray images from different airports are sensitive and hard to share. This project trains contraband detectors with federated learning, using established federated learning algorithms, and reached accuracy as high as 90% while keeping images at each site. Presented at CCSC Eastern 2022 and IEEE ICMLANT 2022.
+Security screeners work under pressure and can miss concealed items. Machine learning can assist screening, but X-ray images from different airports are sensitive and difficult to share. This project investigates federated learning for contraband detection, allowing models to be trained collaboratively while images remain at each site. The work was presented at CCSC Eastern 2022 and IEEE ICMLANT 2022.
