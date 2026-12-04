@@ -11,7 +11,7 @@ links:
   - label: NSF award 2153482
     url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2153482
 order: 5
-featured: true
+featured: false
 ---
 ## The problem
 
