@@ -7,12 +7,13 @@ department: Department of Computer Science
 institution: The University of Texas at El Paso
 education:
 - B.S., The University of Texas at El Paso
+- M.S., The University of Texas at El Paso
 interests:
-- Federated learning
+- Agentic AI
+- Deep learning
 - Machine learning
-- Natural language processing
 - Algorithms and complexity
 themes:
-  - security-privacy
-  - federated-learning
+  - agentic-ai
+  - applied-ml
 order: 13
