@@ -72,14 +72,14 @@ jobs:
 
       - name: Upload build to UTEP
         env:
-          UTEP_HOST: ${{ secrets.UTEP_HOST }}
+          UTEP_HOST_IP: 129.108.44.51
+          UTEP_HOST_ALIAS: moon2.cs.utep.edu
           UTEP_USER: ${{ secrets.UTEP_USER }}
           UTEP_REMOTE_PATH: ${{ vars.UTEP_REMOTE_PATH }}
           RUN_ID: ${{ github.run_id }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$UTEP_HOST" || { echo "Missing UTEP_HOST secret"; exit 1; }
           test -n "$UTEP_USER" || { echo "Missing UTEP_USER secret"; exit 1; }
           test -n "$UTEP_REMOTE_PATH" || { echo "Missing UTEP_REMOTE_PATH variable"; exit 1; }
           case "$UTEP_REMOTE_PATH" in
@@ -87,28 +87,21 @@ jobs:
             *) echo "UTEP_REMOTE_PATH must be an absolute path"; exit 1 ;;
           esac
 
-          echo "Checking DNS resolution for the public UTEP host from this runner..."
-          getent ahostsv4 moon2.cs.utep.edu || {
-            echo "GitHub Actions runner cannot resolve moon2.cs.utep.edu."
-            exit 1
-          }
-
-          if [[ "$UTEP_HOST" != "moon2.cs.utep.edu" ]]; then
-            echo "UTEP_HOST secret does not exactly match the expected hostname."
-            exit 1
-          fi
-          echo "UTEP_HOST matches the expected hostname."
-          getent ahostsv4 "$UTEP_HOST" || {
-            echo "The configured UTEP_HOST value cannot be resolved by this runner."
+          echo "Connecting to the verified UTEP server IP ($UTEP_HOST_IP)..."
+          echo "Using $UTEP_HOST_ALIAS for SSH host-key verification."
+          ssh-keygen -F "$UTEP_HOST_ALIAS" -f ~/.ssh/known_hosts >/dev/null || {
+            echo "UTEP_KNOWN_HOSTS does not contain an entry for $UTEP_HOST_ALIAS."
             exit 1
           }
 
           remote_archive="/tmp/supreme-lab-site-${RUN_ID}.tar.gz"
-          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$UTEP_USER@$UTEP_HOST" \
+          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes -o HostKeyAlias="$UTEP_HOST_ALIAS" \
+            "$UTEP_USER@$UTEP_HOST_IP" \
             "test -d '$UTEP_REMOTE_PATH' && test -w '$UTEP_REMOTE_PATH'"
-          scp -i ~/.ssh/id_ed25519 -o BatchMode=yes \
-            /tmp/supreme-lab-site.tar.gz "$UTEP_USER@$UTEP_HOST:$remote_archive"
-          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes "$UTEP_USER@$UTEP_HOST" \
+          scp -i ~/.ssh/id_ed25519 -o BatchMode=yes -o HostKeyAlias="$UTEP_HOST_ALIAS" \
+            /tmp/supreme-lab-site.tar.gz "$UTEP_USER@$UTEP_HOST_IP:$remote_archive"
+          ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes -o HostKeyAlias="$UTEP_HOST_ALIAS" \
+            "$UTEP_USER@$UTEP_HOST_IP" \
             "tar -xzf '$remote_archive' -C '$UTEP_REMOTE_PATH' && rm -f '$remote_archive'"
 
       - name: Verify public website
