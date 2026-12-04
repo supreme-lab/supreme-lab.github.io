@@ -18,7 +18,7 @@ const groups = ROLE_ORDER.filter((r) => r !== 'pi')
       .sort((a, b) => Number(a.data.status !== 'current') - Number(b.data.status !== 'current') || a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
   }))
   .filter((g) => g.people.length);
-const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: galleryPath(g.data.file) })).filter((g) => g.src);
+const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, id: g.id, src: galleryPath(g.data.file) })).filter((g) => g.src);
 const defensePhotos = gallery.filter((g) => g.id.startsWith('sai-defense'));
 const labGroupPhotos = gallery.filter((g) => g.id.startsWith('lab-group') && g.id !== 'lab-group');
 const otherGalleryPhotos = gallery.filter((g) => !g.id.startsWith('sai-defense') && !g.id.startsWith('lab-group'));
