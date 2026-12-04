@@ -1,9 +1,9 @@
 ---
-title: Differentially private federated learning for diabetic retinopathy
-summary: Cross-organization training of retinal-image classifiers with federated learning and differential privacy.
+title: Privacy-preserving federated learning for medical imaging
+summary: Applying federated learning and differential privacy to collaborative medical-image analysis, with diabetic-retinopathy prediction as a primary application.
 themes: [security-privacy, federated-learning, applied-ml]
 publications: [hossain2023dpfl, hossain2023retinopathychapter]
-order: 35
+order: 16
+featured: true
 ---
-
-Deep learning can help diagnose diabetic retinopathy, but training it needs large sets of retinal images that privacy rules keep inside each organization. This project trains models collaboratively with federated learning and adds differential privacy to the shared updates. On a 35,120-image dataset, ResNet50 reached 83.05% accuracy without noise and 79.35% with differential privacy, and the method reduced communication overhead by 49% compared with standard federated learning. Published at IEEE ICAIC 2023.
+Medical-image datasets are distributed across hospitals and protected by privacy requirements. This project studies collaborative model training that keeps images within their originating organizations while limiting information leakage from shared updates. The diabetic-retinopathy work evaluates federated learning with differential privacy on retinal images, examining the trade-off between predictive performance, privacy, and communication cost.
