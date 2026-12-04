@@ -73,6 +73,8 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
                 {p.data.status === 'current' ? 'Current member' : 'Alumni'}
               </p>
               {p.data.status === 'alumni' && p.data.current_position && <p class="m-next">Now: {p.data.current_position}</p>}
+              {p.data.education?.length > 0 && <p class="m-education"><strong>Education:</strong> {p.data.education.join('; ')}</p>}
+              {p.data.previous_position && <p class="m-previous"><strong>Previous:</strong> {p.data.previous_position}</p>}
               {p.data.interests.length > 0 && <p class="m-int">{p.data.interests.slice(0, 3).join(', ')}</p>}
               {paperCount.get(p.id) ? <p class="m-meta">{paperCount.get(p.id)} publications</p> : null}
             </li>
@@ -126,6 +128,8 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
   .m-status.is-current { color: var(--brand-text); }
   .m-status.is-alumni { color: var(--slate); }
   .m-next { margin: 0.2rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.35; }
+  .m-education, .m-previous { margin: 0.45rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.4; }
+  .m-education strong, .m-previous strong { color: var(--ink); font-weight: 650; }
   .m-meta { display: inline-block; font-size: 0.8rem; font-weight: 700; margin: 0.6rem 0 0; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); }
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
   .gallery img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s ease; }
