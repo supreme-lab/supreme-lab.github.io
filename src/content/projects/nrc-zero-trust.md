@@ -7,7 +7,7 @@ end: 2028-07
 themes: [agentic-ai, security-privacy, critical-infrastructure]
 grants: [nrc-2025]
 publications: [talukder2023zerotrust, gupta2023adversarialnpp]
-order: 1
+order: 8
 featured: true
 ---
 ## The problem
