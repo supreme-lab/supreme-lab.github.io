@@ -38,6 +38,7 @@ const people = defineCollection({
     previous_position: z.string().optional(),
     /** For alumni: where they went next. Only list verified placements. */
     current_position: z.string().optional(),
+    current_position_url: url.optional(),
     interests: z.array(z.string()).default([]),
     themes: z.array(themeId).default([]),
     bio: z.string().optional(),
