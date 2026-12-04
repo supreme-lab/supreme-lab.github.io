@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Portrait from '../../components/Portrait.astro';
 import { getCollection } from 'astro:content';
-import { getPeople, ROLE_GROUP, ROLE_ORDER, galleryPath, formatDate, pubsForPerson } from '../../lib/data';
+import { getPeople, ROLE_GROUP, ROLE_ORDER, galleryPath } from '../../lib/data';
 import { site } from '../../lib/site';
 import { u } from '../../lib/url';
 
@@ -18,7 +18,6 @@ const groups = ROLE_ORDER.filter((r) => r !== 'pi')
       .sort((a, b) => Number(a.data.status !== 'current') - Number(b.data.status !== 'current') || a.data.order - b.data.order || a.data.name.localeCompare(b.data.name)),
   }))
   .filter((g) => g.people.length);
-const paperCount = new Map(await Promise.all(people.map(async (p) => [p.id, (await pubsForPerson(p.id)).length] as const)));
 const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: galleryPath(g.data.file) })).filter((g) => g.src);
 ---
 <Base title="People" description={`The director, students and alumni of the ${site.name} at UTEP.`}>
@@ -38,8 +37,8 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
         <div>
           <h3><a href={u(`/people/${pi.id}/`)}>Dr. {pi.data.name}</a></h3>
           <p class="muted">{pi.data.title}</p>
-          <p>{pi.data.bio?.split('\n\n')[0]}</p>
-          <p>{pi.data.bio?.split('\n\n')[1]}</p>
+          <p>{pi.data.bio?.split('\\n\\n')[0]}</p>
+          <p>{pi.data.bio?.split('\\n\\n')[1]}</p>
           {pi.data.recognition.length > 0 && <div class="director-recognition">
             <h4>Recognition</h4>
             <ul>{pi.data.recognition.map((r) => <li>{r.url ? <a href={r.url}>{r.label}</a> : r.label}</li>)}</ul>
@@ -76,7 +75,6 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
               {p.data.education?.length > 0 && <p class="m-education"><strong>Education:</strong> {p.data.education.join('; ')}</p>}
               {p.data.previous_position && <p class="m-previous"><strong>Previous:</strong> {p.data.previous_position}</p>}
               {p.data.interests.length > 0 && <p class="m-int">{p.data.interests.slice(0, 3).join(', ')}</p>}
-              {paperCount.get(p.id) ? <p class="m-meta">{paperCount.get(p.id)} publications</p> : null}
             </li>
           ))}
         </ul>
@@ -130,7 +128,6 @@ const gallery = (await getCollection('gallery')).map((g) => ({ ...g.data, src: g
   .m-next { margin: 0.2rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.35; }
   .m-education, .m-previous { margin: 0.45rem 0 0; color: var(--slate); font-size: var(--step--1); line-height: 1.4; }
   .m-education strong, .m-previous strong { color: var(--ink); font-weight: 650; }
-  .m-meta { display: inline-block; font-size: 0.8rem; font-weight: 700; margin: 0.6rem 0 0; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); }
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
   .gallery img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s ease; }
   .gallery img:hover { transform: scale(1.02); }
