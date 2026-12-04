@@ -1,5 +1,5 @@
 ---
-title: SCALE: Self-regulated clustered federated learning
+title: "SCALE: Self-regulated clustered federated learning"
 summary: Dynamic client clustering and hybrid decentralized aggregation for federated learning, reducing dependence on central infrastructure and communication overhead.
 themes: [security-privacy, federated-learning]
 publications: [puppala2024scale, puppala2024safari]
