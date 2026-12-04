@@ -1,5 +1,5 @@
 ---
-title: LAMDA: A longitudinal Android malware benchmark
+title: "LAMDA: A longitudinal Android malware benchmark"
 summary: A benchmark of more than one million Android apps spanning 12 years and 1,380 malware families, designed to measure how malware detectors degrade as threats and behaviors drift over time.
 themes: [security-privacy, applied-ml]
 publications: [haque2026lamda]
