@@ -3,7 +3,7 @@ title: Security and trustworthiness of agentic AI systems
 summary: Systematically measuring security failures in tool-using and multi-agent AI systems, and developing methods to detect privilege escalation, compositional attacks, memory poisoning, and fragile guardrails.
 themes: [agentic-ai, security-privacy]
 publications: [puppala2026agentfence, alam2026hallperm, hossain2026safetygeometry, ahad2026sif, ahad2026misattribution, ahad2026influence, hossain2026artofjailbreak, hossain2026skillvetbench, hossain2026skillecosystems]
-order: 2
+order: 7
 featured: true
 ---
 ## The problem
