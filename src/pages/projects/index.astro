@@ -16,7 +16,7 @@ const years = (ids: string[]) => {
 const selected = projects.filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
 const showcase = selected.filter((p) => p.data.order <= 8);
 const substantial = selected.filter((p) => p.data.order > 8);
-const additional = projects.filter((p) => !p.data.featured);
+const additional = projects.filter((p) => !p.data.featured && p.id !== 'abusniff');
 const venueNames = (p) => [...new Set(p.data.publications.map((id) => pubs.get(id)).filter(Boolean).map((paper) => venueLabel(paper)))].slice(0, 3);
 ---
 <Base title="Projects" description={`Selected research projects and substantial research programs of the ${site.name} at UTEP.`}>
