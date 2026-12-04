@@ -1,5 +1,5 @@
 ---
-title: AI-in-the-Loop: Privacy-preserving scam detection and conversational scambaiting
+title: "AI-in-the-Loop: Privacy-preserving scam detection and conversational scambaiting"
 summary: A system that detects scams during live conversations and uses an AI agent to engage scammers, while federated learning improves detection without centralizing private messages.
 themes: [agentic-ai, security-privacy, social-network-analysis, federated-learning]
 publications: [hossain2026aiintheloop]
