@@ -45,6 +45,6 @@ A change to a standalone repository is detected by the GitHub Actions poll (up t
 ## Safety notes
 
 - The mirroring job includes only public repositories whose GitHub Pages URL uses the organization's standard project-site path. It does not expose private repositories.
-- The script mirrors the rendered website, not repository source, and caps each crawl at 10,000 files.
+- The script mirrors the rendered website, not repository source, and caps each crawl at 500 MB.
 - If an in-repository standalone site already occupies a project path, it is preserved rather than overwritten.
 - The existing UTEP deployment script intentionally avoids `rsync --delete`. This protects unrelated files in the UTEP document root, but means removed files can remain on UTEP until explicitly cleaned up. Do not add `--delete` unless the document root is confirmed to contain only files managed by this deployment.
