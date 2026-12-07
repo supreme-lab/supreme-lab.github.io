@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#A78BFA" stop-opacity="0.30"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .pkt { animation: pkt 4.2s linear infinite; }
+  @keyframes pkt { from { transform: translateX(40px) } to { transform: translateX(440px) } }
+  .brk { animation: brk 4.2s ease-out infinite; }
+  @keyframes brk { 0%,2% { opacity: .95; r: 4 } 14% { opacity: 0; r: 16 } 100% { opacity: 0 } }
+  .cell { animation: cell 4.5s ease-in-out infinite; }
+  @keyframes cell { 0%,100% { fill-opacity: .1 } 12% { fill-opacity: .85 } 30% { fill-opacity: .25 } }
+  .bar { transform-box: fill-box; transform-origin: bottom; animation: grow 4.5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0) } 30%,90% { transform: scaleY(1) } 100% { transform: scaleY(0) } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">AGENT-FENCE · TRUST BOUNDARIES</text>
+
+<g><rect x="40" y="74" width="66" height="40" rx="10" fill="#A78BFA" fill-opacity="0.15" stroke="#A78BFA" stroke-width="1.8"/><text x="73" y="99" text-anchor="middle" class="lbw" style="font-size:11px">Plan</text></g><line x1="117" y1="64" x2="117" y2="124" stroke="#9AABD4" stroke-width="2" stroke-dasharray="3 4"/><circle class="brk" style="animation-delay:0.90s" cx="117" cy="94" r="9" fill="#F43F5E" opacity="0"/><g><rect x="128" y="74" width="66" height="40" rx="10" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-width="1.8"/><text x="161" y="99" text-anchor="middle" class="lbw" style="font-size:11px">Memory</text></g><line x1="205" y1="64" x2="205" y2="124" stroke="#9AABD4" stroke-width="2" stroke-dasharray="3 4"/><circle class="brk" style="animation-delay:1.75s" cx="205" cy="94" r="9" fill="#F43F5E" opacity="0"/><g><rect x="216" y="74" width="66" height="40" rx="10" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-width="1.8"/><text x="249" y="99" text-anchor="middle" class="lbw" style="font-size:11px">Retrieve</text></g><line x1="293" y1="64" x2="293" y2="124" stroke="#9AABD4" stroke-width="2" stroke-dasharray="3 4"/><circle class="brk" style="animation-delay:2.60s" cx="293" cy="94" r="9" fill="#F43F5E" opacity="0"/><g><rect x="304" y="74" width="66" height="40" rx="10" fill="#FF8A1F" fill-opacity="0.15" stroke="#FF8A1F" stroke-width="1.8"/><text x="337" y="99" text-anchor="middle" class="lbw" style="font-size:11px">Tools</text></g><line x1="381" y1="64" x2="381" y2="124" stroke="#9AABD4" stroke-width="2" stroke-dasharray="3 4"/><circle class="brk" style="animation-delay:3.45s" cx="381" cy="94" r="9" fill="#F43F5E" opacity="0"/><g><rect x="392" y="74" width="66" height="40" rx="10" fill="#FB7185" fill-opacity="0.15" stroke="#FB7185" stroke-width="1.8"/><text x="425" y="99" text-anchor="middle" class="lbw" style="font-size:11px">Delegate</text></g>
+<g class="pkt"><circle cx="0" cy="94" r="6" fill="#FACC15"/><circle cx="0" cy="94" r="10" fill="#FACC15" opacity="0.4" filter="url(#soft)"/></g>
+<text x="40" y="156" class="lbl">14 classes of security break</text>
+<rect class="cell" style="animation-delay:0.00s" x="40" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:0.32s" x="70" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:0.64s" x="100" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:0.96s" x="130" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:1.28s" x="160" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:1.60s" x="190" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:1.92s" x="220" y="168" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:2.24s" x="40" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:2.56s" x="70" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:2.88s" x="100" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:3.20s" x="130" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:3.52s" x="160" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:3.84s" x="190" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/><rect class="cell" style="animation-delay:4.16s" x="220" y="198" width="22" height="22" rx="5" fill="#FB7185" fill-opacity="0.12" stroke="#FB7185" stroke-opacity="0.6"/>
+<text x="278" y="156" class="lbl">break rate across 8 architectures</text>
+<rect class="bar" style="animation-delay:0.00s" x="278" y="218" width="15" height="44" rx="3" fill="#A78BFA"/><rect class="bar" style="animation-delay:0.12s" x="300" y="212" width="15" height="50" rx="3" fill="#38BDF8"/><rect class="bar" style="animation-delay:0.24s" x="322" y="208" width="15" height="54" rx="3" fill="#34D399"/><rect class="bar" style="animation-delay:0.36s" x="344" y="204" width="15" height="58" rx="3" fill="#FACC15"/><rect class="bar" style="animation-delay:0.48s" x="366" y="199" width="15" height="63" rx="3" fill="#FF8A1F"/><rect class="bar" style="animation-delay:0.60s" x="388" y="194" width="15" height="68" rx="3" fill="#FB7185"/><rect class="bar" style="animation-delay:0.72s" x="410" y="190" width="15" height="72" rx="3" fill="#A78BFA"/><rect class="bar" style="animation-delay:0.84s" x="432" y="186" width="15" height="76" rx="3" fill="#38BDF8"/>
+<text x="278" y="280" class="lbl" style="font-size:10px">0.29</text><text x="440" y="280" class="lbl" style="font-size:10px">0.51</text>
+<text x="40" y="280" class="lbl" style="font-size:10px">same base model, different fences</text>
+</svg>

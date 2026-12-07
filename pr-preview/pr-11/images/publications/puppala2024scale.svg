@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#E879F9" stop-opacity="0.30"/><stop offset="1" stop-color="#E879F9" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">SCALE · CLUSTERED FL, HOMOGENEOUS</text>
+<rect class="glow" style="animation-delay:0.0s" x="28.0" y="198" width="154.0" height="68" rx="22" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-dasharray="4 4"/><circle cx="105.0" cy="178" r="9" fill="#38BDF8"/><text x="105.0" y="182" text-anchor="middle" class="lbw" style="font-size:9px;fill:#0A1330">A</text><rect class="glow" style="animation-delay:0.6s" x="208.0" y="198" width="154.0" height="68" rx="22" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-dasharray="4 4"/><circle cx="285.0" cy="178" r="9" fill="#34D399"/><text x="285.0" y="182" text-anchor="middle" class="lbw" style="font-size:9px;fill:#0A1330">B</text><rect class="glow" style="animation-delay:1.2s" x="388.0" y="198" width="64.0" height="68" rx="22" fill="#FF8A1F" fill-opacity="0.12" stroke="#FF8A1F" stroke-dasharray="4 4"/><circle cx="420.0" cy="178" r="9" fill="#FF8A1F"/><text x="420.0" y="182" text-anchor="middle" class="lbw" style="font-size:9px;fill:#0A1330">C</text><line x1="60.0" y1="210" x2="240" y2="116" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.4"/><g transform="translate(60.0 232)"><g class="bob" style="animation-delay:0.0s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#38BDF8" fill-opacity="0.5"/></g></g><circle class="pkt" style="--dx:180px;--dy:-92px;animation-delay:0.00s" cx="60.0" cy="208" r="5" fill="#FACC15"/><line x1="150.0" y1="210" x2="240" y2="116" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.4"/><g transform="translate(150.0 232)"><g class="bob" style="animation-delay:0.3s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#38BDF8" fill-opacity="0.5"/></g></g><circle class="pkt" style="--dx:90px;--dy:-92px;animation-delay:0.45s" cx="150.0" cy="208" r="5" fill="#FACC15"/><line x1="240.0" y1="210" x2="240" y2="116" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.4"/><g transform="translate(240.0 232)"><g class="bob" style="animation-delay:0.6s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#34D399" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#34D399" fill-opacity="0.5"/></g></g><circle class="pkt" style="--dx:0px;--dy:-92px;animation-delay:0.90s" cx="240.0" cy="208" r="5" fill="#FACC15"/><line x1="330.0" y1="210" x2="240" y2="116" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.4"/><g transform="translate(330.0 232)"><g class="bob" style="animation-delay:0.8999999999999999s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#34D399" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#34D399" fill-opacity="0.5"/></g></g><circle class="pkt" style="--dx:-90px;--dy:-92px;animation-delay:1.35s" cx="330.0" cy="208" r="5" fill="#FACC15"/><line x1="420.0" y1="210" x2="240" y2="116" stroke="#FF8A1F" stroke-opacity="0.35" stroke-width="1.4"/><g transform="translate(420.0 232)"><g class="bob" style="animation-delay:1.2s"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#FF8A1F" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#FF8A1F" fill-opacity="0.5"/></g></g><circle class="pkt" style="--dx:-180px;--dy:-92px;animation-delay:1.80s" cx="420.0" cy="208" r="5" fill="#FACC15"/><circle class="pulse" cx="240" cy="92" r="36" fill="none" stroke="#E879F9" stroke-width="2"/><circle cx="240" cy="92" r="36" fill="#E879F9" fill-opacity="0.16" stroke="#E879F9" stroke-width="2.2"/><text x="240" y="90" text-anchor="middle" class="lbw" style="font-size:9.5px">hybrid</text><text x="240" y="103" text-anchor="middle" class="lbw" style="font-size:9.5px">aggregation</text><text x="456" y="58" text-anchor="end" class="big" style="fill:#E879F9">~10×</text><text x="456" y="74" text-anchor="end" class="lbl">less communication</text><text x="240" y="286" text-anchor="middle" class="lbl">model updates travel, raw data stays local</text>
+</svg>
