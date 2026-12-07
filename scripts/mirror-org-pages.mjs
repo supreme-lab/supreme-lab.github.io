@@ -45,10 +45,21 @@ async function githubJson(url) {
 
 async function listPublicRepositories() {
   const repositories = [];
+  // The Pages namespace may be backed by either a GitHub organization or a
+  // personal account. Try the organization endpoint first, then fall back to
+  // the public-user endpoint when GitHub reports that no organization exists.
+  let endpoint = `https://api.github.com/orgs/${OWNER}/repos?type=public&per_page=100&page=`;
+  try {
+    await githubJson(endpoint + "1");
+  } catch (error) {
+    if (error.status !== 404) throw error;
+    endpoint = `https://api.github.com/users/${OWNER}/repos?type=owner&sort=full_name&per_page=100&page=`;
+  }
+
   for (let page = 1; ; page += 1) {
-    const batch = await githubJson(
-      `https://api.github.com/orgs/${OWNER}/repos?type=public&per_page=100&page=${page}`,
-    );
+    const batch = page === 1
+      ? await githubJson(endpoint + "1")
+      : await githubJson(endpoint + page);
     repositories.push(...batch.filter((repo) => !repo.private));
     if (batch.length < 100) break;
   }
