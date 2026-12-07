@@ -12,7 +12,6 @@ const idx = await getAuthorIndex();
 const pubs = await getPublications();
 const studentFirst = pubs.filter((p) => p.data.type !== 'preprint' && students.has(personForAuthor(idx, p.data.authors[0]) ?? ''));
 const recentStudentFirst = studentFirst.filter((p) => p.data.year >= 2024);
-const venues = [...new Set(recentStudentFirst.filter((p) => p.data.type !== 'workshop').map((p) => (p.data.venue_short ?? '').replace(/\s*\d{4}.*$/, '')).filter(Boolean))];
 const placements = people.filter((p) => p.data.status === 'alumni' && p.data.current_position && p.data.current_position !== 'Software Engineer');
 const swe = people.filter((p) => p.data.current_position === 'Software Engineer').length;
 const themes = await getThemes();
@@ -60,7 +59,7 @@ const faq = [
       <div class="why">
         <div>
           <h3>Students lead papers at strong venues</h3>
-          <p>Since 2024, lab students are first authors on {recentStudentFirst.length} peer-reviewed papers, at venues including {venues.slice(0, 6).join(', ')}.</p>
+          <p>Since 2024, lab students have been first authors on {recentStudentFirst.length} peer-reviewed papers, with work appearing in leading journals and conferences including <em>npj Artificial Intelligence</em>, ACM Transactions on Social Computing (TSC), PoPETs/PETS, ICLR, NeurIPS, the AAAI Symposium, ICWSM, ACM Hypertext, CIKM, ASONAM, ACM SAC, ICMLA, ACM CHI, ACM WebSci, IEEE COMPSAC, IEEE DSC, <em>Scientific Reports</em>, and <em>Transactions of the American Nuclear Society</em>.</p>
         </div>
         <div>
           <h3>Funded, current problems</h3>
