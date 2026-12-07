@@ -18,11 +18,13 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request
-        if: github.event.action != 'closed'
+      # The preview action also runs a Git-based deploy step when a PR closes
+      # to remove its preview directory. Keep a valid checkout for that path.
+      # For closed PRs, the head branch may have been deleted, so use main.
+      - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.action == 'closed' && 'main' || github.event.pull_request.head.sha }}
       - name: Set up Node
         if: github.event.action != 'closed'
         uses: actions/setup-node@v4
