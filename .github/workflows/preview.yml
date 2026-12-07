@@ -4,6 +4,8 @@ name: Deploy PR preview
 on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
+  # Allows an on-demand checkout smoke test from the Actions tab.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   preview:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       # The preview action also runs a Git-based deploy step when a PR closes
@@ -68,3 +71,18 @@ jobs:
           wait-for-pages-deployment: true
           comment: true
           qr-code: false
+
+  manual-checkout-smoke-test:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify Git working directory
+        run: |
+          git status --short
+          git config user.name "supreme-lab"
+          git config user.email "112199292+supreme-lab@users.noreply.github.com"
+          test "$(git config user.name)" = "supreme-lab"
