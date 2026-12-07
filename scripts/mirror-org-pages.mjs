@@ -110,7 +110,7 @@ async function mirrorSite(repository, pages) {
       "--no-host-directories",
       "--timeout=20",
       "--tries=2",
-      "--max-files=10000",
+      "--quota=500m",
       "--no-verbose",
       `--directory-prefix=${temporaryRoot}`,
       `${PAGES_ORIGIN}/${encodeURIComponent(projectPath)}/`,
