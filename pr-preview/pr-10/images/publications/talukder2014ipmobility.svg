@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.30"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  .blink { animation: blink 1.4s ease-in-out infinite alternate; }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 6s ease-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 700; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pop { opacity: 0; animation: pop 6s ease-out infinite; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 8%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 30%, 90% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx 5s ease-out infinite; }
+  @keyframes growx { 0% { transform: scaleX(0); } 35%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .pkt { animation: pkt 2.6s linear infinite; }
+  @keyframes pkt { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  .glow { animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .45; } }
+  .scan { animation: scanY 3.2s ease-in-out infinite alternate; }
+  @keyframes scanY { to { transform: translateY(var(--sy, 120px)); } }
+  .slide { animation: slide 8s linear infinite; }
+  @keyframes slide { to { transform: translateX(var(--sx, -200px)); } }
+  .shake { transform-box: fill-box; transform-origin: center; animation: shake 2.4s ease-in-out infinite; }
+  @keyframes shake { 0%, 60%, 100% { transform: none; } 65% { transform: translateX(-3px); } 70% { transform: translateX(3px); } 75% { transform: translateX(-2px); } 80% { transform: none; } }
+  .turnred { animation: turnred 6s ease-in-out infinite; }
+  @keyframes turnred { 0%, 35% { fill: var(--c0); stroke: var(--c0); } 45%, 88% { fill: #F43F5E; stroke: #F43F5E; } 100% { fill: var(--c0); stroke: var(--c0); } }
+
+.mn { animation: mn 6s ease-in-out infinite; } @keyframes mn { 0%,10% { transform: translate(90px,180px); } 50%,60% { transform: translate(390px,180px); } 100% { transform: translate(90px,180px); } } .atk { animation: blink 1.6s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">IP MOBILITY SECURITY + PROTECTION</text>
+<g class=""><rect x="30" y="70" width="120" height="56" rx="14" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.6"/><text x="90.0" y="96.0" text-anchor="middle" class="lbw" style="font-size:11px">home agent</text><text x="90.0" y="111.0" text-anchor="middle" class="lbl" style="font-size:9.5px">home network</text></g><g class=""><rect x="330" y="70" width="120" height="56" rx="14" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-width="1.6"/><text x="390.0" y="96.0" text-anchor="middle" class="lbw" style="font-size:11px">foreign agent</text><text x="390.0" y="111.0" text-anchor="middle" class="lbl" style="font-size:9.5px">visited network</text></g><path d="M150 98 H330" stroke="#FACC15" stroke-width="3" class="flow"/><text x="240" y="90" text-anchor="middle" class="lbl" style="fill:#FACC15">tunnel</text><g class="mn"><g><rect x="-12" y="-19" width="24" height="38" rx="5" fill="#fff" fill-opacity="0.05" stroke="#EEF3FF" stroke-width="1.8"/><rect x="-7" y="-12" width="14" height="4" rx="2" fill="#EEF3FF" fill-opacity="0.6"/><rect x="-7" y="-5" width="9" height="4" rx="2" fill="#EEF3FF" fill-opacity="0.4"/><circle cy="13" r="2" fill="#EEF3FF"/></g></g><g class="atk"><g transform="translate(240 236)"><rect x="-14" y="-12" width="28" height="19" rx="3" fill="#fff" fill-opacity="0.05" stroke="#F43F5E" stroke-width="1.8"/><path d="M-18 10 h36 l-3 5 h-30 z" fill="#F43F5E" fill-opacity="0.5"/></g><text x="240" y="276" text-anchor="middle" class="lbl" style="fill:#FB7185">attacker: spoofed binding update</text></g><g transform="translate(240 150)"><g class="pop"><path d="M0 -16 L14 -10 V2 C14 12 7 18 0 21 C-7 18 -14 12 -14 2 V-10 Z" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="2"/><text y="5" text-anchor="middle" class="lbw" style="font-size:11px">✓</text></g></g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0A1330"/><stop offset="1" stop-color="#16204D"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.85" cy="0.1" r="0.8">
+    <stop offset="0" stop-color="#34D399" stop-opacity="0.30"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/></pattern>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<style>
+  text { font-family: 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  .cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; fill: #9AABD4; }
+  .lbl { font-size: 11px; font-weight: 600; fill: #9AABD4; }
+  .lbw { font-size: 12px; font-weight: 700; fill: #EEF3FF; }
+  .big { font-size: 22px; font-weight: 800; fill: #EEF3FF; }
+  .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 11px; fill: #EEF3FF; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+
+  .bub { opacity: 0; animation: bub 6s ease-out infinite; }
+  @keyframes bub { 0% { opacity: 0; transform: translateY(8px) } 8%,80% { opacity: 1; transform: none } 92%,100% { opacity: 0 } }
+  .upd { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  .pulse { animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: .9 } to { transform: scale(1.6); opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="480" height="300" rx="18" fill="url(#bg)"/>
+<rect width="480" height="300" rx="18" fill="url(#dots)"/>
+<rect width="480" height="300" rx="18" fill="url(#glow)"/>
+<text x="24" y="32" class="cap">REAL-TIME SCAM DETECTION · FEDERATED</text>
+
+<text x="40" y="50" class="lbl" style="fill:#FB7185">scammer</text>
+<text x="436" y="86" text-anchor="end" class="lbl" style="fill:#34D399">AI scam-baiter</text>
+<g class="bub" style="animation-delay:0.0s"><rect x="40" y="56" width="214" height="26" rx="13" fill="#FB7185" fill-opacity="0.16" stroke="#FB7185"/><text x="52" y="73" class="lbw" style="font-size:10.5px;font-weight:600">Your account is locked. Send the code…</text></g><g class="bub" style="animation-delay:0.9s"><rect x="206" y="92" width="244" height="26" rx="13" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="218" y="109" class="lbw" style="font-size:10.5px;font-weight:600">Sure! Which code? The one from the bank?</text></g><g class="bub" style="animation-delay:1.8s"><rect x="40" y="128" width="214" height="26" rx="13" fill="#FB7185" fill-opacity="0.16" stroke="#FB7185"/><text x="52" y="145" class="lbw" style="font-size:10.5px;font-weight:600">Yes, and your card number too.</text></g><g class="bub" style="animation-delay:2.7s"><rect x="206" y="164" width="244" height="26" rx="13" fill="#34D399" fill-opacity="0.16" stroke="#34D399"/><text x="218" y="181" class="lbw" style="font-size:10.5px;font-weight:600">One sec, my glasses are upstairs…</text></g>
+<g transform="translate(404 250)"><circle r="26" fill="#FACC15" fill-opacity="0.14" stroke="#FACC15" stroke-width="2"/><circle class="pulse fb" r="26" fill="none" stroke="#FACC15"/><text y="-2" text-anchor="middle" class="lbw" style="font-size:10px">global</text><text y="11" text-anchor="middle" class="lbw" style="font-size:10px">model</text></g>
+<g transform="translate(60 222)"><rect width="34" height="54" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.6"/><rect x="5" y="8" width="24" height="5" rx="2" fill="#38BDF8" fill-opacity="0.5"/><rect x="5" y="17" width="16" height="5" rx="2" fill="#38BDF8" fill-opacity="0.35"/><text x="17" y="44" text-anchor="middle" style="font-size:12px">🔒</text></g><path d="M94 240 C 180 230, 330 230, 384 246" fill="none" stroke="#FACC15" stroke-width="1.6" class="upd" style="animation-delay:0.0s"/><g transform="translate(160 222)"><rect width="34" height="54" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.6"/><rect x="5" y="8" width="24" height="5" rx="2" fill="#38BDF8" fill-opacity="0.5"/><rect x="5" y="17" width="16" height="5" rx="2" fill="#38BDF8" fill-opacity="0.35"/><text x="17" y="44" text-anchor="middle" style="font-size:12px">🔒</text></g><path d="M194 240 C 280 230, 330 230, 384 246" fill="none" stroke="#FACC15" stroke-width="1.6" class="upd" style="animation-delay:0.4s"/><g transform="translate(260 222)"><rect width="34" height="54" rx="7" fill="#ffffff" fill-opacity="0.05" stroke="#38BDF8" stroke-width="1.6"/><rect x="5" y="8" width="24" height="5" rx="2" fill="#38BDF8" fill-opacity="0.5"/><rect x="5" y="17" width="16" height="5" rx="2" fill="#38BDF8" fill-opacity="0.35"/><text x="17" y="44" text-anchor="middle" style="font-size:12px">🔒</text></g><path d="M294 240 C 380 230, 330 230, 384 246" fill="none" stroke="#FACC15" stroke-width="1.6" class="upd" style="animation-delay:0.8s"/>
+<text x="40" y="214" class="lbl">model updates travel, messages stay on the phone</text>
+</svg>
