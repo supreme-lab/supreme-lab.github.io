@@ -35,13 +35,18 @@ jobs:
       - name: Run tests
         if: github.event.action != 'closed'
         run: npm test
+      - name: Validate organization Pages mirror script syntax
+        if: github.event.action != 'closed'
+        run: node --check scripts/mirror-org-pages.mjs
       - name: Build preview
         if: github.event.action != 'closed'
         run: npm run build
         env:
           SITE_URL: https://supreme-lab.github.io
           BASE_PATH: /pr-preview/pr-${{ github.event.number }}
-      - name: Include standalone project pages
+      # Preview the main repository's changes and its in-repository standalone
+      # pages. Organization-wide external mirrors are assembled by deploy.yml.
+      - name: Include in-repository standalone project pages
         if: github.event.action != 'closed'
         run: |
           for d in */; do
