@@ -41,6 +41,25 @@ jobs:
         env:
           SITE_URL: https://supreme-lab.github.io
           BASE_PATH: /pr-preview/pr-${{ github.event.number }}
+      - name: Check out NeurIPS project website
+        if: github.event.action != 'closed'
+        uses: actions/checkout@v4
+        with:
+          repository: supreme-lab/NeurIPS-Multilingual-Long-Context-Safety
+          ref: main
+          path: .external/NeurIPS-Multilingual-Long-Context-Safety
+      - name: Include NeurIPS project website
+        if: github.event.action != 'closed'
+        run: |
+          set -euo pipefail
+          target="dist/NeurIPS-Multilingual-Long-Context-Safety"
+          source=".external/NeurIPS-Multilingual-Long-Context-Safety"
+          test -s "$source/index.html"
+          test -s "$source/styles.css"
+          mkdir -p "$target"
+          rsync -a --exclude='.git/' --exclude='.github/' "$source/" "$target/"
+          test -s "$target/index.html"
+          test -s "$target/styles.css"
       - name: Include standalone project pages
         if: github.event.action != 'closed'
         run: |
