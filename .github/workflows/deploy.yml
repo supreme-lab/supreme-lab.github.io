@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Poll standalone project repositories so their published changes are
+  # reflected here even when they are maintained independently.
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: write
@@ -30,7 +34,28 @@ jobs:
         env:
           SITE_URL: https://supreme-lab.github.io
           BASE_PATH: /
-      # Keep standalone project pages (e.g. /ai-in-the-loop/, /emovis/) available.
+      # Include the separately maintained NeurIPS GitHub Pages project site.
+      # Its source repository publishes from main / root, so copy its site files
+      # into the matching path in this site's published output.
+      - name: Check out NeurIPS project website
+        uses: actions/checkout@v4
+        with:
+          repository: supreme-lab/NeurIPS-Multilingual-Long-Context-Safety
+          ref: main
+          path: .external/NeurIPS-Multilingual-Long-Context-Safety
+      - name: Include NeurIPS project website
+        run: |
+          set -euo pipefail
+          target="dist/NeurIPS-Multilingual-Long-Context-Safety"
+          source=".external/NeurIPS-Multilingual-Long-Context-Safety"
+          test -s "$source/index.html"
+          test -s "$source/styles.css"
+          mkdir -p "$target"
+          rsync -a --exclude='.git/' --exclude='.github/' "$source/" "$target/"
+          test -s "$target/index.html"
+          test -s "$target/styles.css"
+          echo "Included /NeurIPS-Multilingual-Long-Context-Safety/"
+      # Keep standalone project pages stored inside this repository available.
       - name: Include standalone project pages
         run: |
           for d in */; do
