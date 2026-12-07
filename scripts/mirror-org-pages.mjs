@@ -116,6 +116,7 @@ async function mirrorSite(repository, pages) {
       `${PAGES_ORIGIN}/${encodeURIComponent(projectPath)}/`,
     ];
     const result = spawnSync("wget", args, { encoding: "utf8" });
+    if (result.error) throw result.error;
     const downloadedIndex = path.join(temporaryRoot, projectPath, "index.html");
     try {
       await fs.access(downloadedIndex);
@@ -127,7 +128,6 @@ async function mirrorSite(repository, pages) {
 
     // wget can return a nonzero status for a missing optional linked resource;
     // a valid landing page is the minimum condition for including the site.
-    await fs.mkdir(target, { recursive: true });
     await fs.cp(path.join(temporaryRoot, projectPath), target, {
       recursive: true,
       errorOnExist: true,
